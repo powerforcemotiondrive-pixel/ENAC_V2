@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* In Drawer / Normal Page: Normal full width inside the container */
+  .refonte-deck-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+  .refonte-inner-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  /* Fullscreen: Semester 1 portal dot-matrix canvas with perfect H & V centering */
+  #refonte-deck-wrapper:fullscreen,
+  #refonte-deck-wrapper:-webkit-full-screen,
+  .refonte-deck-container.is-fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    background-color: #f1f5f9 !important;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px) !important;
+    background-size: 20px 20px !important;
+    padding: 1.5rem !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  #refonte-deck-wrapper::backdrop {
+    background-color: #f1f5f9 !important;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px) !important;
+    background-size: 20px 20px !important;
+  }
+
+  /* In Fullscreen: The inner stage covers 75% width centered HORIZONTALLY and VERTICALLY */
+  .refonte-deck-container.is-fullscreen .refonte-inner-stage {
+    width: 75% !important;
+    max-width: 1350px !important;
+    margin: auto !important; /* Perfect vertical & horizontal centering */
+  }
+
+  @media (max-width: 1024px) {
+    .refonte-deck-container.is-fullscreen .refonte-inner-stage {
+      width: 92% !important;
+    }
+  }
+  @media (max-width: 768px) {
+    .refonte-deck-container.is-fullscreen .refonte-inner-stage {
+      width: 100% !important;
+    }
+  }
+}

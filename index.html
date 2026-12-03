@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENAC V2 — Testing Sandbox</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 14px 24px;
+      border-bottom: 1px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    header span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: rgba(255,255,255,0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: #cbd5e1;
+    }
+    main {
+      max-width: 900px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    p.lead { font-size: 15px; color: #475569; line-height: 1.6; max-width: 65ch; margin-bottom: 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 20px;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+    a.card:hover { border-color: #ea580c; }
+    .card-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #ea580c;
+      margin-bottom: 6px;
+    }
+    .card-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .card-desc { font-size: 13px; color: #64748b; line-height: 1.5; margin-bottom: 12px; }
+    .card-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #c2410c;
+      font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 10px 24px;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ENAC V2 — Online Testing Sandbox</h1>
+    <span>SANDBOX</span>
+  </header>
+  <main>
+    <div class="kicker">ISOLATED PREVIEW</div>
+    <h2>V2 Hub Testing Workspace</h2>
+    <p class="lead">Select a duplicated hub below to test V2 layouts and builds online without affecting live production repositories.</p>
+    <div class="grid">
+      <a class="card" href="GSEA_semester_1/index.html">
+        <div class="card-num">01 • HUB</div>
+        <div class="card-title">GSEA Semester 1</div>
+        <div class="card-desc">Student learning portal and lesson deck (V2 sandbox copy).</div>
+        <div class="card-link">Open &rarr;</div>
+      </a>
+      <a class="card" href="GSEA_teachers/index.html">
+        <div class="card-num">02 • HUB</div>
+        <div class="card-title">GSEA Teachers Hub</div>
+        <div class="card-desc">Teaching team portal and weekly curation (V2 sandbox copy).</div>
+        <div class="card-link">Open &rarr;</div>
+      </a>
+      <a class="card" href="GSEA_studio/index.html">
+        <div class="card-num">03 • HUB</div>
+        <div class="card-title">GSEA Studio</div>
+        <div class="card-desc">Audio and media studio tools (V2 sandbox copy).</div>
+        <div class="card-link">Open &rarr;</div>
+      </a>
+    </div>
+  </main>
+  <footer>
+    <span>ENAC_V2 • Isolated Sandbox</span>
+    <span>Phil PARRIS (LH/LAN)</span>
+  </footer>
+</body>
+</html>

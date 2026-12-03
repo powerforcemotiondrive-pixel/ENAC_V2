@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+dist/
+*.dmg
+*.iso
+*.zip
+students.private.json
+PROMO_SETUP.private.md
+data/*latest.csv

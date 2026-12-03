@@ -1,0 +1,60 @@
+{
+  "name": "gsea-semester1-scorm",
+  "version": "1.2.0",
+  "description": "ENAC GSEA Semester 1 General English Courseware and SCORM 1.2 Package",
+  "main": "index.html",
+  "scripts": {
+    "build:html": "node scripts/build-html.js",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "build": "node scripts/validate-sessions.js && node scripts/build-html.js && npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "package": "node scripts/package-scorm.js && node scripts/package-iso.js",
+    "package:scorm": "node scripts/package-scorm.js",
+    "package:moodle": "node scripts/package-moodle.js",
+    "package:iso": "node scripts/package-iso.js",
+    "package:esoleau": "node scripts/package-esoleau.js",
+    "dev:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --watch",
+    "serve": "python3 -m http.server 8000",
+    "backup": "node scripts/backup.js",
+    "backup1": "node scripts/backup.js semester1",
+    "backup2": "node scripts/backup.js semester2",
+    "backup3": "node scripts/backup.js semester3",
+    "promo:update": "node scripts/update-promo.js && npm run package && npm run package:moodle",
+    "portfolio:summary": "node scripts/update-portfolio-summary.js && npm run package && npm run package:moodle",
+    "verify:links": "node scripts/verify-links.js",
+    "verify:sessions": "node scripts/validate-sessions.js",
+    "audit": "node scripts/audit-session.js",
+    "bug:check": "node scripts/bug-check.js",
+    "bug1": "node scripts/bug-check.js 1",
+    "bug2": "node scripts/bug-check.js 2",
+    "bug3": "node scripts/bug-check.js 3",
+    "backupt": "node scripts/backup.js teachers",
+    "backup:teachers": "node scripts/backup.js teachers",
+    "backupg": "node scripts/backup.js global",
+    "backup:global": "node scripts/backup.js global",
+    "backupl": "node scripts/backup.js lexis",
+    "backup:lexis": "node scripts/backup.js lexis",
+    "backups": "node scripts/backup.js studio",
+    "backup:studio": "node scripts/backup.js studio",
+    "backup:all": "node scripts/backup.js all",
+    "strip": "node scripts/strip-icons.js",
+    "presentation:import": "node scripts/import-presentation.js && npm run package"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/powerforcemotiondrive-pixel/GSEA_semester_1.git"
+  },
+  "keywords": [
+    "enac",
+    "gsea",
+    "english",
+    "scorm",
+    "moodle"
+  ],
+  "author": "Phil Parris",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
