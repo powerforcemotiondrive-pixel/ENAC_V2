@@ -56,6 +56,11 @@ const WEEKLY_NOTICEBOARD_DATA = {
     function renderOverviewTab(sem) {
       return `
         <div class="space-y-6">
+          <!-- Subtle Editorial Aviation Print Banner -->
+          <div class="w-full h-28 overflow-hidden border border-slate-200 bg-slate-100 rounded-none">
+            <img src="./assets/img/header-banner.webp" alt="ENAC Aviation Architecture" class="w-full h-full object-cover grayscale contrast-105 opacity-90 block">
+          </div>
+
           <!-- Compact Editorial Page Header -->
           <div class="border-b border-slate-200 pb-5 flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-1">
