@@ -23,6 +23,13 @@
     <resource identifier="RES_GSEA_TEACHERS" type="webcontent" adlcp:scormtype="sco" href="index.html">
       <file href="index.html"/>
       <file href="output.css"/>
+      <file href="fonts/ibm-plex-sans-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-600-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-700-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-600-normal.woff2"/>
       <file href="images/enac_logo_white.png"/>
       <file href="images/course_admin.jpg"/>
       <file href="images/fe_progress_check.jpg"/>
