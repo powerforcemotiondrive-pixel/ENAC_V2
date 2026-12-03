@@ -50,7 +50,7 @@
           </div>
           <div>
             <dt class="text-[11px] text-slate-500">Next Milestone</dt>
-            <dd class="font-semibold text-[#c2410c]">${semData.nextMilestone?.title || '—'}</dd>
+            <dd class="font-semibold text-[#0284c7]">${semData.nextMilestone?.title || '—'}</dd>
             ${semData.nextMilestone?.sub ? `<dd class="text-[11px] text-slate-500">${semData.nextMilestone.sub}</dd>` : ''}
           </div>
         `;
@@ -61,7 +61,7 @@
         if (!btn) continue;
         btn.setAttribute('aria-selected', s === num ? 'true' : 'false');
         if (s === num) {
-          btn.className = "sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-semibold transition-colors cursor-pointer bg-[#ea580c] text-white";
+          btn.className = "sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-semibold transition-colors cursor-pointer bg-[#009FE3] text-white";
         } else if (btn.hasAttribute('disabled')) {
           btn.className = "sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-medium transition-colors opacity-40 cursor-not-allowed text-slate-500";
         } else {
@@ -117,8 +117,8 @@
         const numSpan = btn.querySelector('.nav-num');
 
         if (isActive) {
-          btn.className = "nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-[#ea580c] bg-orange-50/70 text-slate-900 font-semibold";
-          if (numSpan) numSpan.className = "nav-num font-mono text-xs tabular-nums shrink-0 text-[#c2410c] font-semibold";
+          btn.className = "nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-[#009FE3] bg-sky-50/70 text-slate-900 font-semibold";
+          if (numSpan) numSpan.className = "nav-num font-mono text-xs tabular-nums shrink-0 text-[#0284c7] font-semibold";
         } else {
           btn.className = "nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900";
           if (numSpan) numSpan.className = "nav-num font-mono text-xs tabular-nums shrink-0 text-slate-400";

@@ -71,7 +71,7 @@ const WEEKLY_NOTICEBOARD_DATA = {
               <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-4">
                 <div class="space-y-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black shadow-2xs">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#009FE3]/15 text-[#0284c7] border border-[#009FE3]/30">
                       Teachers Dashboard
                     </span>
                     <span class="text-xs text-slate-500 font-mono font-medium">
@@ -92,12 +92,12 @@ const WEEKLY_NOTICEBOARD_DATA = {
                       href="${sem.ecampusUrl || 'https://e-campus.enac.fr/moodle/my/'}" 
                       target="_blank" 
                       rel="noopener noreferrer" 
-                      class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-sm group w-fit border border-slate-700"
+                      class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-md bg-[#1e293b] hover:bg-[#0f172a] text-white font-semibold text-xs transition-colors group w-fit border border-slate-700"
                       title="Open official ENAC eCampus Moodle space for ${sem.title}"
                     >
                       <img src="images/enac_logo_white.png" alt="ENAC" class="h-3.5 w-auto object-contain opacity-90">
                       <span>Open ${sem.title} on eCampus</span>
-                      <span class="text-amber-400 group-hover:translate-x-0.5 transition-transform text-xs">↗</span>
+                      <span class="text-[#38bdf8] group-hover:translate-x-0.5 transition-transform text-xs">↗</span>
                     </a>
                   </div>
                 </div>
@@ -114,23 +114,23 @@ const WEEKLY_NOTICEBOARD_DATA = {
                     <span class="text-xs sm:text-sm font-black text-slate-800 font-mono">${facultyList.length} Teachers</span>
                     <span class="text-[10px] text-slate-500 block">${sem.teacherFocus || 'General &amp; Technical'}</span>
                   </div>
-                  <div class="p-2.5 bg-amber-50/80 rounded-xl border border-amber-200 col-span-2 sm:col-span-1">
-                    <span class="text-[10px] uppercase font-bold text-amber-800 block tracking-wider">Next Milestone</span>
+                  <div class="p-2.5 bg-sky-50/80 rounded-md border border-sky-200 col-span-2 sm:col-span-1">
+                    <span class="text-[10px] uppercase font-bold text-[#0284c7] block tracking-wider">Next Milestone</span>
                     <span class="text-xs sm:text-sm font-black text-slate-900 font-mono">${sem.nextMilestone?.title || 'FE1 Tutorial'}</span>
-                    <span class="text-[10px] text-amber-700 block">${sem.nextMilestone?.sub || 'Oral Exam'}</span>
+                    <span class="text-[10px] text-sky-700 block">${sem.nextMilestone?.sub || 'Oral Exam'}</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Right Visual / Photography Column -->
-              <div class="lg:col-span-5 relative min-h-[200px] sm:min-h-[240px] bg-slate-900">
+              <!-- Right Visual / Illustration Column -->
+              <div class="lg:col-span-5 relative min-h-[200px] sm:min-h-[240px] bg-[#1e293b]">
                 <img 
-                  src="images/course_admin.jpg" 
-                  alt="ENAC English Course Administration" 
-                  class="absolute inset-0 w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
+                  src="images/teachers_meeting_enac.jpg" 
+                  alt="ENAC English Teaching Team Collaborating" 
+                  class="absolute inset-0 w-full h-full object-cover opacity-95 hover:opacity-100 transition-opacity"
                 >
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-transparent flex flex-col justify-end p-5 text-white">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 font-mono">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/25 to-transparent flex flex-col justify-end p-5 text-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300 font-mono">
                     Official Teaching Platform
                   </span>
                   <h3 class="text-base sm:text-lg font-bold mt-0.5">
@@ -145,11 +145,11 @@ const WEEKLY_NOTICEBOARD_DATA = {
           </div>
 
           <!-- Unified Weekly Noticeboard and Culture / Media Panel -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="bg-white rounded-md border border-slate-200 overflow-hidden">
             <!-- Panel Header Ribbon with Purpose Banner -->
-            <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+            <div class="px-4 py-3 bg-[#1e293b] text-white flex flex-wrap items-center justify-between gap-2 border-b border-[#0f172a]">
               <div class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-[#009FE3] shrink-0"></span>
                 <div>
                   <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
                     WEEKLY NOTICEBOARD AND CULTURE / MEDIA
@@ -182,9 +182,9 @@ const WEEKLY_NOTICEBOARD_DATA = {
             </div>
 
             <!-- Featured Announcement: NEW Listening / Live Traffic Practice Hub -->
-            <a href="https://e-campus.enac.fr/moodle/mod/scorm/view.php?id=270051" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-amber-50 via-amber-100/80 to-orange-50 border-b border-amber-300/80 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:from-amber-100 hover:to-orange-100/90 transition-colors">
+            <a href="https://e-campus.enac.fr/moodle/mod/scorm/view.php?id=270051" target="_blank" rel="noopener noreferrer" class="bg-sky-50/80 border-b border-sky-200 px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group hover:bg-sky-100/70 transition-colors">
               <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-11 h-11 rounded-xl bg-amber-500 text-white shadow-md shadow-amber-500/30 flex items-center justify-center shrink-0">
+                <div class="w-11 h-11 rounded-md bg-[#009FE3] text-white flex items-center justify-center shrink-0">
                   <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
                     <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
@@ -192,13 +192,13 @@ const WEEKLY_NOTICEBOARD_DATA = {
                 </div>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="bg-amber-600 text-white text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full font-mono">NEW &bull; BETA</span>
-                    <span class="text-sm sm:text-base font-black text-slate-900 group-hover:text-amber-700 transition-colors">NEW Listening / Live Traffic Practice Hub</span>
+                    <span class="bg-[#0284c7] text-white text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono">NEW &bull; BETA</span>
+                    <span class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#0284c7] transition-colors">NEW Listening / Live Traffic Practice Hub</span>
                   </div>
                   <p class="text-[11.5px] text-slate-700 mt-0.5">Interactive ATC radio recordings, ICAO Ground Ops &amp; Pilot Calls &mdash; now live on eCampus for student practice.</p>
                 </div>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-600 group-hover:bg-amber-700 text-white text-xs font-bold shadow-xs shrink-0 self-start sm:self-center transition-colors">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#009FE3] group-hover:bg-[#0284c7] text-white text-xs font-semibold shrink-0 self-start sm:self-center transition-colors">
                 Open on eCampus &nearr;
               </span>
             </a>

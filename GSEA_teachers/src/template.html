@@ -106,21 +106,26 @@
 
   <div class="w-full min-h-screen flex flex-col rounded-none">
     <!-- Single Full-Bleed Header Bar -->
-    <header id="portal-header" class="w-full bg-[#1e293b] text-white border-b border-[#0f172a] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0 rounded-none no-print">
+    <header id="portal-header" class="w-full bg-[#1e293b] text-white border-b border-[#0f172a] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 rounded-none no-print">
       <div class="flex items-center gap-3 min-w-0">
-        <h1 id="header-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">GSEA Teachers Hub</h1>
-        <a id="header-ecampus-link"
-           href="https://e-campus.enac.fr/moodle/my/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="font-mono text-xs uppercase tracking-wider text-slate-300 hover:text-white bg-white/10 hover:bg-white/15 px-2 py-0.5 rounded transition-colors shrink-0 no-underline"
-           title="Open ENAC eCampus Course Space ↗">S1 &bull; GSEA26A &nearr;</a>
+        <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="bg-white px-2 py-1 rounded-sm inline-flex items-center shrink-0" title="ENAC">
+          <img src="images/enac_rf_logo.png" alt="République Française • ENAC" class="h-7 sm:h-8 w-auto object-contain block">
+        </a>
+        <div class="border-l border-white/20 pl-3 flex items-center gap-3 min-w-0">
+          <h1 id="header-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">GSEA Teachers Hub</h1>
+          <a id="header-ecampus-link"
+             href="https://e-campus.enac.fr/moodle/my/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="font-mono text-xs uppercase tracking-wider text-slate-300 hover:text-white bg-white/10 hover:bg-white/15 px-2 py-0.5 rounded transition-colors shrink-0 no-underline"
+             title="Open ENAC eCampus Course Space ↗">S1 &bull; GSEA26A &nearr;</a>
+        </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Flat Semester Switcher -->
         <div id="semester-selector-group" class="inline-flex items-center bg-black/30 p-0.5 rounded-md border border-white/15" role="tablist" aria-label="Semester Selection">
-          <button type="button" onclick="selectSemester(1)" id="sem-btn-1" role="tab" aria-selected="true" title="Semester 1 (AG + AT)" class="sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-semibold transition-colors cursor-pointer bg-[#ea580c] text-white">S1</button>
+          <button type="button" onclick="selectSemester(1)" id="sem-btn-1" role="tab" aria-selected="true" title="Semester 1 (AG + AT)" class="sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-semibold transition-colors cursor-pointer bg-[#009FE3] text-white">S1</button>
           <button type="button" onclick="selectSemester(2)" id="sem-btn-2" role="tab" aria-selected="false" title="Semester 2 (AG + AAS)" class="sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-medium transition-colors cursor-pointer text-slate-300 hover:text-white hover:bg-white/10">S2</button>
           <button type="button" onclick="selectSemester(3)" id="sem-btn-3" role="tab" aria-selected="false" title="Semester 3 (AT)" class="sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-medium transition-colors cursor-pointer text-slate-300 hover:text-white hover:bg-white/10">S3</button>
           <button type="button" onclick="selectSemester(4)" id="sem-btn-4" role="tab" aria-selected="false" title="Semester 4 (AP)" class="sem-btn px-2.5 py-1 rounded text-xs font-mono tabular-nums font-medium transition-colors cursor-pointer text-slate-300 hover:text-white hover:bg-white/10">S4</button>
@@ -133,10 +138,6 @@
         <button id="portal-fullscreen-btn" type="button" onclick="togglePortalFullScreen()" class="px-2.5 py-1.5 rounded-md border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors cursor-pointer" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
           <span id="portal-fs-label">Fullscreen</span>
         </button>
-
-        <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
-          <img src="images/enac_logo_white.png" alt="ENAC" class="h-5 w-auto object-contain shrink-0 opacity-85 hover:opacity-100 transition-opacity cursor-pointer" height="20">
-        </a>
       </div>
     </header>
 
@@ -148,8 +149,8 @@
           Workspace
         </div>
         <nav id="main-nav-tabs" class="py-2 flex flex-col" aria-label="Portal Tools">
-          <button type="button" onclick="switchTab('overview')" id="tab-btn-overview" class="nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-[#ea580c] bg-orange-50/70 text-slate-900 font-semibold">
-            <span class="nav-num font-mono text-xs tabular-nums shrink-0 text-[#c2410c] font-semibold">00</span>
+          <button type="button" onclick="switchTab('overview')" id="tab-btn-overview" class="nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-[#009FE3] bg-sky-50/70 text-slate-900 font-semibold">
+            <span class="nav-num font-mono text-xs tabular-nums shrink-0 text-[#0284c7] font-semibold">00</span>
             <span class="truncate">Overview</span>
           </button>
           <button type="button" onclick="switchTab('calendar')" id="tab-btn-calendar" class="nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900">
@@ -184,19 +185,19 @@
         <div class="hidden md:block border-t border-slate-200 px-4 py-4 space-y-2">
           <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Quick Links</div>
           <div class="flex flex-col space-y-1.5 text-xs">
-            <a id="sidebar-ecampus-link" href="https://e-campus.enac.fr/moodle/my/" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors">
+            <a id="sidebar-ecampus-link" href="https://e-campus.enac.fr/moodle/my/" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors">
               <span>ENAC eCampus</span>
               <span class="font-mono text-slate-400">&nearr;</span>
             </a>
-            <a href="https://e-campus.enac.fr/moodle/mod/scorm/view.php?id=270051" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors">
+            <a href="https://e-campus.enac.fr/moodle/mod/scorm/view.php?id=270051" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors">
               <span>Listening / Live Traffic</span>
               <span class="font-mono text-slate-400">&nearr;</span>
             </a>
-            <button type="button" onclick="openMediaArchiveModal('news')" class="w-full text-left text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors cursor-pointer">
+            <button type="button" onclick="openMediaArchiveModal('news')" class="w-full text-left text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors cursor-pointer">
               <span>Past Articles Archive</span>
               <span class="font-mono text-slate-400">&rarr;</span>
             </button>
-            <button type="button" onclick="openMediaArchiveModal('films')" class="w-full text-left text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors cursor-pointer">
+            <button type="button" onclick="openMediaArchiveModal('films')" class="w-full text-left text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors cursor-pointer">
               <span>Past Films Archive</span>
               <span class="font-mono text-slate-400">&rarr;</span>
             </button>
