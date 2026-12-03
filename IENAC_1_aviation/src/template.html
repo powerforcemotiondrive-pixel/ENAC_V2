@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ==========================================================================
+    ENAC IENAC26 First Year Aviation Issues — Learning Hub
+    © 2026 Phil PARRIS. All Rights Reserved.
+    Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
+    Protected under the French Intellectual Property Code (Articles L.111-1 & L.121-1).
+    ==========================================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="Phil PARRIS">
+  <meta name="creator" content="Phil PARRIS (ENAC LH/LAN)">
+  <meta name="copyright" content="© 2026 Phil PARRIS. All Rights Reserved.">
+  <title>IENAC First Year — Aviation Issues</title>
+  <link rel="stylesheet" href="output.css">
+  <style>
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 767px) {
+      #deck-fullscreen-btn {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .mobile-hide {
+        display: none !important;
+      }
+    }
+
+    @keyframes deckFadeIn {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+    .deck-card-fade {
+      animation: deckFadeIn 140ms ease-out forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deck-card-fade { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+
+  <div id="deck-fullscreen-root" class="w-full min-h-screen flex flex-col rounded-none">
+    <!-- Single Full-Bleed Header Bar -->
+    <header id="deck-header" class="w-full bg-[#1e293b] text-white border-b border-[#0f172a] px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 shrink-0 rounded-none">
+      <div class="flex items-center gap-3 min-w-0">
+        <h1 id="deck-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white truncate">IENAC First Year — Aviation Issues</h1>
+        <span class="font-mono text-xs uppercase tracking-wider text-slate-300 bg-white/10 px-2 py-0.5 rounded shrink-0">IENAC26</span>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="px-2.5 py-1.5 rounded-md border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors cursor-pointer" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <span id="deck-fs-label">Fullscreen</span>
+        </button>
+        <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+          <img src="images/enac_logo_white.png" alt="ENAC" class="h-5 w-auto object-contain shrink-0 opacity-85 hover:opacity-100 transition-opacity cursor-pointer" height="20">
+        </a>
+      </div>
+    </header>
+
+    <!-- Full-Bleed Workspace Split -->
+    <div class="flex-1 flex flex-col md:flex-row w-full min-h-0">
+      <!-- Flat Left Sidebar -->
+      <aside class="w-full md:w-64 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0">
+        <div class="px-4 py-3 text-xs font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200">
+          Contents
+        </div>
+        <nav id="deck-menu" class="py-2 flex flex-col" aria-label="Course Sessions">
+          <!-- Populated via script -->
+        </nav>
+      </aside>
+
+      <!-- Main Content Panel -->
+      <main class="flex-1 bg-white px-5 py-6 sm:px-10 sm:py-9 overflow-y-auto">
+        <div id="deck-card-view" class="max-w-6xl mx-auto space-y-6 deck-card-fade">
+          <!-- Populated dynamically per session -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Slim Full-Bleed Footer -->
+    <footer class="w-full bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2.5 text-xs text-slate-500 flex items-center justify-between shrink-0">
+      <span class="font-mono text-xs">IENAC26 • First Year Aviation Issues</span>
+      <span>Phil PARRIS <span class="font-mono text-slate-400">(LH/LAN)</span></span>
+    </footer>
+  </div>
+
+  <!-- QR Code Lightbox Modal (for Classroom Projection) -->
+  <div id="qr-lightbox-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="qr-lightbox-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0 bg-slate-900/70" onclick="closeQrLightbox()"></div>
+    <div class="min-h-full flex items-center justify-center p-4">
+      <div class="relative bg-white rounded-lg border border-slate-200 max-w-sm w-full p-6 text-center space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <h3 id="qr-lightbox-title" class="text-sm font-semibold tracking-tight text-slate-900">Download Session 5 Worksheet</h3>
+          <button type="button" onclick="closeQrLightbox()" class="text-slate-400 hover:text-slate-700 p-1 rounded cursor-pointer" aria-label="Close QR modal">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="bg-white p-3 rounded-md border border-slate-200 inline-block">
+          <img src="images/session5_pdf_qr.svg" alt="QR Code to download Session 5 Worksheet PDF" class="w-60 h-60 mx-auto">
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Scan with your phone camera to download the <strong>Session 5 Future Aircraft Worksheet (PDF)</strong> directly from GitHub.
+        </p>
+        <a href="https://raw.githubusercontent.com/powerforcemotiondrive-pixel/IENAC_1_aviation/main/docs/IENAC_1_Session_5_Future_Aircraft_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-md text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+          <span>Open Direct GitHub PDF Link</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session 4: Full-Screen Kahoot-Style Quiz Presenter Modal -->
+  <div id="s4-quiz-modal" class="fixed inset-0 z-50 hidden bg-[#0f172a] text-white flex flex-col overflow-hidden" role="dialog" aria-modal="true" aria-label="Session 4 UK vs US Culture Quiz">
+    <div id="s4-quiz-stage" class="flex-1 flex flex-col min-h-0 overflow-y-auto"></div>
+  </div>
+
+  <script>
+  <!-- INLINE_APP_SCRIPTS -->
+  </script>
+</body>
+</html>
