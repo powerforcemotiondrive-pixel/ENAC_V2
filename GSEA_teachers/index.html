@@ -27,10 +27,6 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
   <title>ENAC GSEA — Teachers Hub &amp; Academic Portal</title>
   <link rel="stylesheet" href="output.css">
   <style>
-    .hidden {
-      display: none !important;
-    }
-
     @media (max-width: 767px) {
       #portal-fullscreen-btn {
         display: none !important;
@@ -185,6 +181,41 @@ Human-editable source files live cleanly under `src/template.html` and `src/js/*
             <span class="truncate">Portfolios</span>
           </button>
         </nav>
+
+        <!-- Active Semester Snapshot -->
+        <div id="sidebar-semester-snapshot" class="hidden md:block border-t border-slate-200 px-4 py-4 space-y-2.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Active Semester</div>
+          <dl id="sidebar-sem-meta" class="space-y-2 text-xs"></dl>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="hidden md:block border-t border-slate-200 px-4 py-4 space-y-2">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Quick Links</div>
+          <div class="flex flex-col space-y-1.5 text-xs">
+            <a id="sidebar-ecampus-link" href="https://e-campus.enac.fr/moodle/my/" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors">
+              <span>ENAC eCampus</span>
+              <span class="font-mono text-slate-400">&nearr;</span>
+            </a>
+            <a href="https://e-campus.enac.fr/moodle/mod/scorm/view.php?id=270051" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors">
+              <span>Listening / Live Traffic</span>
+              <span class="font-mono text-slate-400">&nearr;</span>
+            </a>
+            <button type="button" onclick="openMediaArchiveModal('news')" class="w-full text-left text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors cursor-pointer">
+              <span>Past Articles Archive</span>
+              <span class="font-mono text-slate-400">&rarr;</span>
+            </button>
+            <button type="button" onclick="openMediaArchiveModal('films')" class="w-full text-left text-slate-700 hover:text-[#c2410c] flex items-center justify-between py-0.5 transition-colors cursor-pointer">
+              <span>Past Films Archive</span>
+              <span class="font-mono text-slate-400">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pinned Bottom Utility Strip -->
+        <div class="hidden md:flex mt-auto border-t border-slate-200 px-4 py-3 items-center justify-between text-[11px] text-slate-500">
+          <span class="font-mono">&larr;/&rarr; semester</span>
+          <button type="button" onclick="window.print()" class="font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Print view</button>
+        </div>
       </aside>
 
       <!-- Inline Full-Width Content Workspace -->
@@ -1199,6 +1230,40 @@ const SEMESTERS_DATA = {
         ecampusLink.href = semData.ecampusUrl || 'https://e-campus.enac.fr/moodle/my/';
         ecampusLink.textContent = `S${num}${semData.promotion ? ' • ' + semData.promotion : ''} ↗`;
         ecampusLink.title = `Open ENAC eCampus Course Space (${semData.title}) ↗`;
+      }
+
+      const sidebarEcampus = document.getElementById('sidebar-ecampus-link');
+      if (sidebarEcampus && semData) {
+        sidebarEcampus.href = semData.ecampusUrl || 'https://e-campus.enac.fr/moodle/my/';
+      }
+
+      const semMetaEl = document.getElementById('sidebar-sem-meta');
+      if (semMetaEl && semData) {
+        const studentCount = semData.students
+          ? Object.values(semData.students).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0)
+          : 0;
+        const groupCount = semData.students ? Object.keys(semData.students).length : 0;
+        const cohortStr = studentCount > 0 ? `${studentCount} students (${groupCount} groups)` : '—';
+
+        semMetaEl.innerHTML = `
+          <div>
+            <dt class="text-[11px] text-slate-500">Promotion</dt>
+            <dd class="font-mono font-semibold text-slate-900">${semData.promotion || '—'}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500">Cohort</dt>
+            <dd class="font-medium text-slate-800">${cohortStr}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500">Tracks</dt>
+            <dd class="font-medium text-slate-800">${semData.tracks || '—'}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500">Next Milestone</dt>
+            <dd class="font-semibold text-[#c2410c]">${semData.nextMilestone?.title || '—'}</dd>
+            ${semData.nextMilestone?.sub ? `<dd class="text-[11px] text-slate-500">${semData.nextMilestone.sub}</dd>` : ''}
+          </div>
+        `;
       }
 
       for (let s = 1; s <= 4; s++) {

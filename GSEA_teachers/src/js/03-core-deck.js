@@ -22,6 +22,40 @@
         ecampusLink.title = `Open ENAC eCampus Course Space (${semData.title}) ↗`;
       }
 
+      const sidebarEcampus = document.getElementById('sidebar-ecampus-link');
+      if (sidebarEcampus && semData) {
+        sidebarEcampus.href = semData.ecampusUrl || 'https://e-campus.enac.fr/moodle/my/';
+      }
+
+      const semMetaEl = document.getElementById('sidebar-sem-meta');
+      if (semMetaEl && semData) {
+        const studentCount = semData.students
+          ? Object.values(semData.students).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0)
+          : 0;
+        const groupCount = semData.students ? Object.keys(semData.students).length : 0;
+        const cohortStr = studentCount > 0 ? `${studentCount} students (${groupCount} groups)` : '—';
+
+        semMetaEl.innerHTML = `
+          <div>
+            <dt class="text-[11px] text-slate-500">Promotion</dt>
+            <dd class="font-mono font-semibold text-slate-900">${semData.promotion || '—'}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500">Cohort</dt>
+            <dd class="font-medium text-slate-800">${cohortStr}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500">Tracks</dt>
+            <dd class="font-medium text-slate-800">${semData.tracks || '—'}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-slate-500">Next Milestone</dt>
+            <dd class="font-semibold text-[#c2410c]">${semData.nextMilestone?.title || '—'}</dd>
+            ${semData.nextMilestone?.sub ? `<dd class="text-[11px] text-slate-500">${semData.nextMilestone.sub}</dd>` : ''}
+          </div>
+        `;
+      }
+
       for (let s = 1; s <= 4; s++) {
         const btn = document.getElementById(`sem-btn-${s}`);
         if (!btn) continue;
