@@ -1,3 +1,12 @@
+    function getCurrentIsoWeek(date = new Date()) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+    window.getCurrentIsoWeek = getCurrentIsoWeek;
+
     function selectSemester(num) {
       activeSemester = num;
       const semData = SEMESTERS_DATA[num] || SEMESTERS_DATA[1];
@@ -28,30 +37,44 @@
       }
 
       const semMetaEl = document.getElementById('sidebar-sem-meta');
+      const weekEl = document.getElementById('sidebar-current-week');
+      if (weekEl) {
+        weekEl.textContent = `W${getCurrentIsoWeek()}`;
+      }
       if (semMetaEl && semData) {
         const studentCount = semData.students
           ? Object.values(semData.students).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0)
           : 0;
         const groupCount = semData.students ? Object.keys(semData.students).length : 0;
-        const cohortStr = studentCount > 0 ? `${studentCount} students (${groupCount} groups)` : '—';
+        const cohortHtml = studentCount > 0
+          ? `${studentCount} Students${groupCount > 0 ? `<span class="ml-1 px-1 py-0.2 rounded-sm bg-slate-100 text-slate-600 font-normal text-[10px]">${groupCount} Grp</span>` : ''}`
+          : '—';
+        const compactTracksMap = {
+          1: 'AG • AT',
+          2: 'AG • AAS',
+          3: 'AT (LV125E)',
+          4: 'AP (LV126E)'
+        };
+        const compactTracks = compactTracksMap[num] || semData.tracks || '—';
 
         semMetaEl.innerHTML = `
-          <div>
-            <dt class="text-[11px] text-slate-500">Promotion</dt>
-            <dd class="font-mono font-semibold text-slate-900">${semData.promotion || '—'}</dd>
+          <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
+            <dt class="text-slate-500 shrink-0">Promotion</dt>
+            <dd class="font-mono font-semibold text-slate-900 text-right truncate">${semData.promotion || '—'}</dd>
           </div>
-          <div>
-            <dt class="text-[11px] text-slate-500">Cohort</dt>
-            <dd class="font-medium text-slate-800">${cohortStr}</dd>
+          <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-slate-100 last:border-0 hover:bg-slate-50/50">
+            <dt class="text-slate-500 shrink-0">Cohort</dt>
+            <dd class="font-mono font-semibold text-slate-900 text-right truncate">${cohortHtml}</dd>
           </div>
-          <div>
-            <dt class="text-[11px] text-slate-500">Tracks</dt>
-            <dd class="font-medium text-slate-800">${semData.tracks || '—'}</dd>
+          <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-slate-100 last:border-0 hover:bg-slate-50/50" title="${semData.tracks || compactTracks}">
+            <dt class="text-slate-500 shrink-0">Tracks</dt>
+            <dd class="font-mono font-semibold text-slate-900 text-right truncate">${compactTracks}</dd>
           </div>
-          <div>
-            <dt class="text-[11px] text-slate-500">Next Milestone</dt>
-            <dd class="font-semibold text-[#0284c7]">${semData.nextMilestone?.title || '—'}</dd>
-            ${semData.nextMilestone?.sub ? `<dd class="text-[11px] text-slate-500">${semData.nextMilestone.sub}</dd>` : ''}
+          <div class="flex items-center justify-between gap-2 text-[11px] py-1 border-b border-slate-100 last:border-0 hover:bg-slate-50/50" title="${semData.nextMilestone?.sub || ''}">
+            <dt class="text-slate-500 shrink-0">Milestone</dt>
+            <dd class="text-right min-w-0">
+              <span class="inline-block max-w-full px-1.5 py-0.5 rounded-sm bg-sky-50 border border-sky-200 text-[#0284c7] font-mono text-[10px] font-semibold truncate">${semData.nextMilestone?.title || '—'}</span>
+            </dd>
           </div>
         `;
       }
@@ -117,11 +140,11 @@
         const numSpan = btn.querySelector('.nav-num');
 
         if (isActive) {
-          btn.className = "nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-[#009FE3] bg-sky-50/70 text-slate-900 font-semibold";
-          if (numSpan) numSpan.className = "nav-num font-mono text-xs tabular-nums shrink-0 text-[#0284c7] font-semibold";
+          btn.className = "nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-white text-slate-900 font-semibold border-b-2 md:border-b-0 md:border-l-2 border-[#009FE3] shadow-2xs";
+          if (numSpan) numSpan.className = "nav-num font-mono text-[11px] tabular-nums shrink-0 text-[#0284c7] font-semibold";
         } else {
-          btn.className = "nav-tab-btn w-full text-left px-4 py-2.5 rounded-none flex items-baseline gap-3 text-sm transition-colors cursor-pointer border-l-2 border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900";
-          if (numSpan) numSpan.className = "nav-num font-mono text-xs tabular-nums shrink-0 text-slate-400";
+          btn.className = "nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/60 hover:text-slate-900";
+          if (numSpan) numSpan.className = "nav-num font-mono text-[11px] tabular-nums shrink-0 text-slate-400";
         }
       });
     }
@@ -129,20 +152,59 @@
     function getTabHeaderHtml(tabKey, sem) {
       const semTitle = sem.title || `Semester ${sem.num || activeSemester || 1}`;
       const metaMap = {
-        calendar: { kicker: `${semTitle.toUpperCase()} • PROGRAMME`, title: "Weekly Course Programme & Calendar" },
-        rotas: { kicker: `${semTitle.toUpperCase()} • FE ORAL ROTAS`, title: "Formative Evaluation Tutorial Rotas" },
-        groups: { kicker: `${semTitle.toUpperCase()} • ROSTERS & ATTENDANCE`, title: "Student Groups & Absence Logger" },
-        evaluations: { kicker: `${semTitle.toUpperCase()} • EVALUATION`, title: "Evaluation Grading & Criteria Rubrics" },
-        grading: { kicker: `${semTitle.toUpperCase()} • EVALUATION`, title: "Evaluation Grading & Criteria Rubrics" },
-        rubrics: { kicker: `${semTitle.toUpperCase()} • EVALUATION`, title: "Evaluation Grading & Criteria Rubrics" },
-        portfolio: { kicker: `${semTitle.toUpperCase()} • PORTFOLIOS`, title: "Student Reflections & Keyword Analytics" }
+        calendar: {
+          kicker: `${semTitle.toUpperCase()} • PROGRAMME`,
+          title: "Weekly Course Programme & Calendar",
+          subtitle: "Week-by-week syllabus pacing, track schedules, and Formative Evaluation (FE) checkpoints.",
+          actionHtml: `<button type="button" onclick="window.print()" class="no-print px-3.5 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 hover:border-[#009FE3] text-xs font-semibold text-slate-800 hover:text-[#0284c7] transition-colors cursor-pointer shrink-0">Print Programme</button>`
+        },
+        rotas: {
+          kicker: `${semTitle.toUpperCase()} • FE ORAL ROTAS`,
+          title: "Formative Evaluation Tutorial Rotas",
+          subtitle: "30-minute oral evaluation slots, candidate pairings, and room schedules by track.",
+          actionHtml: `<button type="button" onclick="window.print()" class="no-print px-3.5 py-2 rounded-md bg-[#1e293b] hover:bg-[#0284c7] text-xs font-semibold text-white transition-colors cursor-pointer shrink-0">Print A4 Rota Sheet</button>`
+        },
+        groups: {
+          kicker: `${semTitle.toUpperCase()} • ROSTERS & ATTENDANCE`,
+          title: "Student Groups & Absence Logger",
+          subtitle: "Record class absences or lateness, monitor lost syllabus hours, and review cohort rosters.",
+          actionHtml: `<button type="button" onclick="openAbsenceReportModal()" class="no-print px-3.5 py-2 rounded-md bg-[#1e293b] hover:bg-[#0284c7] text-xs font-semibold text-white transition-colors cursor-pointer shrink-0">Absence Report (PDF)</button>`
+        },
+        evaluations: {
+          kicker: `${semTitle.toUpperCase()} • EVALUATION`,
+          title: "Evaluation Grading & Criteria Rubrics",
+          subtitle: "20-point ENAC spontaneous spoken English assessment cockpit and student feedback bulletins.",
+          actionHtml: `<button type="button" onclick="openStudentGradeReportModal()" class="no-print px-3.5 py-2 rounded-md bg-[#1e293b] hover:bg-[#0284c7] text-xs font-semibold text-white transition-colors cursor-pointer shrink-0">Student Grade Reports (PDF)</button>`
+        },
+        grading: {
+          kicker: `${semTitle.toUpperCase()} • EVALUATION`,
+          title: "Evaluation Grading & Criteria Rubrics",
+          subtitle: "20-point ENAC spontaneous spoken English assessment cockpit and student feedback bulletins.",
+          actionHtml: `<button type="button" onclick="openStudentGradeReportModal()" class="no-print px-3.5 py-2 rounded-md bg-[#1e293b] hover:bg-[#0284c7] text-xs font-semibold text-white transition-colors cursor-pointer shrink-0">Student Grade Reports (PDF)</button>`
+        },
+        rubrics: {
+          kicker: `${semTitle.toUpperCase()} • EVALUATION`,
+          title: "Evaluation Grading & Criteria Rubrics",
+          subtitle: "20-point ENAC spontaneous spoken English assessment cockpit and student feedback bulletins.",
+          actionHtml: `<button type="button" onclick="openStudentGradeReportModal()" class="no-print px-3.5 py-2 rounded-md bg-[#1e293b] hover:bg-[#0284c7] text-xs font-semibold text-white transition-colors cursor-pointer shrink-0">Student Grade Reports (PDF)</button>`
+        },
+        portfolio: {
+          kicker: `${semTitle.toUpperCase()} • PORTFOLIOS`,
+          title: "Student Reflections & Keyword Analytics",
+          subtitle: "Cohort reflection logs, compliance tracking, and module readiness insights.",
+          actionHtml: `<button type="button" onclick="openPortfolioReportModal()" class="no-print px-3.5 py-2 rounded-md bg-[#1e293b] hover:bg-[#0284c7] text-xs font-semibold text-white transition-colors cursor-pointer shrink-0">Compliance Report (PDF)</button>`
+        }
       };
       const meta = metaMap[tabKey];
       if (!meta) return '';
       return `
-        <div class="space-y-1.5 border-b border-slate-200 pb-4">
-          <div class="font-mono text-xs uppercase tracking-wider text-slate-500">${meta.kicker}</div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">${meta.title}</h2>
+        <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">${meta.kicker}</div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">${meta.title}</h2>
+            <p class="text-sm text-slate-600">${meta.subtitle}</p>
+          </div>
+          ${meta.actionHtml || ''}
         </div>
       `;
     }

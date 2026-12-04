@@ -13,9 +13,8 @@ function getPortfolioDataForSemester(num) {
 
       if (activePortfolioModule !== 1) {
         return `
-          <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 text-center space-y-1.5">
-            <div class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
-              <span>⏳</span>
+          <div class="bg-white rounded-none p-5 border border-slate-200 text-center space-y-1.5">
+            <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-sm border border-slate-200">
               <span>Module ${activePortfolioModule} Reflections Pending</span>
             </div>
             <p class="text-xs text-slate-500 max-w-md mx-auto pt-1">
@@ -31,25 +30,21 @@ function getPortfolioDataForSemester(num) {
 
       return `
         <!-- Cohort Insights & Reflections Summary Card (Bento Grid) -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 space-y-3.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-amber-100 border border-amber-200 text-amber-900 flex items-center justify-center text-sm shadow-2xs font-bold">
-                </div>
-              <div>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
-                  Cohort Insights &amp; Reflections
-                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                    Module 1 Pulse
-                  </span>
-                </h3>
-                <p class="text-[11px] text-slate-500">
-                  Synthesized from ${submissions} student reflection logs • Readiness Self-Assessment: <strong class="text-slate-800">${feConfidence}/10</strong> • Target: <strong class="text-slate-800">${targetLevel}</strong>
-                </p>
-              </div>
+        <div class="bg-white rounded-none p-4 sm:p-5 border border-slate-200 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+            <div>
+              <h3 class="text-xs sm:text-sm font-semibold text-slate-900 flex items-center gap-2">
+                Cohort Insights &amp; Reflections
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-sm bg-slate-100 text-slate-700 border border-slate-200">
+                  Module 1 Pulse
+                </span>
+              </h3>
+              <p class="text-[11px] text-slate-500 tabular-nums mt-0.5">
+                Synthesized from ${submissions} student reflection logs • Readiness Self-Assessment: <strong class="text-slate-800">${feConfidence}/10</strong> • Target: <strong class="text-slate-800">${targetLevel}</strong>
+              </p>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+              <span class="text-[10px] font-mono font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-sm border border-slate-200">
                 ${sem.title} • ${sem.tracks}
               </span>
             </div>
@@ -58,14 +53,13 @@ function getPortfolioDataForSemester(num) {
           <!-- 3-Column Bento Grid -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch">
             <!-- Col 1: Top Vocabulary & Idioms -->
-            <div class="bg-slate-50/70 hover:bg-slate-50 rounded-xl p-3.5 border border-slate-200/90 transition-colors flex flex-col justify-between">
+            <div class="bg-slate-50 rounded-none p-3.5 border border-slate-200 flex flex-col justify-between">
               <div class="space-y-2.5">
-                <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
-                  <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <span>✈️</span>
-                    <span>Key Vocabulary &amp; Terms</span>
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span class="text-xs font-semibold text-slate-900">
+                    Key Vocabulary &amp; Terms
                   </span>
-                  <span class="text-[9.5px] font-bold text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200">
+                  <span class="text-[9.5px] font-mono font-semibold text-slate-600 bg-white px-2 py-0.5 rounded-sm border border-slate-200">
                     Aeronautical &amp; Travel
                   </span>
                 </div>
@@ -110,15 +104,14 @@ function getPortfolioDataForSemester(num) {
             </div>
 
             <!-- Col 2: Common Spoken & Grammar Traps -->
-            <div class="bg-slate-50/70 hover:bg-slate-50 rounded-xl p-3.5 border border-slate-200/90 transition-colors flex flex-col justify-between">
+            <div class="bg-slate-50 rounded-none p-3.5 border border-slate-200 flex flex-col justify-between">
               <div class="space-y-2.5">
-                <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
-                  <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <span>⚠️</span>
-                    <span>Spoken &amp; Grammar Traps</span>
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span class="text-xs font-semibold text-slate-900">
+                    Spoken &amp; Grammar Traps
                   </span>
-                  <span class="text-[9.5px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                    ❌ vs ✅ Golden Rules
+                  <span class="text-[9.5px] font-mono font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-sm border border-rose-200">
+                    Avoid vs. Preferred
                   </span>
                 </div>
                 <div class="space-y-2 text-xs">
@@ -157,14 +150,13 @@ function getPortfolioDataForSemester(num) {
             </div>
 
             <!-- Col 3: Cohort Reflections & Practice Focus -->
-            <div class="bg-slate-50/70 hover:bg-slate-50 rounded-xl p-3.5 border border-slate-200/90 transition-colors flex flex-col justify-between">
+            <div class="bg-slate-50 rounded-none p-3.5 border border-slate-200 flex flex-col justify-between">
               <div class="space-y-2.5">
-                <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
-                  <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <span>🗣️</span>
-                    <span>Cohort Pulse &amp; Focus</span>
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span class="text-xs font-semibold text-slate-900">
+                    Cohort Pulse &amp; Focus
                   </span>
-                  <span class="text-[9.5px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                  <span class="text-[9.5px] font-mono font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-sm border border-amber-200">
                     Teaching Takeaways
                   </span>
                 </div>
@@ -212,19 +204,16 @@ function getPortfolioDataForSemester(num) {
 
       if (!pData || !pData.totalSubmissions || pData.totalSubmissions === 0) {
         return `
-          <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-xs border border-slate-200 text-center space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl shadow-inner">
-              ⏳
-            </div>
-            <div class="max-w-md mx-auto space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">
+          <div class="bg-white rounded-none p-6 sm:p-10 border border-slate-200 text-center space-y-4">
+            <div class="max-w-md mx-auto space-y-2">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-sm border border-slate-200">
                 ${sem.title} • ${sem.tracks}
               </span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 pt-1">Awaiting Student Portfolio Submissions</h3>
+              <h3 class="text-base sm:text-lg font-semibold text-slate-900 pt-1">Awaiting Student Portfolio Submissions</h3>
               <p class="text-xs text-slate-500 leading-relaxed">
                 When students submit their reflection logs via Google Forms, run the automated chat command with your CSV:
               </p>
-              <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs font-bold text-slate-900 inline-block mt-2">
+              <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-none font-mono text-xs font-semibold text-slate-900 inline-block mt-2">
                 Semester ${sem.num} Teachers Portfolio Update
               </div>
               <p class="text-[11px] text-slate-400 pt-2">
@@ -278,38 +267,8 @@ function getPortfolioDataForSemester(num) {
 
       return `
         <div class="space-y-4">
-          <!-- Visual Orientation Header Banner -->
-          <div class="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200">
-            <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div class="md:col-span-4 relative min-h-[140px] sm:min-h-[160px] bg-slate-900">
-                <img 
-                  src="images/ddrs_ag_mod1.jpg" 
-                  alt="Student Language Portfolio & Learning Reflections" 
-                  class="absolute inset-0 w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent flex flex-col justify-end p-3.5 sm:p-4 text-white">
-                  <span class="text-[9.5px] font-black uppercase tracking-wider text-amber-300 font-mono">
-                    ${sem.title} • Portfolio Pulse
-                  </span>
-                  <h4 class="text-xs sm:text-sm font-bold mt-0.5">Cohort Reflections &amp; Data</h4>
-                </div>
-              </div>
-              <div class="md:col-span-8 p-4 sm:p-5 flex flex-col justify-center space-y-2">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono shadow-2xs">
-                    Teacher Guide
-                  </span>
-                  <span class="text-xs font-bold text-slate-800 font-mono">Student Reflection &amp; Cohort Insights</span>
-                </div>
-                <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                  This analytical dashboard synthesizes cumulative student reflections, weekly learning habits, and independent study logs from Google Forms across the entire semester. Review the cohort's top technical buzzwords, high-frequency spoken grammar traps, and authentic student reflections to tailor your upcoming classroom practice and address common oral anxieties before Formative Evaluations.
-                </p>
-              </div>
-            </div>
-          </div>
-
           <!-- Minimalist Control Bar: Group Selector & Module Selector -->
-          <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="bg-white rounded-none p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <!-- Group Selector (Streamlined Group A / Group B) -->
             <div class="flex items-center gap-1.5 text-xs">
               <span class="text-slate-500 font-semibold mr-1">Group:</span>
@@ -317,7 +276,7 @@ function getPortfolioDataForSemester(num) {
                 <button 
                   type="button" 
                   onclick="setMatrixGroupFilter('${grp}')" 
-                  class="px-3 py-1.5 rounded-xl font-bold border transition-all ${activeMatrixGroupFilter === grp ? 'bg-slate-800 text-white border-slate-800 shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 cursor-pointer'}"
+                  class="px-3 py-1.5 rounded-md font-semibold border transition-colors ${activeMatrixGroupFilter === grp ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200 cursor-pointer'}"
                 >
                   ${grp}
                 </button>
@@ -330,45 +289,35 @@ function getPortfolioDataForSemester(num) {
               <button 
                 type="button" 
                 onclick="setPortfolioModule(1)" 
-                class="px-3 py-1.5 rounded-xl font-bold border transition-all ${activePortfolioModule === 1 ? 'bg-slate-800 text-white border-slate-800 shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 cursor-pointer'}"
+                class="px-3 py-1.5 rounded-md font-semibold border transition-colors ${activePortfolioModule === 1 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200 cursor-pointer'}"
               >
                 Module 1 (FE1)
               </button>
               <button 
                 type="button" 
                 onclick="setPortfolioModule(2)" 
-                class="px-3 py-1.5 rounded-xl font-bold border transition-all ${activePortfolioModule === 2 ? 'bg-slate-800 text-white border-slate-800 shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 cursor-pointer'}"
+                class="px-3 py-1.5 rounded-md font-semibold border transition-colors ${activePortfolioModule === 2 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200 cursor-pointer'}"
               >
                 Module 2 (FE2)
               </button>
               <button 
                 type="button" 
                 onclick="setPortfolioModule(3)" 
-                class="px-3 py-1.5 rounded-xl font-bold border transition-all ${activePortfolioModule === 3 ? 'bg-slate-800 text-white border-slate-800 shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 cursor-pointer'}"
+                class="px-3 py-1.5 rounded-md font-semibold border transition-colors ${activePortfolioModule === 3 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200 cursor-pointer'}"
               >
                 Module 3 (FE3)
               </button>
             </div>
 
-            <!-- PDF Report Generator Action Buttons (Mobile-first wrapped) -->
+            <!-- PDF Report Generator Action Button -->
             <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
               <button 
                 type="button" 
-                onclick="openPortfolioReportModal()" 
-                class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer border border-amber-400 shrink-0"
-                title="Generate Official Student Portfolio Compliance & Reflection Digest (PDF)"
-              >
-                <span></span>
-                <span>Compliance Report (PDF)</span>
-              </button>
-              <button 
-                type="button" 
                 onclick="openGroupEntriesDossierModal()" 
-                class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-slate-900 text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer border border-slate-700 shrink-0"
+                class="px-3.5 py-1.5 rounded-md bg-[#1e293b] hover:bg-[#0284c7] text-white font-semibold text-xs transition-colors cursor-pointer shrink-0"
                 title="Generate Complete PDF of All Student Portfolio Entries by Group & Track (e.g. GSEA26A AG GRP A)"
               >
-                <span></span>
-                <span>Group Entries Dossier (PDF)</span>
+                Group Entries Dossier (PDF)
               </button>
             </div>
           </div>
@@ -377,7 +326,7 @@ function getPortfolioDataForSemester(num) {
           ${renderPortfolioInsightsCard(pData, sem)}
 
           <!-- Session Compliance Matrix Table -->
-          <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+          <div class="bg-white rounded-none border border-slate-200 overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
@@ -430,15 +379,15 @@ function getPortfolioDataForSemester(num) {
                         </td>
                         <td class="py-2.5 px-3 text-right whitespace-nowrap">
                           ${st.isComplete ? `
-                            <span class="text-[11px] text-emerald-600 font-medium">✓ Up to date</span>
+                            <span class="text-[11px] text-emerald-600 font-medium">Up to date</span>
                           ` : `
                             <button 
                               type="button" 
                               onclick="copyIndividualMissingReminder('${st.id}')" 
-                              class="text-slate-600 hover:text-slate-900 font-bold text-xs underline cursor-pointer"
+                              class="text-slate-600 hover:text-slate-900 font-semibold text-xs underline cursor-pointer"
                               title="Copy reminder for ${st.name}"
                             >
-                              📋 Copy Reminder
+                              Copy Reminder
                             </button>
                           `}
                         </td>
@@ -452,29 +401,24 @@ function getPortfolioDataForSemester(num) {
         </div>
 
         <!-- Portfolio Report Print / PDF Modal -->
-        <div id="portfolio-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-300 max-h-[92vh] flex flex-col overflow-hidden">
+        <div id="portfolio-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div class="bg-white w-full max-w-5xl rounded-lg border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
             <!-- Modal Control Header (hidden in print) -->
             <div class="no-print p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-slate-800 text-white flex items-center justify-center font-bold text-lg shadow-inner">
-                  🖨️
-                </div>
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Official Portfolio Compliance &amp; Reflection Dossier</h3>
-                  <p class="text-xs text-slate-500">ENAC Official Academic Transcript • Student Self-Evaluation &amp; Reflection Digest</p>
-                </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900">Official Portfolio Compliance &amp; Reflection Dossier</h3>
+                <p class="text-xs text-slate-500">ENAC Official Academic Transcript • Student Self-Evaluation &amp; Reflection Digest</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <!-- Scope Filter -->
-                <select id="port-report-candidate-filter" onchange="renderPortfolioReportPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer">
+                <select id="port-report-candidate-filter" onchange="renderPortfolioReportPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer">
                   <option value="all">All Candidates (Full Promotion Dossier)</option>
                   <option value="grpA">Group A Only</option>
                   <option value="grpB">Group B Only</option>
                 </select>
 
                 <!-- Module Filter -->
-                <select id="port-report-module-filter" onchange="renderPortfolioReportPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer">
+                <select id="port-report-module-filter" onchange="renderPortfolioReportPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer">
                   <option value="1">Module 1 (FE1)</option>
                   <option value="2">Module 2 (FE2)</option>
                   <option value="3">Module 3 (FE3)</option>
@@ -485,20 +429,19 @@ function getPortfolioDataForSemester(num) {
                 <button 
                   type="button" 
                   onclick="window.print()" 
-                  class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 flex items-center gap-2 shadow-sm transition-all cursor-pointer border border-amber-400"
+                  class="px-4 py-2 rounded-md text-xs font-semibold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 transition-colors cursor-pointer border border-amber-400"
                 >
-                  <span>🖨️</span>
-                  <span>Print / Save as PDF</span>
+                  Print / Save as PDF
                 </button>
 
                 <!-- Close Button -->
                 <button 
                   type="button" 
                   onclick="closePortfolioReportModal()" 
-                  class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                  class="px-3 py-2 rounded-md text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
                   title="Close modal"
                 >
-                  ✕
+                  ✕ Close
                 </button>
               </div>
             </div>
@@ -513,35 +456,31 @@ function getPortfolioDataForSemester(num) {
         </div>
 
         <!-- Group Portfolio Entries Print / PDF Modal -->
-        <div id="group-entries-dossier-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-300 max-h-[92vh] flex flex-col overflow-hidden">
+        <div id="group-entries-dossier-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div class="bg-white w-full max-w-5xl rounded-lg border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
             <!-- Modal Control Header (hidden in print) -->
             <div class="no-print p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg shadow-inner">
-                  </div>
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Student Portfolio Entries Dossier</h3>
-                  <p class="text-xs text-slate-500">ENAC Official Academic Digest • Complete Verbatim Student Reflections</p>
-                </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900">Student Portfolio Entries Dossier</h3>
+                <p class="text-xs text-slate-500">ENAC Official Academic Digest • Complete Verbatim Student Reflections</p>
               </div>
               <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <!-- Group Filter -->
-                <select id="group-dossier-group-filter" onchange="renderGroupEntriesPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer flex-1 sm:flex-initial">
+                <select id="group-dossier-group-filter" onchange="renderGroupEntriesPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer flex-1 sm:flex-initial">
                   <option value="grpA">Group A</option>
                   <option value="grpB">Group B</option>
                   <option value="all">All Groups</option>
                 </select>
 
                 <!-- Track Filter -->
-                <select id="group-dossier-track-filter" onchange="renderGroupEntriesPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer flex-1 sm:flex-initial">
+                <select id="group-dossier-track-filter" onchange="renderGroupEntriesPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer flex-1 sm:flex-initial">
                   <option value="all">All Tracks</option>
                   <option value="AG">AG (General)</option>
                   <option value="AT">AT (Technical)</option>
                 </select>
 
                 <!-- Module Filter -->
-                <select id="group-dossier-module-filter" onchange="renderGroupEntriesPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer flex-1 sm:flex-initial">
+                <select id="group-dossier-module-filter" onchange="renderGroupEntriesPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800 cursor-pointer flex-1 sm:flex-initial">
                   <option value="all">All Modules (Cumulative)</option>
                   <option value="1">Module 1 (FE1)</option>
                   <option value="2">Module 2 (FE2)</option>
@@ -549,7 +488,7 @@ function getPortfolioDataForSemester(num) {
                 </select>
 
                 <!-- Page Break Toggle (Default unchecked for continuous flow without page gaps) -->
-                <label class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-600 font-semibold cursor-pointer px-2 py-1 rounded-lg bg-white border border-slate-200" title="Start each student on a new page when printing or saving as PDF">
+                <label class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-600 font-semibold cursor-pointer px-2 py-1 rounded-md bg-white border border-slate-200" title="Start each student on a new page when printing or saving as PDF">
                   <input type="checkbox" id="group-dossier-page-break" onchange="renderGroupEntriesPrintArea()" class="rounded border-slate-300 text-slate-800 focus:ring-slate-800 cursor-pointer">
                   <span>Page break / student</span>
                 </label>
@@ -558,20 +497,19 @@ function getPortfolioDataForSemester(num) {
                 <button 
                   type="button" 
                   onclick="window.print()" 
-                  class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 flex items-center gap-2 shadow-sm transition-all cursor-pointer border border-amber-400 w-full sm:w-auto justify-center"
+                  class="px-4 py-2 rounded-md text-xs font-semibold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 transition-colors cursor-pointer border border-amber-400 w-full sm:w-auto justify-center"
                 >
-                  <span>🖨️</span>
-                  <span>Print / Save as PDF</span>
+                  Print / Save as PDF
                 </button>
 
                 <!-- Close Button -->
                 <button 
                   type="button" 
                   onclick="closeGroupEntriesDossierModal()" 
-                  class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                  class="px-3 py-2 rounded-md text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
                   title="Close modal"
                 >
-                  ✕
+                  ✕ Close
                 </button>
               </div>
             </div>
@@ -642,9 +580,8 @@ function getPortfolioDataForSemester(num) {
 
       if (!pData || !pData.totalSubmissions || pData.totalSubmissions === 0) {
         container.innerHTML = `
-          <div class="portfolio-report-card bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-3">
-            <span class="text-3xl">⏳</span>
-            <h3 class="text-base font-bold text-slate-900">Awaiting Student Portfolio Submissions</h3>
+          <div class="portfolio-report-card bg-white rounded-none p-8 border border-slate-200 text-center space-y-3">
+            <h3 class="text-base font-semibold text-slate-900">Awaiting Student Portfolio Submissions</h3>
             <p class="text-xs text-slate-500">No student reflection logs have been synchronized for ${sem.title} yet.</p>
           </div>
         `;
@@ -704,17 +641,17 @@ function getPortfolioDataForSemester(num) {
       const modLabel = modNum === 0 ? "Cumulative (All Modules)" : "Module " + modNum + (modNum === 1 ? " (FE1)" : (modNum === 2 ? " (FE2)" : " (FE3)"));
 
       container.innerHTML = `
-        <div class="portfolio-report-card bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="portfolio-report-card bg-white rounded-none p-6 sm:p-8 border border-slate-200 space-y-6">
           <!-- Institutional Header -->
           <div class="flex flex-col sm:flex-row sm:items-start justify-between pb-4 border-b-2 border-slate-800 gap-4">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-black uppercase tracking-widest text-white bg-slate-800 px-2 py-0.5 rounded">
+                <span class="text-[10px] font-mono font-semibold uppercase tracking-widest text-white bg-slate-800 px-2 py-0.5 rounded-sm">
                   ENAC • DÉPARTEMENT LH / LAN
                 </span>
-                <span class="text-[11px] font-mono text-slate-500 font-bold">${sem.title} • ${sem.tracks}</span>
+                <span class="text-[11px] font-mono text-slate-500 font-semibold">${sem.title} • ${sem.tracks}</span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-black text-slate-950 tracking-tight pt-1">
+              <h2 class="text-xl sm:text-2xl font-semibold text-slate-950 tracking-tight pt-1">
                 Official Portfolio Compliance &amp; Reflection Dossier
               </h2>
               <div class="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">
@@ -729,25 +666,25 @@ function getPortfolioDataForSemester(num) {
             </div>
 
             <!-- Executive Summary Metrics -->
-            <div class="shrink-0 flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="shrink-0 flex items-center gap-3 bg-slate-50 p-3 rounded-none border border-slate-200 tabular-nums">
               <div class="text-center px-2">
-                <span class="text-[10px] uppercase font-bold text-slate-500 block">Candidates</span>
-                <span class="text-xl font-black text-slate-900">${displayedStudents.length}</span>
+                <span class="text-[10px] uppercase font-semibold text-slate-500 block">Candidates</span>
+                <span class="text-xl font-semibold text-slate-900">${displayedStudents.length}</span>
               </div>
               <div class="h-8 w-px bg-slate-200"></div>
               <div class="text-center px-2">
-                <span class="text-[10px] uppercase font-bold text-slate-500 block">Verified Logs</span>
-                <span class="text-xl font-black text-slate-900">${totalVerifiedLogs}</span>
+                <span class="text-[10px] uppercase font-semibold text-slate-500 block">Verified Logs</span>
+                <span class="text-xl font-semibold text-slate-900">${totalVerifiedLogs}</span>
               </div>
               <div class="h-8 w-px bg-slate-200"></div>
               <div class="text-center px-2">
-                <span class="text-[10px] uppercase font-bold text-emerald-700 block">Compliance</span>
-                <span class="text-xl font-black text-emerald-700">${complianceRate}%</span>
+                <span class="text-[10px] uppercase font-semibold text-emerald-700 block">Compliance</span>
+                <span class="text-xl font-semibold text-emerald-700">${complianceRate}%</span>
               </div>
               <div class="h-8 w-px bg-slate-200"></div>
               <div class="text-center px-2">
-                <span class="text-[10px] uppercase font-bold text-slate-700 block">Avg FE Conf.</span>
-                <span class="text-xl font-black text-slate-900">${pData.metrics?.avgFeConfidence || '4.1'}/10</span>
+                <span class="text-[10px] uppercase font-semibold text-slate-700 block">Avg FE Conf.</span>
+                <span class="text-xl font-semibold text-slate-900">${pData.metrics?.avgFeConfidence || '4.1'}/10</span>
               </div>
             </div>
           </div>
@@ -755,17 +692,16 @@ function getPortfolioDataForSemester(num) {
           <!-- Candidate Compliance Standings Table -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <span></span>
-                <span>Candidate Reflection Compliance &amp; Progress (Target: ${totalExpected} Sessions)</span>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-800">
+                Candidate Reflection Compliance &amp; Progress (Target: ${totalExpected} Sessions)
               </h3>
-              <span class="text-[11px] text-slate-500 font-mono">${completedCandidates} of ${displayedStudents.length} Complete (${complianceRate}%)</span>
+              <span class="text-[11px] text-slate-500 font-mono tabular-nums">${completedCandidates} of ${displayedStudents.length} Complete (${complianceRate}%)</span>
             </div>
 
-            <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <div class="overflow-x-auto rounded-none border border-slate-200">
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase tracking-wider text-[10px]">
+                  <tr class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200 uppercase tracking-wider text-[10px]">
                     <th class="py-2.5 px-3">Candidate / Student</th>
                     <th class="py-2.5 px-3">Group</th>
                     <th class="py-2.5 px-3 text-center">${atLabel} Track (S1–S4)</th>
@@ -774,13 +710,13 @@ function getPortfolioDataForSemester(num) {
                     <th class="py-2.5 px-3 text-center">Status</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-slate-200">
                   ${candidateRows.map(st => {
                     const statusBadge = st.isComplete
-                      ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Complete</span>'
+                      ? '<span class="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Complete</span>'
                       : (st.isZero
-                        ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">❌ No Entries</span>'
-                        : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">⏳ Partial</span>');
+                        ? '<span class="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-rose-100 text-rose-800 border border-rose-200">No Entries</span>'
+                        : '<span class="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Partial</span>');
 
                     return `
                       <tr class="hover:bg-slate-50/50">
@@ -835,15 +771,14 @@ function getPortfolioDataForSemester(num) {
             <!-- Buzzwords & Traps Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- High Frequency Terminology -->
-              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <span></span>
-                  <span>Core Spoken Vocabulary (High Consensus)</span>
+              <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2">
+                <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                  Core Spoken Vocabulary (High Consensus)
                 </h4>
                 <div class="space-y-1.5 text-xs">
                   ${(pData.topBuzzwords || []).slice(0, 4).map(bw => `
-                    <div class="p-2 bg-white rounded-lg border border-slate-200">
-                      <div class="flex items-center justify-between font-bold text-slate-900">
+                    <div class="p-2 bg-white rounded-none border border-slate-200">
+                      <div class="flex items-center justify-between font-semibold text-slate-900">
                         <span>${bw.term}</span>
                         <span class="text-[10px] text-slate-500 font-normal uppercase">${bw.track.toUpperCase()} • ${bw.category}</span>
                       </div>
@@ -854,23 +789,22 @@ function getPortfolioDataForSemester(num) {
               </div>
 
               <!-- Spoken Traps & Verbatim Takeaways -->
-              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <span>⚠️</span>
-                  <span>Key Pitfalls &amp; Actionable FE Advice</span>
+              <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2">
+                <h4 class="text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                  Key Pitfalls &amp; Actionable FE Advice
                 </h4>
                 <div class="space-y-1.5 text-xs">
                   ${(pData.grammarTraps || []).slice(0, 3).map(gt => `
-                    <div class="p-2 bg-white rounded-lg border border-slate-200">
-                      <span class="font-bold text-slate-900 block">${gt.rule}</span>
+                    <div class="p-2 bg-white rounded-none border border-slate-200">
+                      <span class="font-semibold text-slate-900 block">${gt.rule}</span>
                       <div class="text-[11px] flex items-center gap-2 mt-0.5 font-mono">
                         <span class="text-rose-600 line-through">${gt.wrong}</span>
-                        <span class="text-slate-400">➔</span>
-                        <span class="text-emerald-700 font-bold">${gt.right}</span>
+                        <span class="text-slate-400">&rarr;</span>
+                        <span class="text-emerald-700 font-semibold">${gt.right}</span>
                       </div>
                     </div>
                   `).join("")}
-                  <div class="p-2 bg-amber-50/70 border border-amber-200/80 rounded-lg text-[11px] text-slate-800">
+                  <div class="p-2 bg-amber-50 border border-amber-200 rounded-none text-[11px] text-slate-800">
                     <strong>FE Spoken Advice:</strong> ${pData.cohortReflections?.feAdvice || "Mastering aerodrome spatial zones and active pair discussion reduces mid-sentence hesitations."}
                   </div>
                 </div>
@@ -968,9 +902,8 @@ function getPortfolioDataForSemester(num) {
 
       if (!pData || !pData.totalSubmissions || pData.totalSubmissions === 0) {
         container.innerHTML = `
-          <div class="portfolio-report-card bg-white rounded-2xl p-8 border border-slate-200 text-center space-y-3">
-            <span class="text-3xl">⏳</span>
-            <h3 class="text-base font-bold text-slate-900">Awaiting Student Portfolio Submissions</h3>
+          <div class="portfolio-report-card bg-white rounded-none p-8 border border-slate-200 text-center space-y-3">
+            <h3 class="text-base font-semibold text-slate-900">Awaiting Student Portfolio Submissions</h3>
             <p class="text-xs text-slate-500">No student reflection logs have been synchronized for ${sem.title} yet.</p>
           </div>
         `;
@@ -1144,7 +1077,7 @@ function getPortfolioDataForSemester(num) {
               <!-- Entries Flow (Pure Typography, Zero Nested Boxes) -->
               ${sEntries.length === 0 ? `
                 <div class="py-3 text-xs text-slate-500 italic pl-3 border-l-2 border-slate-300">
-                  ⏳ No reflection entries submitted for ${sName} matching ${trackTag} • ${modLabel}.
+                  No reflection entries submitted for ${sName} matching ${trackTag} • ${modLabel}.
                 </div>
               ` : `
                 <div class="space-y-6">
@@ -1155,22 +1088,22 @@ function getPortfolioDataForSemester(num) {
                         <!-- Session Subtitle Line -->
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-100 text-xs">
                           <div class="flex items-center gap-2">
-                            <span class="font-mono font-bold text-[10px] uppercase px-1.5 py-0.5 rounded text-white ${isAg ? 'bg-sky-800' : 'bg-purple-800'}">
+                            <span class="font-mono font-semibold text-[10px] uppercase px-1.5 py-0.5 rounded-sm text-white ${isAg ? 'bg-[#0284c7]' : 'bg-[#1e293b]'}">
                               ${entry.track}
                             </span>
                             <strong class="text-slate-900">
                               Session ${entry.session} — ${escapeHtml(entry.module || 'Module ' + modNum)}
                             </strong>
-                            <span class="text-slate-400 font-mono text-[11px]">
+                            <span class="text-slate-400 font-mono text-[11px] tabular-nums">
                               (${escapeHtml(entry.timestamp)})
                             </span>
                           </div>
-                          <div class="flex items-center gap-3 font-mono text-[11px]">
+                          <div class="flex items-center gap-3 font-mono text-[11px] tabular-nums">
                             ${entry.feScore !== null && entry.feScore !== undefined ? `
-                              <span class="text-emerald-800 font-bold">🗣️ FE Readiness: ${entry.feScore}/10</span>
+                              <span class="text-emerald-800 font-semibold">FE Readiness: ${entry.feScore}/10</span>
                             ` : ''}
                             ${entry.toeicScore !== null && entry.toeicScore !== undefined ? `
-                              <span class="text-indigo-800 font-bold">TOEIC: ${entry.toeicScore}/10</span>
+                              <span class="text-indigo-800 font-semibold">TOEIC: ${entry.toeicScore}/10</span>
                             ` : ''}
                           </div>
                         </div>
@@ -1178,28 +1111,28 @@ function getPortfolioDataForSemester(num) {
                         <!-- Clean Structured Text Blocks (Zero Boxes) -->
                         <div class="space-y-3 text-xs text-slate-800 leading-relaxed">
                           <div>
-                            <span class="font-bold text-amber-900 uppercase tracking-wider text-[10.5px] block mb-0.5">Key Spoken Vocabulary</span>
+                            <span class="font-semibold text-amber-900 uppercase tracking-wider text-[10.5px] block mb-0.5">Key Spoken Vocabulary</span>
                             <p class="whitespace-pre-line pl-3 border-l-2 border-amber-400 text-slate-700">
                               ${escapeHtml(entry.vocab) || '<span class="text-slate-400 italic">None logged</span>'}
                             </p>
                           </div>
 
                           <div>
-                            <span class="font-bold text-slate-800 uppercase tracking-wider text-[10.5px] block mb-0.5">Lesson Content Review (What I Learnt)</span>
+                            <span class="font-semibold text-slate-800 uppercase tracking-wider text-[10.5px] block mb-0.5">Lesson Content Review (What I Learnt)</span>
                             <p class="whitespace-pre-line pl-3 border-l-2 border-slate-400 text-slate-700">
                               ${escapeHtml(entry.content) || '<span class="text-slate-400 italic">None logged</span>'}
                             </p>
                           </div>
 
                           <div>
-                            <span class="font-bold text-rose-900 uppercase tracking-wider text-[10.5px] block mb-0.5">What I Need to Work On (Weaknesses)</span>
+                            <span class="font-semibold text-rose-900 uppercase tracking-wider text-[10.5px] block mb-0.5">What I Need to Work On (Weaknesses)</span>
                             <p class="whitespace-pre-line pl-3 border-l-2 border-rose-400 text-slate-700">
                               ${escapeHtml(entry.needs) || '<span class="text-slate-400 italic">None logged</span>'}
                             </p>
                           </div>
 
                           <div>
-                            <span class="font-bold text-emerald-900 uppercase tracking-wider text-[10.5px] block mb-0.5">🗣️ Formative Evaluation Application</span>
+                            <span class="font-semibold text-emerald-900 uppercase tracking-wider text-[10.5px] block mb-0.5">Formative Evaluation Application</span>
                             <p class="whitespace-pre-line pl-3 border-l-2 border-emerald-400 text-slate-700">
                               ${escapeHtml(entry.helpFe) || '<span class="text-slate-400 italic">None logged</span>'}
                             </p>

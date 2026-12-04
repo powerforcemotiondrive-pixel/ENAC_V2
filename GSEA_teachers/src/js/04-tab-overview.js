@@ -54,58 +54,130 @@ const WEEKLY_NOTICEBOARD_DATA = {
 
 // ============================================================================
     function renderOverviewTab(sem) {
+      const studentCount = sem.students
+        ? Object.values(sem.students).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0)
+        : 0;
+      const groupCount = sem.students ? Object.keys(sem.students).length : 0;
+      const portfolioData = (typeof getPortfolioDataForSemester === 'function')
+        ? getPortfolioDataForSemester(sem.num || activeSemester)
+        : null;
+
+      const stripEmojis = (str) => String(str || '')
+        .replace(/[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const getArticleTrackCode = (article) => {
+        const match = String(article?.category || '').match(/\((AT|AG|AAS|AP)\)/i);
+        return match ? match[1].toUpperCase() : 'NEWS';
+      };
+
+      const getFilmYearCode = (film) => {
+        const match = String(film?.title || '').match(/\((19\d{2}|20\d{2})\)/);
+        return match ? match[1] : 'FILM';
+      };
+
+      const newsIconSvg = '<svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>';
+      const filmIconSvg = '<svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>';
+
+      const currentWeek = (typeof getCurrentIsoWeek === 'function') ? getCurrentIsoWeek() : 49;
+
+      const portfolioValue = (portfolioData && typeof portfolioData.totalSubmissions === 'number')
+        ? portfolioData.totalSubmissions
+        : '—';
+      const portfolioSub = portfolioData?.lastUpdated
+        ? `Updated ${escapeHtml(portfolioData.lastUpdated)}`
+        : (sem.tracks ? `${escapeHtml(sem.tracks)}` : 'Awaiting submissions');
+
       return `
-        <div class="space-y-6">
-          <!-- Subtle Editorial Aviation Print Banner -->
-          <div class="w-full h-28 overflow-hidden border border-slate-200 bg-slate-100 rounded-none">
-            <img src="./assets/img/header-banner.webp" alt="Commercial aircraft wing cruising above clouds at blue hour" class="w-full h-full object-cover object-center contrast-105 block">
+        <div class="space-y-4">
+          <div>
+            <!-- Block 1: Full-Width Panoramic Banner -->
+            <section class="w-full h-40 sm:h-44 relative overflow-hidden border border-slate-200 bg-[#0f172a]">
+              <img src="./assets/img/enac-library.webp" alt="ENAC Toulouse Campus Library" class="w-full h-full object-cover object-[50%_15%] block">
+              <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/65 to-transparent"></div>
+              <div class="absolute inset-0 px-5 sm:px-6 flex items-center justify-between gap-4">
+                <div class="min-w-0 space-y-1">
+                  <div class="text-sky-300 font-mono text-[10px] uppercase tracking-wider">ENAC &bull; DÉPARTEMENT LANGUES (LH/LAN)</div>
+                  <h2 class="text-xl sm:text-2xl font-semibold text-white tracking-tight truncate">GSEA English Teachers Hub</h2>
+                  <p class="text-xs text-slate-200 truncate">${escapeHtml(sem.title)} &bull; ${escapeHtml(sem.tracks || 'AG & AT')}${sem.teacherFocus ? ` &bull; ${escapeHtml(sem.teacherFocus)}` : ''}</p>
+                </div>
+                <div class="shrink-0">
+                  <a
+                    href="${sem.ecampusUrl || 'https://e-campus.enac.fr/moodle/my/'}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 px-3 py-1.5 rounded-md text-xs font-medium backdrop-blur-xs transition-colors shrink-0"
+                    title="Open official ENAC eCampus Moodle space for ${escapeHtml(sem.title)}"
+                  >
+                    <span>Open ${escapeHtml(sem.title)} on eCampus</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Block 2: Flush 4-Column Semester Telemetry / KPI Strip -->
+            <section class="bg-white border-x border-b border-slate-200 rounded-none grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200" aria-label="Semester Telemetry">
+              <div class="p-3 flex flex-col justify-between gap-1 odd:border-r lg:odd:border-r-0 border-slate-200">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">ACTIVE PROMOTION</div>
+                <div class="font-mono text-lg font-semibold tracking-tight text-slate-900 tabular-nums">${escapeHtml(sem.promotion || '—')}</div>
+                <div class="text-xs text-slate-600">${escapeHtml(sem.title)} &bull; W${currentWeek} Active</div>
+              </div>
+              <div class="p-3 flex flex-col justify-between gap-1 odd:border-r lg:odd:border-r-0 border-slate-200">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">COHORT HEADCOUNT</div>
+                <div class="text-lg font-semibold tracking-tight text-slate-900 tabular-nums">${studentCount > 0 ? `${studentCount} Students` : '—'}</div>
+                <div class="text-xs text-slate-600 tabular-nums">${groupCount > 0 ? `${groupCount} teaching groups` : 'Roster pending'}</div>
+              </div>
+              <div class="p-3 flex flex-col justify-between gap-1 odd:border-r lg:odd:border-r-0 border-slate-200">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">NEXT MILESTONE</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-amber-400/20 border border-amber-400/60 text-amber-900 font-mono text-[10px] font-semibold uppercase tracking-wider">MILESTONE</span>
+                </div>
+                <div class="text-base font-semibold tracking-tight text-slate-900">${escapeHtml(sem.nextMilestone?.title || '—')}</div>
+                <div class="text-xs text-slate-600 tabular-nums">${escapeHtml(sem.nextMilestone?.sub || '')}</div>
+              </div>
+              <div class="p-3 flex flex-col justify-between gap-1 odd:border-r lg:odd:border-r-0 border-slate-200">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">PORTFOLIO SUBMISSIONS</div>
+                <div class="font-mono text-lg font-semibold tracking-tight text-slate-900 tabular-nums">${portfolioValue}</div>
+                <div class="text-xs text-slate-600 tabular-nums">${portfolioSub}</div>
+              </div>
+            </section>
           </div>
 
-          <!-- Compact Editorial Page Header -->
-          <div class="border-b border-slate-200 pb-5 flex flex-wrap items-end justify-between gap-4">
-            <div class="space-y-1">
-              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">ENAC &bull; DÉPARTEMENT LANGUES (LH/LAN)</div>
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">GSEA English Teachers Hub</h2>
-              <p class="text-sm text-slate-600 max-w-[65ch]">${sem.title} &bull; ${sem.tracks || 'AG &amp; AT'}</p>
-            </div>
-            <a
-              href="${sem.ecampusUrl || 'https://e-campus.enac.fr/moodle/my/'}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 hover:border-[#009FE3] text-xs font-semibold text-slate-800 hover:text-[#0284c7] transition-colors shrink-0"
-              title="Open official ENAC eCampus Moodle space for ${sem.title}"
-            >
-              <span>Open ${sem.title} on eCampus</span>
-              <span aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
-
-          <!-- Weekly Noticeboard Header & Inline Callout -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-baseline justify-between gap-3">
-              <h3 class="text-base font-semibold tracking-tight text-slate-900">Weekly Noticeboard &amp; Culture / Media</h3>
-              <div class="flex items-center gap-4 text-xs">
+          <!-- Block 3: Weekly Noticeboard & Culture / Media -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="bg-slate-900 border-l-4 border-[#009FE3] border-b border-slate-200 text-white font-semibold uppercase tracking-wider font-mono text-[11px] sm:text-[12px] px-3 py-2 flex flex-wrap items-center justify-between gap-2 rounded-none">
+              <div class="flex items-center gap-2">
+                <span class="text-[#009FE3]" aria-hidden="true">&rarr;</span>
+                <span>Weekly Noticeboard &amp; Culture / Media</span>
+              </div>
+              <div class="flex items-center gap-4">
                 <button
                   type="button"
                   onclick="openMediaArchiveModal('news')"
-                  class="font-medium text-slate-600 hover:text-[#0284c7] underline underline-offset-2 transition-colors cursor-pointer"
+                  class="text-slate-300 hover:text-white underline underline-offset-2 text-[11px] font-sans font-medium normal-case tracking-normal transition-colors cursor-pointer tabular-nums"
                 >
                   Past Articles (<span id="news-archive-badge">${(window.MEDIA_ARCHIVE_DATA?.news || []).length}</span>)
                 </button>
                 <button
                   type="button"
                   onclick="openMediaArchiveModal('films')"
-                  class="font-medium text-slate-600 hover:text-[#0284c7] underline underline-offset-2 transition-colors cursor-pointer"
+                  class="text-slate-300 hover:text-white underline underline-offset-2 text-[11px] font-sans font-medium normal-case tracking-normal transition-colors cursor-pointer tabular-nums"
                 >
                   Past Films (<span id="films-archive-badge">${(window.MEDIA_ARCHIVE_DATA?.films || []).length}</span>)
                 </button>
               </div>
             </div>
 
+            <div class="w-full h-16 sm:h-20 overflow-hidden border-b border-slate-200 bg-slate-900">
+              <img src="./assets/img/banner-news.webp" alt="Editorial Desk & Classroom Warm-ups" class="w-full h-full object-cover object-center rounded-none block">
+            </div>
+
             <!-- Subtle Single-Line Inline Callout -->
-            <div class="border-l-2 border-[#0284c7] bg-slate-50 border-y border-r border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-xs sm:text-sm text-slate-800">
-                <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#0284c7] mr-2">NEW</span>
+            <div class="bg-slate-50/70 border-b border-slate-200 rounded-none px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800">
+                <span class="px-1.5 py-0.5 rounded-sm bg-sky-50 border border-sky-200 font-mono text-[10px] uppercase tracking-wider font-semibold text-[#0284c7] shrink-0">NEW</span>
                 <span class="font-medium">Listening / Live Traffic Practice Hub &mdash; interactive ATC radio recordings &amp; ICAO calls on eCampus.</span>
               </div>
               <a
@@ -119,9 +191,9 @@ const WEEKLY_NOTICEBOARD_DATA = {
             </div>
 
             <!-- Two-Column Editorial Grid -->
-            <div class="bg-white border border-slate-200 rounded-none grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+            <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
               <!-- Left Column: Speaking Warm-ups -->
-              <div class="p-5 sm:p-6 space-y-5">
+              <div class="p-4 sm:p-5 space-y-4">
                 <div class="space-y-1">
                   <h4 class="text-sm font-semibold text-slate-900">Classroom Speaking Warm-ups (AT &amp; AG)</h4>
                   <p class="text-xs text-slate-500 max-w-[65ch] leading-relaxed">
@@ -129,49 +201,49 @@ const WEEKLY_NOTICEBOARD_DATA = {
                   </p>
                 </div>
 
-                <!-- Up Next Notice -->
-                <div class="border-l-2 border-slate-900 bg-slate-50/70 border-y border-r border-slate-200 p-4 space-y-1">
-                  <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                    ${escapeHtml((WEEKLY_NOTICEBOARD_DATA.upNext?.week || 'WEEKLY NOTICE').split('•')[0].trim())}
-                  </div>
-                  <div class="text-sm font-semibold text-slate-900 leading-snug">
-                    ${escapeHtml(WEEKLY_NOTICEBOARD_DATA.upNext?.headline || 'Weekly Teaching Focus')}
-                  </div>
-                  <p class="text-xs text-slate-600 leading-relaxed max-w-[65ch]">
-                    ${escapeHtml(WEEKLY_NOTICEBOARD_DATA.upNext?.statement || '')}
-                  </p>
-                </div>
-
                 <!-- BBC Articles -->
-                <div class="space-y-4">
-                  ${(WEEKLY_NOTICEBOARD_DATA.articles || []).map(a => `
-                  <div class="border-t border-slate-200 pt-4 space-y-1.5">
-                    <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                      ${escapeHtml(a.category || a.source || 'ARTICLE')}
+                <div class="space-y-3.5">
+                  ${(WEEKLY_NOTICEBOARD_DATA.articles || []).map(a => {
+                    const trackCode = getArticleTrackCode(a);
+                    return `
+                  <div class="border-t border-slate-200 pt-3.5 flex items-start gap-3.5">
+                    <div class="w-12 h-14 shrink-0 bg-[#1e293b] text-white border border-slate-800 border-t-2 border-t-[#009FE3] flex flex-col items-center justify-between py-1.5 px-1" aria-hidden="true">
+                      <span class="font-mono text-[10px] font-semibold tracking-wider text-slate-300 tabular-nums">${escapeHtml(trackCode)}</span>
+                      ${newsIconSvg}
+                      <span class="font-mono text-[9px] uppercase tracking-wider text-slate-400">BBC</span>
                     </div>
-                    <h5 class="text-sm font-semibold text-slate-900 leading-snug">
-                      ${escapeHtml(a.title || '')}
-                    </h5>
-                    <p class="text-xs text-slate-600 leading-relaxed max-w-[65ch]">
-                      ${escapeHtml(a.summary || '')}
-                    </p>
-                    <div class="pt-0.5">
-                      <a
-                        href="${escapeHtml(a.url || '#')}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-xs font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1"
-                      >
-                        <span>Read on ${escapeHtml(a.source || 'BBC')}</span>
-                        <span aria-hidden="true">&nearr;</span>
-                      </a>
+                    <div class="min-w-0 flex-1 space-y-1.5">
+                      <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                        ${escapeHtml(stripEmojis(a.category || a.source || 'ARTICLE'))}
+                      </div>
+                      <h5 class="text-sm font-semibold text-slate-900 leading-snug">
+                        ${escapeHtml(a.title || '')}
+                      </h5>
+                      <p class="text-xs text-slate-600 leading-relaxed max-w-[65ch]">
+                        ${escapeHtml(a.summary || '')}
+                      </p>
+                      <div class="pt-0.5">
+                        <a
+                          href="${escapeHtml(a.url || '#')}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-xs font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>Read on ${escapeHtml(a.source || 'BBC')}</span>
+                          <span aria-hidden="true">&nearr;</span>
+                        </a>
+                      </div>
                     </div>
-                  </div>`).join('')}
+                  </div>`;
+                  }).join('')}
                 </div>
               </div>
 
               <!-- Right Column: Cultural Cinema & Independent Listening -->
-              <div class="p-5 sm:p-6 space-y-5">
+              <div class="p-4 sm:p-5 space-y-4">
+                <div class="w-full h-24 overflow-hidden border border-slate-200 mb-3 bg-slate-900">
+                  <img src="./assets/img/banner-cinema.webp" alt="Independent Cinema Screening Room" class="w-full h-full object-cover object-center block">
+                </div>
                 <div class="space-y-1">
                   <h4 class="text-sm font-semibold text-slate-900">Cultural Cinema &amp; Independent Listening</h4>
                   <p class="text-xs text-slate-500 max-w-[65ch] leading-relaxed">
@@ -180,64 +252,82 @@ const WEEKLY_NOTICEBOARD_DATA = {
                 </div>
 
                 <!-- Film Items -->
-                <div class="space-y-4">
-                  ${(WEEKLY_NOTICEBOARD_DATA.films || []).map(f => `
-                  <div class="border-t border-slate-200 pt-4 space-y-1.5">
-                    <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                      ${escapeHtml(f.badge || 'CINEMA')}
+                <div class="space-y-3.5">
+                  ${(WEEKLY_NOTICEBOARD_DATA.films || []).map(f => {
+                    const yearCode = getFilmYearCode(f);
+                    const cleanBadge = stripEmojis(f.badge) || 'CINEMA';
+                    return `
+                  <div class="border-t border-slate-200 pt-3.5 flex items-start gap-3.5">
+                    <div class="w-12 h-14 shrink-0 bg-slate-100 border border-slate-200 border-t-2 border-t-amber-400 text-slate-800 flex flex-col items-center justify-between py-1.5 px-1" aria-hidden="true">
+                      <span class="font-mono text-[10px] font-semibold tracking-wider text-slate-700 tabular-nums">${escapeHtml(yearCode)}</span>
+                      ${filmIconSvg}
+                      <span class="font-mono text-[9px] uppercase tracking-wider text-slate-500">FILM</span>
                     </div>
-                    <h5 class="text-sm font-semibold text-slate-900 leading-snug">
-                      ${escapeHtml(f.title || '')}
-                    </h5>
-                    ${f.credits ? `<p class="text-xs text-slate-500 max-w-[65ch]">${escapeHtml(f.credits)}</p>` : ''}
-                    <p class="text-xs text-slate-600 leading-relaxed max-w-[65ch]">
-                      ${escapeHtml(f.desc || '')}
-                    </p>
-                    <div class="pt-0.5">
-                      <a
-                        href="${escapeHtml(f.url || '#')}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="text-xs font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1"
-                      >
-                        <span>IMDb</span>
-                        <span aria-hidden="true">&nearr;</span>
-                      </a>
+                    <div class="min-w-0 flex-1 space-y-1.5">
+                      <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                        ${escapeHtml(cleanBadge)}
+                      </div>
+                      <h5 class="text-sm font-semibold text-slate-900 leading-snug">
+                        ${escapeHtml(f.title || '')}
+                      </h5>
+                      ${f.credits ? `<p class="text-xs text-slate-500 max-w-[65ch]">${escapeHtml(f.credits)}</p>` : ''}
+                      <p class="text-xs text-slate-600 leading-relaxed max-w-[65ch]">
+                        ${escapeHtml(f.desc || '')}
+                      </p>
+                      <div class="pt-0.5">
+                        <a
+                          href="${escapeHtml(f.url || '#')}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-xs font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1"
+                        >
+                          <span>IMDb</span>
+                          <span aria-hidden="true">&nearr;</span>
+                        </a>
+                      </div>
                     </div>
-                  </div>`).join('')}
+                  </div>`;
+                  }).join('')}
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Section: Recent Aviation Live Traffic -->
+          <!-- Block 4: Recent Aviation Live Traffic -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 class="text-sm font-semibold text-slate-900">Recent Aviation Live Traffic &amp; ATC Debriefs</h3>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500">VASAVIATION &bull; 2 CASES</span>
+            <div class="bg-slate-900 border-l-4 border-[#009FE3] border-b border-slate-200 text-white font-semibold uppercase tracking-wider font-mono text-[11px] sm:text-[12px] px-3 py-2 flex flex-wrap items-center justify-between gap-2 rounded-none">
+              <div class="flex items-center gap-2">
+                <span class="text-[#009FE3]" aria-hidden="true">&#9889;</span>
+                <span>Recent Aviation Live Traffic &amp; ATC Debriefs</span>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 tabular-nums">VASAVIATION &bull; 2 CASES</span>
             </div>
 
-            <div class="divide-y divide-slate-200">
+            <div class="w-full h-16 sm:h-20 overflow-hidden border-b border-slate-200 bg-slate-900">
+              <img src="./assets/img/banner-traffic.webp" alt="Active Airport Runway & Flight Operations" class="w-full h-full object-cover object-center rounded-none block">
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
               <!-- Case 1: Runway Evacuation (DFW) -->
-              <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-7 flex flex-col space-y-2.5">
-                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+              <div class="p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-500 tabular-nums">
                     <span>CASE 01 &bull; ACTIVE RUNWAY EVACUATION</span>
                     <span>DFW &bull; RWY 17L</span>
                   </div>
                   <h4 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
                     Plane Evacuating on Runway at Busy DFW | Smoke on Board
                   </h4>
-                  <div class="aspect-video w-full rounded-none overflow-hidden bg-slate-950 border border-slate-200">
-                    <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/-LDLo2WhCIU" title="Plane EVACUATING ON RUNWAY at Busy DFW | Smoke on Board!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <div class="w-full max-w-md aspect-video rounded-none overflow-hidden bg-slate-950 border border-slate-200">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/-LDLo2WhCIU" title="Plane EVACUATING ON RUNWAY at Busy DFW | Smoke on Board!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                   </div>
-                  <div class="flex items-center justify-between pt-1 text-xs">
+                  <div class="flex items-center justify-between gap-2 text-xs max-w-md">
                     <span class="text-slate-500">VASAviation &bull; Authentic ATC audio &amp; radar animation</span>
                     <a
                       href="https://www.youtube.com/watch?v=-LDLo2WhCIU"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1"
+                      class="font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1 shrink-0"
                     >
                       <span>Watch on YouTube</span>
                       <span aria-hidden="true">&nearr;</span>
@@ -245,7 +335,7 @@ const WEEKLY_NOTICEBOARD_DATA = {
                   </div>
                 </div>
 
-                <div class="lg:col-span-5 flex flex-col justify-between space-y-4 bg-slate-50 rounded-none p-5 border border-slate-200">
+                <div class="bg-slate-50 rounded-none p-4 border border-slate-200 space-y-3 flex-1 flex flex-col justify-between">
                   <div class="space-y-3">
                     <div class="border-b border-slate-200 pb-2">
                       <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Operational Incident Debrief</div>
@@ -275,25 +365,25 @@ const WEEKLY_NOTICEBOARD_DATA = {
               </div>
 
               <!-- Case 2: Taxiway Collision -->
-              <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-7 flex flex-col space-y-2.5">
-                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+              <div class="p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-500 tabular-nums">
                     <span>CASE 02 &bull; APRON &amp; TAXIWAY COLLISION</span>
                     <span>GROUND MOVEMENT</span>
                   </div>
                   <h4 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
                     Two Planes Collide During Taxi | Ground Control Breakdown
                   </h4>
-                  <div class="aspect-video w-full rounded-none overflow-hidden bg-slate-950 border border-slate-200">
-                    <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/i4IePwbw8kU" title="Two Planes COLLIDE During Taxi | This Error Caused Severe Damage!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <div class="w-full max-w-md aspect-video rounded-none overflow-hidden bg-slate-950 border border-slate-200">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/i4IePwbw8kU" title="Two Planes COLLIDE During Taxi | This Error Caused Severe Damage!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                   </div>
-                  <div class="flex items-center justify-between pt-1 text-xs">
+                  <div class="flex items-center justify-between gap-2 text-xs max-w-md">
                     <span class="text-slate-500">VASAviation &bull; Authentic ground control recordings</span>
                     <a
                       href="https://www.youtube.com/watch?v=i4IePwbw8kU"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1"
+                      class="font-medium text-[#0284c7] hover:underline inline-flex items-center gap-1 shrink-0"
                     >
                       <span>Watch on YouTube</span>
                       <span aria-hidden="true">&nearr;</span>
@@ -301,7 +391,7 @@ const WEEKLY_NOTICEBOARD_DATA = {
                   </div>
                 </div>
 
-                <div class="lg:col-span-5 flex flex-col justify-between space-y-4 bg-slate-50 rounded-none p-5 border border-slate-200">
+                <div class="bg-slate-50 rounded-none p-4 border border-slate-200 space-y-3 flex-1 flex flex-col justify-between">
                   <div class="space-y-3">
                     <div class="border-b border-slate-200 pb-2">
                       <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Operational Incident Debrief</div>

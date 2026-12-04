@@ -17,60 +17,21 @@
     function renderEvaluationsTab(sem) {
       return `
         <div class="space-y-4">
-          <!-- Visual Orientation Header Banner -->
-          <div class="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200">
-            <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div class="md:col-span-4 relative min-h-[140px] sm:min-h-[160px] bg-slate-900">
-                <img 
-                  src="images/fe_aas_mod1.jpg" 
-                  alt="Oral Evaluation & Spoken Criteria Scoring" 
-                  class="absolute inset-0 w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent flex flex-col justify-end p-3.5 sm:p-4 text-white">
-                  <span class="text-[9.5px] font-black uppercase tracking-wider text-amber-300 font-mono">
-                    ${sem.title} • Evaluations
-                  </span>
-                  <h4 class="text-xs sm:text-sm font-bold mt-0.5">Continuous Grading Cockpit</h4>
-                </div>
-              </div>
-              <div class="md:col-span-8 p-4 sm:p-5 flex flex-col justify-center space-y-2">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono shadow-2xs">
-                    Teacher Guide
-                  </span>
-                  <span class="text-xs font-bold text-slate-800 font-mono">20-Point Oral Criteria &amp; Continuous Grading</span>
-                </div>
-                <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                  This official grading cockpit records spontaneous spoken English performance according to the ENAC 20-point assessment rubric. Candidates are evaluated across six communicative criteria, strictly prohibiting scripted reading. Select a student, assign rubric marks, and add constructive qualitative observations. Submitted evaluations calculate weighted averages and generate certified student feedback bulletins.
-                </p>
-              </div>
-            </div>
-          </div>
-
           <!-- Evaluation Form Card -->
-          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200 space-y-5">
+          <div class="bg-white rounded-none p-5 sm:p-6 border border-slate-200 space-y-5">
             <!-- Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-3">
               <div>
-                <span class="text-[10px] font-black uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded-sm border border-slate-200">
                   ${sem.title} • Evaluations
                 </span>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1">Formative &amp; Continuous Evaluation Entry</h2>
+                <h3 class="text-base font-semibold text-slate-900 mt-1">Formative &amp; Continuous Evaluation Entry</h3>
               </div>
               <div class="flex flex-wrap items-center gap-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Evaluation Total:</span>
-                <span id="score-display-pill" class="text-base font-black px-3.5 py-1 rounded-xl bg-amber-400 text-slate-950 font-mono shadow-xs border border-amber-400">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Evaluation Total:</span>
+                <span id="score-display-pill" class="text-base font-semibold px-3.5 py-1 rounded-sm bg-amber-400 text-slate-950 font-mono tabular-nums border border-amber-400">
                   15.5 / 20.0
                 </span>
-                <button 
-                  type="button" 
-                  onclick="openStudentGradeReportModal()" 
-                  class="ml-1 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 flex items-center gap-1.5 shadow-xs cursor-pointer border border-amber-400"
-                  title="Generate Official Student Grade Report / PDF Transcript"
-                >
-                  <span>🖨️</span>
-                  <span>Student Grade Reports (PDF)</span>
-                </button>
               </div>
             </div>
 
@@ -80,32 +41,31 @@
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 
                 <!-- BOX 1: Evaluating Teacher & Cloud Sync Setup -->
-                <div class="p-4 sm:p-5 bg-slate-50/80 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3.5 shadow-2xs">
+                <div class="p-4 sm:p-5 bg-slate-50 rounded-none border border-slate-200 flex flex-col justify-between space-y-3.5">
                   <div>
-                    <div class="flex items-center justify-between pb-2 border-b border-slate-200/80">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-200">
                       <div class="flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center">1</span>
-                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">Evaluating Teacher</h3>
+                        <span class="w-5 h-5 rounded-sm bg-slate-900 text-white font-mono font-semibold text-xs flex items-center justify-center">1</span>
+                        <h3 class="text-xs sm:text-sm font-semibold text-slate-900 uppercase tracking-wide">Evaluating Teacher</h3>
                       </div>
-                      <span id="teacher-auth-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200 shadow-2xs">
-                        🔒 Local Mode
+                      <span id="teacher-auth-status-pill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-sm bg-white text-slate-700 border border-slate-200">
+                        Local Mode
                       </span>
                     </div>
 
                     <!-- Teacher Selector -->
                     <div class="mt-3">
-                      <label class="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
-                        <span>👤</span>
-                        <span>Examiner Identity</span>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">
+                        Examiner Identity
                       </label>
-                      <select id="eval-teacher" onchange="updateTeacherAuthUI();" class="w-full text-xs font-bold p-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-800 cursor-pointer">
+                      <select id="eval-teacher" onchange="updateTeacherAuthUI();" class="w-full text-xs font-semibold p-2.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-800 cursor-pointer">
                         ${(sem.faculty || []).map(f => `<option value="${f.name}">${f.name} (${f.track})</option>`).join('')}
                       </select>
                     </div>
                   </div>
 
                   <!-- Examiner PIN & Cloud Sync Authentication -->
-                  <div class="pt-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs">
+                  <div class="pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
                     <span class="text-[11px] text-slate-500 font-medium">Google Sheet Sync:</span>
                     <div id="teacher-auth-bar" class="flex items-center gap-1.5">
                       <div id="teacher-pin-input-group" class="flex items-center gap-1.5">
@@ -114,25 +74,25 @@
                           id="teacher-pin-input" 
                           maxlength="4" 
                           placeholder="PIN" 
-                          class="w-16 h-8 text-center font-mono font-bold px-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-slate-800 focus:outline-none"
+                          class="w-16 h-8 text-center font-mono font-semibold px-2 rounded-md border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-slate-800 focus:outline-none"
                           onkeydown="if(event.key==='Enter'){event.preventDefault();authenticateTeacherSession();}"
                           title="Enter 4-digit PIN to enable direct Google Sheets cloud sync"
                         />
                         <button 
                           type="button" 
                           onclick="authenticateTeacherSession()" 
-                          class="h-8 px-3 rounded-lg bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-bold text-xs transition-all cursor-pointer shadow-2xs border border-amber-400"
+                          class="h-8 px-3 rounded-md bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-semibold text-xs transition-colors cursor-pointer border border-amber-400"
                           title="Sign in with your Examiner PIN"
                         >
                           Sign In
                         </button>
                       </div>
                       <div id="teacher-signed-in-group" class="hidden items-center gap-2">
-                        <span class="text-xs text-emerald-700 font-bold">✓ Cloud Active</span>
+                        <span class="text-xs text-emerald-700 font-semibold">Cloud Active</span>
                         <button 
                           type="button" 
                           onclick="signOutTeacherSession()" 
-                          class="text-slate-500 hover:text-slate-800 font-bold text-xs underline cursor-pointer p-0.5"
+                          class="text-slate-500 hover:text-slate-800 font-semibold text-xs underline cursor-pointer p-0.5"
                         >
                           Sign Out
                         </button>
@@ -142,12 +102,12 @@
                 </div>
 
                 <!-- BOX 2: Candidate & Milestone Setup -->
-                <div class="p-4 sm:p-5 bg-slate-50/80 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3.5 shadow-2xs">
+                <div class="p-4 sm:p-5 bg-slate-50 rounded-none border border-slate-200 flex flex-col justify-between space-y-3.5">
                   <div>
-                    <div class="flex items-center justify-between pb-2 border-b border-slate-200/80">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-200">
                       <div class="flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center">2</span>
-                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">Candidate &amp; Milestone</h3>
+                        <span class="w-5 h-5 rounded-sm bg-slate-900 text-white font-mono font-semibold text-xs flex items-center justify-center">2</span>
+                        <h3 class="text-xs sm:text-sm font-semibold text-slate-900 uppercase tracking-wide">Candidate &amp; Milestone</h3>
                       </div>
                       <span class="text-xs text-slate-500 font-medium">Evaluation dossier</span>
                     </div>
@@ -156,8 +116,8 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
                       <!-- Milestone -->
                       <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Evaluation Milestone</label>
-                        <select id="eval-milestone" onchange="handleMilestoneChange(); loadStudentGradeForEditing();" class="w-full text-xs font-bold p-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800 cursor-pointer">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Evaluation Milestone</label>
+                        <select id="eval-milestone" onchange="handleMilestoneChange(); loadStudentGradeForEditing();" class="w-full text-xs font-semibold p-2.5 rounded-md border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800 cursor-pointer">
                           <option value="1">Module 1 • FE1 Oral Evaluation</option>
                           <option value="2">Module 2 • FE2 Oral Evaluation</option>
                           <option value="3">Module 3 • FE3 Oral Evaluation</option>
@@ -167,8 +127,8 @@
 
                       <!-- Candidate -->
                       <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Candidate</label>
-                        <select id="eval-student" onchange="loadStudentGradeForEditing();" class="w-full text-xs font-medium p-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800 cursor-pointer">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Candidate</label>
+                        <select id="eval-student" onchange="loadStudentGradeForEditing();" class="w-full text-xs font-medium p-2.5 rounded-md border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800 cursor-pointer">
                           <optgroup label="Group A (${(sem.students.groupA || []).length} students)">
                             ${(sem.students.groupA || []).map(s => `<option value="${s}">${formatStudentName(s)} (Group A)</option>`).join('')}
                           </optgroup>
@@ -185,10 +145,10 @@
 
               <!-- STEP 3: Oral Rubric Scoring (6 Criteria • Total 20 Pts) -->
               <div class="space-y-3 pt-1">
-                <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                   <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center">3</span>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">Oral Rubric Scoring (6 Criteria • Total 20 Pts)</h3>
+                    <span class="w-5 h-5 rounded-sm bg-slate-900 text-white font-mono font-semibold text-xs flex items-center justify-center">3</span>
+                    <h3 class="text-xs sm:text-sm font-semibold text-slate-900 uppercase tracking-wide">Oral Rubric Scoring (6 Criteria • Total 20 Pts)</h3>
                   </div>
                   <span class="text-xs text-slate-500 font-medium">Spontaneous spoken English • Strictly no reading</span>
                 </div>
@@ -196,13 +156,13 @@
                 <!-- 6 Criteria Dropdown Grid (Modules 1, 2, 3) -->
                 <div id="six-criteria-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   <!-- Criterion 1 -->
-                  <div class="p-3.5 bg-slate-50/90 rounded-xl border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
+                  <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <span class="text-xs font-bold text-slate-900 block">1. Fluency &amp; Coherence</span>
-                        <span class="text-[10px] font-bold text-amber-700">Max 4.0 pts</span>
+                        <span class="text-xs font-semibold text-slate-900 block">1. Fluency &amp; Coherence</span>
+                        <span class="text-[10px] font-semibold text-amber-700 tabular-nums">Max 4.0 pts</span>
                       </div>
-                      <select id="crit-1" onchange="recalcScore()" class="text-xs font-bold font-mono p-1.5 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                      <select id="crit-1" onchange="recalcScore()" class="text-xs font-semibold font-mono tabular-nums p-1.5 px-2.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
                         <option value="0.0">0.0</option><option value="0.5">0.5</option><option value="1.0">1.0</option>
                         <option value="1.5">1.5</option><option value="2.0">2.0</option><option value="2.5">2.5</option>
                         <option value="3.0" selected>3.0</option><option value="3.5">3.5</option><option value="4.0">4.0</option>
@@ -212,13 +172,13 @@
                   </div>
 
                   <!-- Criterion 2 -->
-                  <div class="p-3.5 bg-slate-50/90 rounded-xl border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
+                  <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <span class="text-xs font-bold text-slate-900 block">2. Pronunciation &amp; Stress</span>
-                        <span class="text-[10px] font-bold text-amber-700">Max 3.0 pts</span>
+                        <span class="text-xs font-semibold text-slate-900 block">2. Pronunciation &amp; Stress</span>
+                        <span class="text-[10px] font-semibold text-amber-700 tabular-nums">Max 3.0 pts</span>
                       </div>
-                      <select id="crit-2" onchange="recalcScore()" class="text-xs font-bold font-mono p-1.5 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                      <select id="crit-2" onchange="recalcScore()" class="text-xs font-semibold font-mono tabular-nums p-1.5 px-2.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
                         <option value="0.0">0.0</option><option value="0.5">0.5</option><option value="1.0">1.0</option>
                         <option value="1.5">1.5</option><option value="2.0">2.0</option><option value="2.5" selected>2.5</option>
                         <option value="3.0">3.0</option>
@@ -228,13 +188,13 @@
                   </div>
 
                   <!-- Criterion 3 -->
-                  <div class="p-3.5 bg-slate-50/90 rounded-xl border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
+                  <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <span class="text-xs font-bold text-slate-900 block">3. Grammar &amp; Sentence Control</span>
-                        <span class="text-[10px] font-bold text-amber-700">Max 4.0 pts</span>
+                        <span class="text-xs font-semibold text-slate-900 block">3. Grammar &amp; Sentence Control</span>
+                        <span class="text-[10px] font-semibold text-amber-700 tabular-nums">Max 4.0 pts</span>
                       </div>
-                      <select id="crit-3" onchange="recalcScore()" class="text-xs font-bold font-mono p-1.5 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                      <select id="crit-3" onchange="recalcScore()" class="text-xs font-semibold font-mono tabular-nums p-1.5 px-2.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
                         <option value="0.0">0.0</option><option value="0.5">0.5</option><option value="1.0">1.0</option>
                         <option value="1.5">1.5</option><option value="2.0">2.0</option><option value="2.5">2.5</option>
                         <option value="3.0" selected>3.0</option><option value="3.5">3.5</option><option value="4.0">4.0</option>
@@ -244,13 +204,13 @@
                   </div>
 
                   <!-- Criterion 4 -->
-                  <div class="p-3.5 bg-slate-50/90 rounded-xl border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
+                  <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <span class="text-xs font-bold text-slate-900 block">4. Technical Vocabulary</span>
-                        <span class="text-[10px] font-bold text-amber-700">Max 4.0 pts</span>
+                        <span class="text-xs font-semibold text-slate-900 block">4. Technical Vocabulary</span>
+                        <span class="text-[10px] font-semibold text-amber-700 tabular-nums">Max 4.0 pts</span>
                       </div>
-                      <select id="crit-4" onchange="recalcScore()" class="text-xs font-bold font-mono p-1.5 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                      <select id="crit-4" onchange="recalcScore()" class="text-xs font-semibold font-mono tabular-nums p-1.5 px-2.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
                         <option value="0.0">0.0</option><option value="0.5">0.5</option><option value="1.0">1.0</option>
                         <option value="1.5">1.5</option><option value="2.0">2.0</option><option value="2.5">2.5</option>
                         <option value="3.0" selected>3.0</option><option value="3.5">3.5</option><option value="4.0">4.0</option>
@@ -260,13 +220,13 @@
                   </div>
 
                   <!-- Criterion 5 -->
-                  <div class="p-3.5 bg-slate-50/90 rounded-xl border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
+                  <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <span class="text-xs font-bold text-slate-900 block">5. Interaction &amp; Teamwork</span>
-                        <span class="text-[10px] font-bold text-amber-700">Max 2.5 pts</span>
+                        <span class="text-xs font-semibold text-slate-900 block">5. Interaction &amp; Teamwork</span>
+                        <span class="text-[10px] font-semibold text-amber-700 tabular-nums">Max 2.5 pts</span>
                       </div>
-                      <select id="crit-5" onchange="recalcScore()" class="text-xs font-bold font-mono p-1.5 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                      <select id="crit-5" onchange="recalcScore()" class="text-xs font-semibold font-mono tabular-nums p-1.5 px-2.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
                         <option value="0.0">0.0</option><option value="0.5">0.5</option><option value="1.0">1.0</option>
                         <option value="1.5">1.5</option><option value="2.0" selected>2.0</option><option value="2.5">2.5</option>
                       </select>
@@ -275,13 +235,13 @@
                   </div>
 
                   <!-- Criterion 6 -->
-                  <div class="p-3.5 bg-slate-50/90 rounded-xl border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
+                  <div class="p-3.5 bg-slate-50 rounded-none border border-slate-200 space-y-2 hover:border-slate-300 transition-colors">
                     <div class="flex items-center justify-between gap-2">
                       <div>
-                        <span class="text-xs font-bold text-slate-900 block">6. Portfolio &amp; Self-Critique</span>
-                        <span class="text-[10px] font-bold text-amber-700">Max 2.5 pts</span>
+                        <span class="text-xs font-semibold text-slate-900 block">6. Portfolio &amp; Self-Critique</span>
+                        <span class="text-[10px] font-semibold text-amber-700 tabular-nums">Max 2.5 pts</span>
                       </div>
-                      <select id="crit-6" onchange="recalcScore()" class="text-xs font-bold font-mono p-1.5 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+                      <select id="crit-6" onchange="recalcScore()" class="text-xs font-semibold font-mono tabular-nums p-1.5 px-2.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
                         <option value="0.0">0.0</option><option value="0.5">0.5</option><option value="1.0">1.0</option>
                         <option value="1.5">1.5</option><option value="2.0" selected>2.0</option><option value="2.5">2.5</option>
                       </select>
@@ -291,15 +251,15 @@
                 </div>
 
                 <!-- Module 4 Single Grade Dropdown (/20) -->
-                <div id="mod4-criteria-container" class="hidden p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                <div id="mod4-criteria-container" class="hidden p-5 bg-slate-50 rounded-none border border-slate-200 space-y-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <span class="text-xs font-black uppercase tracking-wider text-slate-900 block">Module 4 • Continuous Assessment Grade</span>
+                      <span class="text-xs font-semibold uppercase tracking-wider text-slate-900 block">Module 4 • Continuous Assessment Grade</span>
                       <p class="text-xs text-slate-600 mt-0.5">Overall continuous assessment score out of 20 (0.0 to 20.0 in 0.5 steps).</p>
                     </div>
-                    <div class="flex items-center gap-2 bg-white p-2 px-3 rounded-xl border border-slate-300 shadow-2xs">
-                      <span class="text-xs font-bold text-slate-700">Module 4 Mark:</span>
-                      <select id="crit-mod4" onchange="recalcScore()" class="text-sm font-black font-mono p-1.5 px-3 rounded-lg border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:ring-2 focus:ring-amber-500">
+                    <div class="flex items-center gap-2 bg-white p-2 px-3 rounded-none border border-slate-300">
+                      <span class="text-xs font-semibold text-slate-700">Module 4 Mark:</span>
+                      <select id="crit-mod4" onchange="recalcScore()" class="text-sm font-semibold font-mono tabular-nums p-1.5 px-3 rounded-md border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:ring-2 focus:ring-amber-500">
                         ${Array.from({ length: 41 }, (_, i) => (i * 0.5).toFixed(1)).map(v => `<option value="${v}" ${v === '14.0' ? 'selected' : ''}>${v} / 20.0</option>`).join('')}
                       </select>
                     </div>
@@ -309,45 +269,43 @@
 
               <!-- STEP 4: Written Feedback & Diagnostic Comments -->
               <div class="space-y-3 pt-1">
-                <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                   <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center">4</span>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">Written Feedback &amp; Diagnostic Comments</h3>
+                    <span class="w-5 h-5 rounded-sm bg-slate-900 text-white font-mono font-semibold text-xs flex items-center justify-center">4</span>
+                    <h3 class="text-xs sm:text-sm font-semibold text-slate-900 uppercase tracking-wide">Written Feedback &amp; Diagnostic Comments</h3>
                   </div>
                   <span class="text-xs text-slate-500 font-medium">Printed directly on student grade report transcript</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
-                      <span class="text-emerald-600">✓</span>
-                      <span>Key Strengths &amp; Commendations</span>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">
+                      Key Strengths &amp; Commendations
                     </label>
-                    <textarea id="eval-strengths" rows="3" placeholder="Spontaneous delivery, accurate specialized terminology, strong teamwork..." class="w-full text-xs p-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800"></textarea>
+                    <textarea id="eval-strengths" rows="3" placeholder="Spontaneous delivery, accurate specialized terminology, strong teamwork..." class="w-full text-xs p-2.5 rounded-md border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800"></textarea>
                   </div>
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
-                      <span class="text-amber-600">🎯</span>
-                      <span>Target Areas for Improvement</span>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">
+                      Target Areas for Improvement
                     </label>
-                    <textarea id="eval-targets" rows="3" placeholder="Syllable stress on target nouns, modal verbs of obligation, smoother handovers..." class="w-full text-xs p-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800"></textarea>
+                    <textarea id="eval-targets" rows="3" placeholder="Syllable stress on target nouns, modal verbs of obligation, smoother handovers..." class="w-full text-xs p-2.5 rounded-md border border-slate-300 bg-white focus:ring-2 focus:ring-slate-800"></textarea>
                   </div>
                 </div>
               </div>
 
               <!-- STEP 5: Review, Save & Export Dossier -->
-              <div class="p-4 sm:p-5 bg-slate-900 text-white rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
+              <div class="p-4 sm:p-5 bg-[#1e293b] text-white rounded-none border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
                 <div class="flex items-center gap-3.5">
-                  <div class="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center font-bold text-xs text-amber-400 border border-slate-700">
+                  <div class="w-8 h-8 rounded-sm bg-slate-800 flex items-center justify-center font-mono font-semibold text-xs text-amber-400 border border-slate-700">
                     5
                   </div>
                   <div>
-                    <div class="flex items-center gap-2">
-                      <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total:</span>
-                      <span id="score-display-pill-bottom" class="text-base font-black px-3.5 py-1 rounded-xl bg-amber-400 text-slate-950 font-mono shadow-xs border border-amber-400">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total:</span>
+                      <span id="score-display-pill-bottom" class="text-base font-semibold px-3.5 py-1 rounded-sm bg-amber-400 text-slate-950 font-mono tabular-nums border border-amber-400">
                         15.5 / 20.0
                       </span>
-                      <span id="score-grade-band" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700">
+                      <span id="score-grade-band" class="text-xs font-semibold px-2.5 py-1 rounded-sm bg-slate-800 text-amber-300 border border-slate-700">
                         Good Progress
                       </span>
                     </div>
@@ -359,18 +317,16 @@
                   <button 
                     type="button" 
                     onclick="openStudentGradeReportModal()" 
-                    class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-slate-800 hover:bg-slate-700 text-white flex items-center gap-1.5 cursor-pointer border border-slate-700"
+                    class="px-3.5 py-2 rounded-md text-xs font-semibold transition-colors bg-slate-800 hover:bg-slate-700 text-white cursor-pointer border border-slate-700"
                     title="Open Dossier / Print Student Grade Report"
                   >
-                    <span>🖨️</span>
-                    <span>Grade Report (PDF)</span>
+                    Grade Report (PDF)
                   </button>
                   <button 
                     type="submit" 
-                    class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-black text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer border border-amber-400"
+                    class="px-5 py-2 rounded-md bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-semibold text-xs transition-colors cursor-pointer border border-amber-400"
                   >
-                    <span>💾</span>
-                    <span>Save Evaluation Record</span>
+                    Save Evaluation Record
                   </button>
                 </div>
               </div>
@@ -379,34 +335,27 @@
         </div>
 
         <!-- Grade Report Print / PDF Modal -->
-        <div id="grade-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-300 max-h-[92vh] flex flex-col overflow-hidden">
+        <div id="grade-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div class="bg-white w-full max-w-5xl rounded-lg border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
             <!-- Modal Control Header (hidden in print) -->
             <div class="no-print p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-slate-800 text-white flex items-center justify-center font-bold text-lg shadow-inner">
-                  🖨️
-                </div>
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Student Continuous Assessment &amp; Grade Reports</h3>
-                  <p class="text-xs text-slate-500">Official ENAC Transcripts, Criteria Marks, Key Strengths &amp; Target Areas</p>
-                </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900">Student Continuous Assessment &amp; Grade Reports</h3>
+                <p class="text-xs text-slate-500">Official ENAC Transcripts, Criteria Marks, Key Strengths &amp; Target Areas</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <!-- Candidate Filter -->
-                <select id="report-candidate-filter" onchange="renderGradeReportPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800">
+                <select id="report-candidate-filter" onchange="renderGradeReportPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800">
                   <option value="all">All Candidates (Full Promotion Dossier)</option>
                   <!-- Populated dynamically -->
                 </select>
-                <button type="button" onclick="loadGradeReportsFromBackend(true)" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center gap-1.5 cursor-pointer" title="Fetch fresh records from Google Sheet">
-                  <span>🔄</span>
-                  <span>Sync Cloud</span>
+                <button type="button" onclick="loadGradeReportsFromBackend(true)" class="px-3 py-2 rounded-md text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="Fetch fresh records from Google Sheet">
+                  Sync Cloud
                 </button>
-                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5 cursor-pointer border border-amber-400">
-                  <span>🖨️</span>
-                  <span>Print / Save as PDF</span>
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-md text-xs font-semibold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 transition-colors cursor-pointer border border-amber-400">
+                  Print / Save as PDF
                 </button>
-                <button type="button" onclick="closeStudentGradeReportModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all cursor-pointer">
+                <button type="button" onclick="closeStudentGradeReportModal()" class="px-3 py-2 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
                   ✕ Close
                 </button>
               </div>
@@ -444,14 +393,14 @@
       const isAuthenticated = activeTeacherPin && (activeAuthenticatedTeacher === selectedTeacher || !activeAuthenticatedTeacher);
 
       if (isAuthenticated && pill && inputGroup && signedInGroup) {
-        pill.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center whitespace-nowrap shadow-2xs";
-        pill.textContent = "✓ Cloud Active: " + selectedTeacher;
+        pill.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-sm bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center whitespace-nowrap";
+        pill.textContent = "Cloud Active: " + selectedTeacher;
         inputGroup.classList.add('hidden');
         signedInGroup.classList.remove('hidden');
         signedInGroup.classList.add('flex');
       } else if (pill && inputGroup && signedInGroup) {
-        pill.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200 flex items-center whitespace-nowrap shadow-2xs";
-        pill.textContent = "🔒 Local Mode";
+        pill.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-sm bg-white text-slate-700 border border-slate-200 flex items-center whitespace-nowrap";
+        pill.textContent = "Local Mode";
         inputGroup.classList.remove('hidden');
         signedInGroup.classList.add('hidden');
         signedInGroup.classList.remove('flex');
@@ -512,14 +461,14 @@
           const res = await fetch(GRADING_SCRIPT_URL + "?action=ping&_t=" + Date.now());
           const data = await res.json();
           if (data.success) {
-            badge.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300";
-            badge.innerHTML = "🟢 Google Sheet Live";
+            badge.className = "text-[10px] font-semibold px-2.5 py-1 rounded-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
+            badge.innerHTML = "Google Sheet Live";
             return;
           }
         } catch (e) {}
       }
-      badge.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200";
-      badge.innerHTML = "⚪ Local Storage Mode";
+      badge.className = "text-[10px] font-semibold px-2.5 py-1 rounded-sm bg-slate-100 text-slate-600 border border-slate-200";
+      badge.innerHTML = "Local Storage Mode";
     }
 
     function handleMilestoneChange() {
@@ -569,16 +518,16 @@
       const bandEl = document.getElementById('score-grade-band');
       if (bandEl) {
         if (total >= 16.0) {
-          bandEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-700/60";
+          bandEl.className = "text-xs font-semibold px-2.5 py-1 rounded-sm bg-emerald-950 text-emerald-300 border border-emerald-700/60";
           bandEl.textContent = "Distinction / Excellent";
         } else if (total >= 14.0) {
-          bandEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-slate-700";
+          bandEl.className = "text-xs font-semibold px-2.5 py-1 rounded-sm bg-slate-800 text-amber-300 border border-slate-700";
           bandEl.textContent = "Good Progress";
         } else if (total >= 10.0) {
-          bandEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700";
+          bandEl.className = "text-xs font-semibold px-2.5 py-1 rounded-sm bg-slate-800 text-slate-300 border border-slate-700";
           bandEl.textContent = "Satisfactory / Pass";
         } else {
-          bandEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-800/60";
+          bandEl.className = "text-xs font-semibold px-2.5 py-1 rounded-sm bg-rose-950 text-rose-300 border border-rose-800/60";
           bandEl.textContent = "Needs Support";
         }
       }
@@ -611,12 +560,11 @@
             <button 
               type="button" 
               onclick="selectStudentForGrading('${student}', ${modNum})" 
-              class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer border ${isCurrent ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}"
+              class="px-2.5 py-1 rounded-md text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer border tabular-nums ${isCurrent ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}"
               title="Click to edit ${modLabel} evaluation"
             >
               <span>${modLabel}:</span>
               <span>${score}/20</span>
-              <span>✏️</span>
             </button>
           `;
         } else {
@@ -624,7 +572,7 @@
             <button 
               type="button" 
               onclick="selectStudentForGrading('${student}', ${modNum})" 
-              class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all flex items-center gap-1 cursor-pointer border ${isCurrent ? 'bg-slate-700 text-white border-slate-700 shadow-2xs' : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'}"
+              class="px-2.5 py-1 rounded-md text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer border ${isCurrent ? 'bg-slate-800 text-white border-slate-800' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}"
               title="Click to evaluate ${modLabel}"
             >
               <span>${modLabel}: --</span>
@@ -675,7 +623,7 @@
 
         const statusMsg = document.getElementById('submit-status-msg');
         if (statusMsg) {
-          statusMsg.innerHTML = '<span class="text-amber-400 font-bold">✏️ Loaded existing record (' + parseFloat(existingLog.total).toFixed(1) + '/20) for editing</span>';
+          statusMsg.innerHTML = '<span class="text-amber-300 font-semibold">Loaded existing record (' + parseFloat(existingLog.total).toFixed(1) + '/20) for editing</span>';
         }
       } else {
         if (moduleNum === 4) {
@@ -794,7 +742,7 @@
       const hasValidTeacherAuth = activeTeacherPin && (activeAuthenticatedTeacher === teacher || !activeAuthenticatedTeacher);
 
       if (hasValidTeacherAuth && typeof GRADING_SCRIPT_URL !== 'undefined' && GRADING_SCRIPT_URL && GRADING_SCRIPT_URL.startsWith('http')) {
-        if (msg) msg.innerHTML = '<span class="text-amber-400 font-bold">⏳ Syncing with Google Sheets...</span>';
+        if (msg) msg.innerHTML = '<span class="text-amber-300 font-semibold">Syncing with Google Sheets...</span>';
         fetch(GRADING_SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -805,24 +753,24 @@
           })
         }).then(res => res.json()).then(data => {
           if (data.success) {
-            if (msg) msg.innerHTML = '<span class="text-emerald-400 font-bold">✓ Synced to Google Sheet &amp; Local Storage (' + total.toFixed(1) + '/20)</span>';
+            if (msg) msg.innerHTML = '<span class="text-emerald-300 font-semibold">Synced to Google Sheet &amp; Local Storage (' + total.toFixed(1) + '/20)</span>';
             setTimeout(() => { if (msg) msg.textContent = ""; }, 5000);
             loadGradeReportsFromBackend(true);
           } else {
-            if (msg) msg.innerHTML = '<span class="text-amber-300 font-bold">⚠️ Saved locally to browser (' + (data.message || 'Sheet sync pending') + ')</span>';
+            if (msg) msg.innerHTML = '<span class="text-amber-300 font-semibold">Saved locally to browser (' + (data.message || 'Sheet sync pending') + ')</span>';
           }
         }).catch(err => {
           console.warn("Backend sync offline, saved locally:", err);
-          if (msg) msg.innerHTML = '<span class="text-emerald-400 font-bold">✓ Saved locally (Offline mode: ' + total.toFixed(1) + '/20)</span>';
+          if (msg) msg.innerHTML = '<span class="text-emerald-300 font-semibold">Saved locally (Offline mode: ' + total.toFixed(1) + '/20)</span>';
           setTimeout(() => { if (msg) msg.textContent = ""; }, 5000);
         });
       } else {
         // Saved locally without PIN blocker
         if (msg) {
           if (!activeTeacherPin) {
-            msg.innerHTML = '<span class="text-emerald-400 font-bold">✓ Saved ' + formatStudentName(student) + ' (' + total.toFixed(1) + '/20) locally to browser • Enter PIN to sync sheet</span>';
+            msg.innerHTML = '<span class="text-emerald-300 font-semibold">Saved ' + formatStudentName(student) + ' (' + total.toFixed(1) + '/20) locally to browser • Enter PIN to sync sheet</span>';
           } else {
-            msg.innerHTML = '<span class="text-emerald-400 font-bold">✓ Saved ' + formatStudentName(student) + ' (' + total.toFixed(1) + '/20) locally!</span>';
+            msg.innerHTML = '<span class="text-emerald-300 font-semibold">Saved ' + formatStudentName(student) + ' (' + total.toFixed(1) + '/20) locally!</span>';
           }
           setTimeout(() => { if (msg) msg.textContent = ""; }, 6000);
         }
@@ -956,7 +904,7 @@
       });
 
       if (candidatesToRender.length === 0) {
-        container.innerHTML = '<div class="p-8 text-center text-slate-500 bg-white rounded-xl">No student records found.</div>';
+        container.innerHTML = '<div class="p-8 text-center text-slate-500 bg-white rounded-none border border-slate-200">No student records found.</div>';
         return;
       }
 
@@ -979,43 +927,42 @@
         const band = avg ? getCefrBand(avg) : null;
 
         return `
-          <div class="student-bulletin-card bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <div class="student-bulletin-card bg-white rounded-none p-6 sm:p-8 border border-slate-200 space-y-6">
             <!-- Official Transcript Header -->
             <div class="flex flex-col sm:flex-row sm:items-start justify-between pb-4 border-b-2 border-slate-800 gap-4">
               <div class="space-y-1">
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-black uppercase tracking-widest text-white bg-slate-800 px-2 py-0.5 rounded">
+                  <span class="text-[10px] font-mono font-semibold uppercase tracking-widest text-white bg-slate-800 px-2 py-0.5 rounded-sm">
                     ENAC • DÉPARTEMENT LH / LAN
                   </span>
-                  <span class="text-[11px] font-mono text-slate-500 font-bold">${sem.title} • ${sem.tracks}</span>
+                  <span class="text-[11px] font-mono text-slate-500 font-semibold">${sem.title} • ${sem.tracks}</span>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-black text-slate-950 tracking-tight pt-1">
+                <h2 class="text-xl sm:text-2xl font-semibold text-slate-950 tracking-tight pt-1">
                   Continuous Assessment &amp; Formative Evaluation Report
                 </h2>
                 <div class="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">
-                  <span class="font-bold">Candidate: <strong class="text-slate-950 font-mono text-sm">${candidate.name}</strong></span>
+                  <span class="font-semibold">Candidate: <strong class="text-slate-950 font-mono text-sm">${candidate.name}</strong></span>
                   <span>•</span>
                   <span>Class Group: <strong>${candidate.group}</strong></span>
                   <span>•</span>
-                  <span>Academic Year: <strong>2026–2027</strong></span>
+                  <span>Academic Year: <strong class="tabular-nums">2026–2027</strong></span>
                 </div>
               </div>
 
               <!-- Overall Grade Box -->
-              <div class="shrink-0 text-left sm:text-right bg-slate-50 sm:bg-transparent p-3 sm:p-0 rounded-xl border sm:border-0 border-slate-200">
-                <span class="text-[10px] uppercase font-bold tracking-wider text-slate-500 block">Semester Average</span>
-                <span class="text-2xl sm:text-3xl font-black font-mono text-slate-900 block">
+              <div class="shrink-0 text-left sm:text-right bg-slate-50 sm:bg-transparent p-3 sm:p-0 rounded-none border sm:border-0 border-slate-200">
+                <span class="text-[10px] uppercase font-semibold tracking-wider text-slate-500 block">Semester Average</span>
+                <span class="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-slate-900 block">
                   ${avg !== null ? avg + ' / 20.0' : '-- / 20.0'}
                 </span>
-                ${band ? `<span class="inline-block mt-1 text-[10px] font-black px-2 py-0.5 rounded-md border ${band.color}">${band.label}</span>` : ''}
+                ${band ? `<span class="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-sm border ${band.color}">${band.label}</span>` : ''}
               </div>
             </div>
 
             <!-- Module Evaluations Breakdown -->
             <div class="space-y-4">
-              <h4 class="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5 pb-1 border-b border-slate-200">
-                <span>📋</span>
-                <span>Module Evaluation Records &amp; Criteria Breakdown</span>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-800 pb-1 border-b border-slate-200">
+                Module Evaluation Records &amp; Criteria Breakdown
               </h4>
 
               <div class="grid grid-cols-1 gap-4">
@@ -1023,18 +970,17 @@
                   const log = mod.log;
                   if (!log) {
                     return `
-                      <div class="p-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/50 flex items-center justify-between text-xs">
-                        <span class="font-bold text-slate-600">${mod.title}</span>
+                      <div class="p-4 rounded-none border border-dashed border-slate-200 bg-slate-50 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-600">${mod.title}</span>
                         <div class="flex items-center gap-2">
                           <span class="text-slate-400 font-mono italic">Awaiting Oral Evaluation</span>
                           <button 
                             type="button" 
                             onclick="editEvaluationFromReport('${candidate.id}', ${mod.num})" 
-                            class="no-print px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center gap-1 cursor-pointer"
+                            class="no-print px-2.5 py-1 rounded-md text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
                             title="Start evaluation for this module"
                           >
-                            <span>➕</span>
-                            <span>Evaluate</span>
+                            + Evaluate
                           </button>
                         </div>
                       </div>
@@ -1045,24 +991,23 @@
                   const sc = log.scores || {};
 
                   return `
-                    <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/80 space-y-3">
-                      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-slate-200/80 gap-2">
+                    <div class="p-4 sm:p-5 rounded-none border border-slate-200 bg-slate-50 space-y-3">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-slate-200 gap-2">
                         <div>
-                          <span class="text-xs sm:text-sm font-black text-slate-900 block">${mod.title}</span>
+                          <span class="text-xs sm:text-sm font-semibold text-slate-900 block">${mod.title}</span>
                           <span class="text-[11px] text-slate-500">Evaluator: <strong>${log.teacher || 'Accredited Teacher'}</strong> • Logged: ${log.timestamp || 'Recorded'}</span>
                         </div>
                         <div class="text-left sm:text-right flex items-center gap-2">
-                          <span class="text-base sm:text-lg font-black font-mono text-slate-900 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
+                          <span class="text-base sm:text-lg font-semibold font-mono tabular-nums text-slate-900 bg-white px-2.5 py-1 rounded-sm border border-slate-200">
                             ${parseFloat(log.total).toFixed(1)} / 20.0
                           </span>
                           <button 
                             type="button" 
                             onclick="editEvaluationFromReport('${candidate.id}', ${mod.num})" 
-                            class="no-print px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition-all flex items-center gap-1 cursor-pointer"
+                            class="no-print px-2.5 py-1 rounded-md text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors cursor-pointer"
                             title="Edit this evaluation in the form"
                           >
-                            <span>✏️</span>
-                            <span>Edit</span>
+                            Edit
                           </button>
                         </div>
                       </div>
@@ -1070,34 +1015,34 @@
                       <!-- Criteria Breakdown (Modules 1, 2, 3) -->
                       ${!isMod4 ? `
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
-                          <div class="p-2 bg-white rounded-lg border border-slate-200">
-                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Fluency (4)</span>
-                            <span class="font-mono font-bold text-slate-900">${sc.c1 !== undefined ? sc.c1 : '--'} / 4.0</span>
+                          <div class="p-2 bg-white rounded-none border border-slate-200">
+                            <span class="text-[9px] uppercase font-semibold text-slate-400 block">Fluency (4)</span>
+                            <span class="font-mono font-semibold tabular-nums text-slate-900">${sc.c1 !== undefined ? sc.c1 : '--'} / 4.0</span>
                           </div>
-                          <div class="p-2 bg-white rounded-lg border border-slate-200">
-                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Stress (3)</span>
-                            <span class="font-mono font-bold text-slate-900">${sc.c2 !== undefined ? sc.c2 : '--'} / 3.0</span>
+                          <div class="p-2 bg-white rounded-none border border-slate-200">
+                            <span class="text-[9px] uppercase font-semibold text-slate-400 block">Stress (3)</span>
+                            <span class="font-mono font-semibold tabular-nums text-slate-900">${sc.c2 !== undefined ? sc.c2 : '--'} / 3.0</span>
                           </div>
-                          <div class="p-2 bg-white rounded-lg border border-slate-200">
-                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Grammar (4)</span>
-                            <span class="font-mono font-bold text-slate-900">${sc.c3 !== undefined ? sc.c3 : '--'} / 4.0</span>
+                          <div class="p-2 bg-white rounded-none border border-slate-200">
+                            <span class="text-[9px] uppercase font-semibold text-slate-400 block">Grammar (4)</span>
+                            <span class="font-mono font-semibold tabular-nums text-slate-900">${sc.c3 !== undefined ? sc.c3 : '--'} / 4.0</span>
                           </div>
-                          <div class="p-2 bg-white rounded-lg border border-slate-200">
-                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Vocab (4)</span>
-                            <span class="font-mono font-bold text-slate-900">${sc.c4 !== undefined ? sc.c4 : '--'} / 4.0</span>
+                          <div class="p-2 bg-white rounded-none border border-slate-200">
+                            <span class="text-[9px] uppercase font-semibold text-slate-400 block">Vocab (4)</span>
+                            <span class="font-mono font-semibold tabular-nums text-slate-900">${sc.c4 !== undefined ? sc.c4 : '--'} / 4.0</span>
                           </div>
-                          <div class="p-2 bg-white rounded-lg border border-slate-200">
-                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Teamwork (2.5)</span>
-                            <span class="font-mono font-bold text-slate-900">${sc.c5 !== undefined ? sc.c5 : '--'} / 2.5</span>
+                          <div class="p-2 bg-white rounded-none border border-slate-200">
+                            <span class="text-[9px] uppercase font-semibold text-slate-400 block">Teamwork (2.5)</span>
+                            <span class="font-mono font-semibold tabular-nums text-slate-900">${sc.c5 !== undefined ? sc.c5 : '--'} / 2.5</span>
                           </div>
-                          <div class="p-2 bg-white rounded-lg border border-slate-200">
-                            <span class="text-[9px] uppercase font-bold text-slate-400 block">Portfolio (2.5)</span>
-                            <span class="font-mono font-bold text-slate-900">${sc.c6 !== undefined ? sc.c6 : '--'} / 2.5</span>
+                          <div class="p-2 bg-white rounded-none border border-slate-200">
+                            <span class="text-[9px] uppercase font-semibold text-slate-400 block">Portfolio (2.5)</span>
+                            <span class="font-mono font-semibold tabular-nums text-slate-900">${sc.c6 !== undefined ? sc.c6 : '--'} / 2.5</span>
                           </div>
                         </div>
                       ` : `
-                        <div class="p-2.5 bg-white rounded-lg border border-slate-200 text-xs">
-                          <span class="font-bold text-slate-700">Continuous Assessment Component:</span>
+                        <div class="p-2.5 bg-white rounded-none border border-slate-200 text-xs">
+                          <span class="font-semibold text-slate-700">Continuous Assessment Component:</span>
                           <span class="text-slate-600 ml-1">Weighted speaking coursework, in-class communicative tasks, and formative seminar contributions.</span>
                         </div>
                       `}
@@ -1105,10 +1050,9 @@
                       <!-- Qualitative Feedback Block -->
                       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
                         <!-- Key Strengths -->
-                        <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200/80 space-y-1">
-                          <span class="text-[10px] font-black uppercase tracking-wider text-emerald-900 flex items-center gap-1">
-                            <span>🟢</span>
-                            <span>Key Strengths &amp; Commendations</span>
+                        <div class="p-3 bg-emerald-50 rounded-none border border-emerald-200 space-y-1">
+                          <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-900 block">
+                            Key Strengths &amp; Commendations
                           </span>
                           <p class="text-slate-800 text-[11px] leading-relaxed italic">
                             "${log.strengths || 'No specific strengths recorded.'}"
@@ -1116,10 +1060,9 @@
                         </div>
 
                         <!-- Target Areas for Improvement -->
-                        <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200/80 space-y-1">
-                          <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 flex items-center gap-1">
-                            <span>🎯</span>
-                            <span>Target Areas for Improvement</span>
+                        <div class="p-3 bg-amber-50 rounded-none border border-amber-200 space-y-1">
+                          <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-900 block">
+                            Target Areas for Improvement
                           </span>
                           <p class="text-slate-800 text-[11px] leading-relaxed italic">
                             "${log.targets || 'No target areas specified.'}"

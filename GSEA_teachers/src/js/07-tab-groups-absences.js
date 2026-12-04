@@ -22,53 +22,23 @@
 
       return `
         <div class="space-y-4">
-          <!-- Visual Orientation Header Banner -->
-          <div class="bg-white rounded-2xl overflow-hidden shadow-xs border border-slate-200">
-            <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div class="md:col-span-4 relative min-h-[140px] sm:min-h-[160px] bg-slate-900">
-                <img 
-                  src="images/semester_objectives.jpg" 
-                  alt="Class Groups & Attendance Monitoring" 
-                  class="absolute inset-0 w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent flex flex-col justify-end p-3.5 sm:p-4 text-white">
-                  <span class="text-[9.5px] font-black uppercase tracking-wider text-amber-300 font-mono">
-                    ${sem.title} • Cohort Groups
-                  </span>
-                  <h4 class="text-xs sm:text-sm font-bold mt-0.5">Rosters &amp; Attendance</h4>
-                </div>
-              </div>
-              <div class="md:col-span-8 p-4 sm:p-5 flex flex-col justify-center space-y-2">
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono shadow-2xs">
-                    Teacher Guide
-                  </span>
-                  <span class="text-xs font-bold text-slate-800 font-mono">Attendance Monitoring &amp; Group Administration</span>
-                </div>
-                <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                  This cockpit centralizes student group rosters and official attendance monitoring. Use the streamlined form on the left to immediately record student absences or arrival delays during class sessions, which automatically updates the live log and calculates total lost hours. The roster cards on the right provide quick access to assigned teachers, group headcounts, and candidate identifiers.
-                </p>
-              </div>
-            </div>
-          </div>
-
           <!-- Top Section: 2 Columns (Absence Logger + Teachers) -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <!-- Left 2 Cols: Absence / Lateness Record Form -->
-            <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200">
+            <div class="lg:col-span-2 bg-white rounded-none p-5 sm:p-6 border border-slate-200">
               <!-- Form: Balanced Institutional Cockpit Layout -->
               <form id="absence-record-form" onsubmit="handleAbsenceSubmit(event)" class="space-y-4">
                 
                 <!-- Card Header -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 border-b border-slate-100 gap-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 border-b border-slate-200 gap-2">
                   <div class="space-y-1">
                     <div class="flex items-center gap-2">
-                      <span class="text-[9.5px] font-black uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                      <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded-sm border border-slate-200">
                         ${sem.title} • Attendance Tracker
                       </span>
-                      <span class="text-[11px] font-mono text-slate-400">Live Incident Logger</span>
+                      <span class="text-[11px] font-mono text-slate-500">Live Incident Logger</span>
                     </div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Record Student Absence or Lateness</h2>
+                    <h3 class="text-base font-semibold text-slate-900">Record Student Absence or Lateness</h3>
                   </div>
                   <div class="text-[11px] text-slate-500 font-medium">
                     Automatically calculates lost syllabus hours
@@ -76,9 +46,8 @@
                 </div>
 
                 <!-- Dedicated Submission Status Notification Banner (Zero Layout Shift) -->
-                <div id="abs-submit-banner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 flex items-center justify-between transition-all">
+                <div id="abs-submit-banner" class="hidden p-3 rounded-none bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 flex items-center justify-between transition-colors">
                   <div class="flex items-center gap-2">
-                    <span class="text-base">✓</span>
                     <span id="abs-submit-msg"></span>
                   </div>
                   <button type="button" onclick="document.getElementById('abs-submit-banner').classList.add('hidden')" class="text-emerald-600 hover:text-emerald-900 font-bold ml-2 cursor-pointer">✕</button>
@@ -89,22 +58,22 @@
                   
                   <!-- 1. Class Group -->
                   <div class="space-y-1.5">
-                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600">Class Group</label>
+                    <label class="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">Class Group</label>
                     <div id="abs-group-pills" class="flex gap-1.5">
-                      <button type="button" onclick="setAbsGroup('A')" class="abs-group-btn flex-1 h-10 px-3 rounded-xl text-xs font-bold transition-all border ${activeAbsGroup === 'A' ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">Group A</button>
-                      <button type="button" onclick="setAbsGroup('B')" class="abs-group-btn flex-1 h-10 px-3 rounded-xl text-xs font-bold transition-all border ${activeAbsGroup === 'B' ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">Group B</button>
+                      <button type="button" onclick="setAbsGroup('A')" class="abs-group-btn flex-1 h-10 px-3 rounded-md text-xs font-semibold transition-colors border cursor-pointer ${activeAbsGroup === 'A' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}">Group A</button>
+                      <button type="button" onclick="setAbsGroup('B')" class="abs-group-btn flex-1 h-10 px-3 rounded-md text-xs font-semibold transition-colors border cursor-pointer ${activeAbsGroup === 'B' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}">Group B</button>
                     </div>
                   </div>
 
                   <!-- 2. Track / Subject -->
                   <div class="space-y-1.5">
-                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600">Curriculum Track</label>
+                    <label class="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">Curriculum Track</label>
                     <div id="abs-track-pills" class="flex gap-1.5">
                       ${tracksList.map(t => `
                         <button 
                           type="button" 
                           onclick="setAbsTrack('${t}')" 
-                          class="abs-track-btn flex-1 h-10 px-3 rounded-xl text-xs font-bold transition-all border ${activeAbsTrack === t ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}"
+                          class="abs-track-btn flex-1 h-10 px-3 rounded-md text-xs font-semibold transition-colors border cursor-pointer ${activeAbsTrack === t ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}"
                         >
                           ${t}
                         </button>
@@ -114,12 +83,12 @@
 
                   <!-- 3. Incident Status & Duration -->
                   <div class="space-y-1.5">
-                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600">Incident Type</label>
+                    <label class="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">Incident Type</label>
                     <div class="flex items-center gap-1.5">
                       <button 
                         type="button" 
                         onclick="setAbsStatus('Absent')" 
-                        class="abs-status-btn flex-1 h-10 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${activeAbsStatus === 'Absent' ? 'bg-rose-50 text-rose-800 border-rose-300 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}"
+                        class="abs-status-btn flex-1 h-10 px-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${activeAbsStatus === 'Absent' ? 'bg-rose-50 text-rose-800 border-rose-300' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}"
                       >
                         <span class="w-2 h-2 rounded-full ${activeAbsStatus === 'Absent' ? 'bg-rose-500' : 'bg-slate-300'}"></span>
                         <span>Absent</span>
@@ -128,14 +97,14 @@
                       <button 
                         type="button" 
                         onclick="setAbsStatus('Late')" 
-                        class="abs-status-btn flex-1 h-10 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${activeAbsStatus === 'Late' ? 'bg-amber-50 text-amber-900 border-amber-300 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}"
+                        class="abs-status-btn flex-1 h-10 px-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer ${activeAbsStatus === 'Late' ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'}"
                       >
                         <span class="w-2 h-2 rounded-full ${activeAbsStatus === 'Late' ? 'bg-amber-500' : 'bg-slate-300'}"></span>
                         <span>Late</span>
                       </button>
 
                       <div id="abs-late-duration-box" class="${activeAbsStatus === 'Late' ? 'flex' : 'hidden'} items-center shrink-0">
-                        <select id="abs-delay-duration" class="h-10 text-xs font-bold px-2 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-800 shadow-2xs">
+                        <select id="abs-delay-duration" class="h-10 text-xs font-semibold px-2 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-800">
                           <option value="5-10 mins">5–10m</option>
                           <option value="15-20 mins" selected>15–20m</option>
                           <option value="30+ mins">30m+</option>
@@ -147,28 +116,28 @@
                 </div>
 
                 <!-- Tier 2: Candidate & Date (Clean 2-Column Balanced Grid: 8 cols : 4 cols) -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-3 border-t border-slate-100">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-3 border-t border-slate-200">
                   
                   <!-- Candidate Selector (8 cols) -->
                   <div class="sm:col-span-8 space-y-1.5">
-                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600">
+                    <label class="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">
                       Candidate Identifier &amp; Name <span class="text-rose-500">*</span>
                     </label>
-                    <select id="abs-student-select" class="w-full h-11 text-xs font-bold px-3 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-800 focus:outline-none shadow-2xs">
+                    <select id="abs-student-select" class="w-full h-11 text-xs font-semibold px-3 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-800 focus:outline-none">
                       <!-- Populated dynamically via updateAbsStudentOptions() -->
                     </select>
                   </div>
 
                   <!-- Date Picker (4 cols) -->
                   <div class="sm:col-span-4 space-y-1.5">
-                    <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600">
+                    <label class="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">
                       Session Date
                     </label>
                     <input 
                       type="date" 
                       id="abs-incident-date" 
                       value="${new Date().toISOString().split('T')[0]}" 
-                      class="w-full h-11 text-xs font-bold px-3 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-800 focus:outline-none shadow-2xs font-mono"
+                      class="w-full h-11 text-xs font-semibold px-3 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-800 focus:outline-none font-mono tabular-nums"
                     >
                   </div>
 
@@ -176,32 +145,31 @@
 
                 <!-- Tier 3: Reason / Notes (Full Width) -->
                 <div class="space-y-1.5 pt-1">
-                  <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-600">
+                  <label class="block text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">
                     Reason / Official Justification <span class="text-slate-400 font-normal lowercase">(optional)</span>
                   </label>
                   <input 
                     type="text" 
                     id="abs-incident-notes" 
                     placeholder="e.g. Medical certificate provided, transport disruption, prior academic appointment..." 
-                    class="w-full h-11 text-xs px-3.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-800 focus:outline-none shadow-2xs placeholder:text-slate-400"
+                    class="w-full h-11 text-xs px-3.5 rounded-md border border-slate-300 bg-white text-slate-900 focus:ring-2 focus:ring-slate-800 focus:outline-none placeholder:text-slate-400"
                   >
                 </div>
 
                 <!-- Tier 4: Action Submission Bar -->
-                <div class="flex items-center justify-between pt-3.5 border-t border-slate-100 gap-3">
+                <div class="flex items-center justify-between pt-3.5 border-t border-slate-200 gap-3">
                   <button 
                     type="button" 
                     onclick="resetAbsenceInputs()" 
-                    class="px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold text-xs transition-all cursor-pointer shadow-2xs"
+                    class="px-4 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs transition-colors cursor-pointer"
                   >
                     Reset Form
                   </button>
                   <button 
                     type="submit" 
                     id="btn-submit-absence" 
-                    class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-bold text-xs shadow-sm transition-all flex items-center gap-2 cursor-pointer border border-amber-400"
+                    class="px-5 py-2 rounded-md bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer border border-amber-400"
                   >
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
                     <span>Record Attendance Incident</span>
                   </button>
                 </div>
@@ -211,19 +179,19 @@
 
             <!-- Right Col: Assigned Teachers -->
             <div>
-              <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-                <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                  <span class="text-xs font-bold text-slate-800">Assigned Teachers</span>
-                  <span class="text-[10px] font-mono text-slate-400">${sem.title}</span>
+              <div class="bg-white rounded-none p-4 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                  <span class="text-xs font-semibold text-slate-900">Assigned Teachers</span>
+                  <span class="text-[10px] font-mono text-slate-500">${sem.title}</span>
                 </div>
                 <div class="space-y-2">
                   ${(sem.faculty || []).map(f => `
-                    <div class="p-2.5 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between">
+                    <div class="p-2.5 rounded-none border border-slate-200 bg-slate-50 flex items-center justify-between">
                       <div>
-                        <div class="font-bold text-xs text-slate-900">${f.name}</div>
-                        <div class="text-[10px] text-slate-500">${f.group} • ${f.schedule}</div>
+                        <div class="font-semibold text-xs text-slate-900">${f.name}</div>
+                        <div class="text-[10px] text-slate-500 tabular-nums">${f.group} • ${f.schedule}</div>
                       </div>
-                      <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase text-white ${f.track === 'AT' ? 'bg-blue-800' : 'bg-emerald-800'}">${f.track}</span>
+                      <span class="px-2 py-0.5 rounded-sm text-[10px] font-mono font-semibold uppercase text-white ${f.track === 'AT' ? 'bg-[#1e293b]' : 'bg-[#0284c7]'}">${f.track}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -235,16 +203,15 @@
           <div class="space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wide">
+                <h3 class="text-xs sm:text-sm font-semibold text-slate-900 uppercase tracking-wide">
                   Official Student Group Lists &amp; Rosters
                 </h3>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[11px] text-slate-500 font-mono">
+                <span class="text-[11px] text-slate-500 font-mono tabular-nums">
                   ${sem.promotion || 'GSEA26A'} • ${totalStudentsCount} Total Students
                 </span>
-                <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded border border-slate-200 font-bold">
+                <span class="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-sm border border-slate-200 font-semibold">
                   ${sem.tracks || 'AG &amp; AT'}
                 </span>
               </div>
@@ -253,16 +220,16 @@
             <!-- Group Cards Grid (Group A, Group B, etc.) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${groups.map(g => `
-                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden flex flex-col">
+                <div class="bg-white rounded-none border border-slate-200 overflow-hidden flex flex-col">
                   <!-- Group Header -->
-                  <div class="p-3.5 bg-slate-900 text-white flex items-center justify-between">
+                  <div class="p-3.5 bg-[#1e293b] text-white flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                      <span class="w-2 h-2 rounded-full ${g.key === 'A' ? 'bg-emerald-400' : (g.key === 'B' ? 'bg-sky-400' : 'bg-purple-400')}"></span>
-                      <h4 class="text-xs font-bold uppercase tracking-wider font-mono">
+                      <span class="w-2 h-2 rounded-full ${g.key === 'A' ? 'bg-[#009FE3]' : (g.key === 'B' ? 'bg-amber-400' : 'bg-slate-400')}"></span>
+                      <h4 class="text-xs font-semibold uppercase tracking-wider font-mono tabular-nums">
                         ${g.name} (${g.ids.length} Students)
                       </h4>
                     </div>
-                    <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded font-mono font-bold">
+                    <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-sm font-mono font-semibold tabular-nums">
                       ${g.ids.length >= 10 ? '2 Pairs + 2 Trios' : '3 Pairs + 1 Trio'} • 4 Slots
                     </span>
                   </div>
@@ -271,22 +238,22 @@
                   <div class="overflow-x-auto flex-1">
                     <table class="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-[10px] uppercase font-bold tracking-wider">
+                        <tr class="bg-slate-50 text-slate-600 border-b border-slate-200 text-[10px] uppercase font-semibold tracking-wider">
                           <th class="py-2.5 px-3 w-10 text-center">#</th>
                           <th class="py-2.5 px-3">Student Name &amp; Candidate ID</th>
                           <th class="py-2.5 px-3 text-right">Quick Action</th>
                         </tr>
                       </thead>
-                      <tbody class="divide-y divide-slate-100">
+                      <tbody class="divide-y divide-slate-200">
                         ${g.ids.map((stId, idx) => `
-                          <tr class="hover:bg-slate-50/70 transition-colors">
-                            <td class="py-2 px-3 text-center font-mono text-[11px] text-slate-400 font-bold">
+                          <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-2 px-3 text-center font-mono text-[11px] text-slate-400 font-semibold tabular-nums">
                               ${idx + 1}
                             </td>
                             <td class="py-2 px-3 whitespace-nowrap">
                               <div class="flex items-center gap-2">
-                                <span class="font-mono font-bold text-slate-900 text-xs">${formatStudentName(stId)}</span>
-                                <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">${stId}</span>
+                                <span class="font-mono font-semibold text-slate-900 text-xs">${formatStudentName(stId)}</span>
+                                <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-sm bg-slate-100 text-slate-500 border border-slate-200">${stId}</span>
                               </div>
                             </td>
                             <td class="py-2 px-3 text-right whitespace-nowrap">
@@ -294,7 +261,7 @@
                                 <button 
                                   type="button" 
                                   onclick="quickSelectStudentForAbsence('${stId}', '${g.key}')" 
-                                  class="px-2 py-1 rounded-lg text-[10.5px] font-bold bg-amber-50 hover:bg-amber-100 active:bg-amber-200 text-amber-900 border border-amber-200 transition-colors cursor-pointer shadow-2xs"
+                                  class="px-2 py-1 rounded-md text-[10.5px] font-semibold bg-amber-400/20 hover:bg-amber-400/35 text-amber-900 border border-amber-400/60 transition-colors cursor-pointer"
                                   title="Select ${formatStudentName(stId)} in the absence recording form above"
                                 >
                                   + Log Incident
@@ -302,10 +269,10 @@
                                 <button 
                                   type="button" 
                                   onclick="filterRegisterForStudent('${stId}')" 
-                                  class="p-1 rounded-lg text-[10.5px] font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer shadow-2xs"
+                                  class="px-2 py-1 rounded-md text-[10.5px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
                                   title="Filter attendance register below for ${formatStudentName(stId)}"
                                 >
-                                  🔍
+                                  Filter
                                 </button>
                               </div>
                             </td>
@@ -320,13 +287,13 @@
           </div>
 
           <!-- Bottom Section: Live Absence & Lateness Register Table -->
-          <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-3">
+          <div class="bg-white rounded-none p-5 border border-slate-200 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 gap-3">
               <div>
-                <span class="text-[10px] font-black uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded-sm border border-slate-200">
                   Attendance Database
                 </span>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Live Absence &amp; Lateness Register</h3>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900 mt-1">Live Absence &amp; Lateness Register</h3>
                 <p class="text-xs text-slate-500">Synchronized across teacher devices via Google Sheet and local browser cache.</p>
               </div>
 
@@ -334,35 +301,24 @@
               <div class="flex flex-wrap items-center gap-2">
                 <button 
                   type="button" 
-                  onclick="openAbsenceReportModal()" 
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 flex items-center gap-1.5 shadow-xs cursor-pointer border border-amber-400"
-                  title="Generate Official ENAC Attendance & Absence Dossier (PDF)"
-                >
-                  <span>🖨️</span>
-                  <span>Absence Report (PDF)</span>
-                </button>
-                <button 
-                  type="button" 
                   onclick="copyAbsencesForSheets()" 
-                  class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-2xs transition-all"
+                  class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs cursor-pointer transition-colors"
                   title="Copy formatted tab-separated values ready to paste (Cmd+V) directly into Google Sheets"
                 >
-                  <span>📋</span>
-                  <span>Copy for Sheets</span>
+                  Copy for Sheets
                 </button>
                 <button 
                   type="button" 
                   onclick="exportAbsencesCSV()" 
-                  class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-2xs transition-all"
+                  class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs cursor-pointer transition-colors"
                   title="Download clean CSV spreadsheet"
                 >
-                  <span>📥</span>
-                  <span>Export CSV</span>
+                  Export CSV
                 </button>
                 <button 
                   type="button" 
                   onclick="clearAbsenceLogs()" 
-                  class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 hover:text-slate-900 text-slate-500 font-bold text-xs cursor-pointer transition-all"
+                  class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-100 hover:text-slate-900 text-slate-500 font-semibold text-xs cursor-pointer transition-colors"
                   title="Clear local logs"
                 >
                   Clear
@@ -371,39 +327,39 @@
             </div>
 
             <!-- Filters Row -->
-            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div class="p-3 bg-slate-50 rounded-none border border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
               <div class="flex items-center flex-wrap gap-2 flex-1 min-w-[200px]">
                 <input 
                   id="abs-search-input" 
                   type="search" 
                   oninput="renderAbsenceLogs()" 
                   placeholder="Search student, note, date..." 
-                  class="p-2 rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-800 flex-1 min-w-[150px]"
+                  class="p-2 rounded-md border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-800 flex-1 min-w-[150px]"
                 >
-                <select id="abs-filter-status" onchange="renderAbsenceLogs()" class="p-2 rounded-lg border border-slate-300 bg-white text-slate-800 font-bold focus:ring-2 focus:ring-slate-800">
+                <select id="abs-filter-status" onchange="renderAbsenceLogs()" class="p-2 rounded-md border border-slate-300 bg-white text-slate-800 font-semibold focus:ring-2 focus:ring-slate-800">
                   <option value="all">All Statuses (Absent &amp; Late)</option>
-                  <option value="Absent">🔴 Absent Only</option>
-                  <option value="Late">🟡 Late Only</option>
+                  <option value="Absent">Absent Only</option>
+                  <option value="Late">Late Only</option>
                 </select>
-                <select id="abs-filter-group" onchange="renderAbsenceLogs()" class="p-2 rounded-lg border border-slate-300 bg-white text-slate-800 font-bold focus:ring-2 focus:ring-slate-800">
+                <select id="abs-filter-group" onchange="renderAbsenceLogs()" class="p-2 rounded-md border border-slate-300 bg-white text-slate-800 font-semibold focus:ring-2 focus:ring-slate-800">
                   <option value="all">All Groups</option>
                   <option value="A">Group A</option>
                   <option value="B">Group B</option>
                 </select>
-                <select id="abs-filter-date" onchange="renderAbsenceLogs()" class="p-2 rounded-lg border border-slate-300 bg-white text-slate-800 font-bold focus:ring-2 focus:ring-slate-800">
+                <select id="abs-filter-date" onchange="renderAbsenceLogs()" class="p-2 rounded-md border border-slate-300 bg-white text-slate-800 font-semibold focus:ring-2 focus:ring-slate-800">
                   <option value="all">All Dates</option>
                   <option value="today">Today Only</option>
                   <option value="this_month">This Month</option>
                 </select>
               </div>
-              <span id="abs-register-count" class="font-mono text-slate-500 font-bold text-[11px]">0 incidents</span>
+              <span id="abs-register-count" class="font-mono text-slate-500 font-semibold text-[11px] tabular-nums">0 incidents</span>
             </div>
 
             <!-- Table of Logged Absences (5-6 Rows Visible, Scrollable) -->
-            <div class="max-h-[340px] overflow-y-auto overflow-x-auto rounded-xl border border-slate-200">
+            <div class="max-h-[340px] overflow-y-auto overflow-x-auto rounded-none border border-slate-200">
               <table class="w-full text-left text-xs border-collapse">
-                <thead class="sticky top-0 bg-slate-50 z-10 shadow-2xs">
-                  <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase tracking-wider text-[10px]">
+                <thead class="sticky top-0 bg-slate-50 z-10">
+                  <tr class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200 uppercase tracking-wider text-[10px]">
                     <th class="py-2.5 px-3">Date &amp; Time</th>
                     <th class="py-2.5 px-3">Student &amp; Group</th>
                     <th class="py-2.5 px-3">Cohort &amp; Track</th>
@@ -413,7 +369,7 @@
                     <th class="py-2.5 px-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody id="absence-register-tbody" class="divide-y divide-slate-100 bg-white">
+                <tbody id="absence-register-tbody" class="divide-y divide-slate-200 bg-white">
                   <!-- Dynamically rendered via renderAbsenceLogs() -->
                 </tbody>
               </table>
@@ -421,43 +377,36 @@
           </div>
         </div>
         <!-- Absence Report Print / PDF Modal -->
-        <div id="absence-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-300 max-h-[92vh] flex flex-col overflow-hidden">
+        <div id="absence-report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div class="bg-white w-full max-w-5xl rounded-lg border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden">
             <!-- Modal Control Header (hidden in print) -->
             <div class="no-print p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-slate-800 text-white flex items-center justify-center font-bold text-lg shadow-inner">
-                  🖨️
-                </div>
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Official Attendance &amp; Absence Dossier</h3>
-                  <p class="text-xs text-slate-500">Official ENAC Registry Transcripts, Absence Tallies &amp; Session Incidents</p>
-                </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-semibold text-slate-900">Official Attendance &amp; Absence Dossier</h3>
+                <p class="text-xs text-slate-500">Official ENAC Registry Transcripts, Absence Tallies &amp; Session Incidents</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <!-- Scope Filter -->
-                <select id="abs-report-candidate-filter" onchange="renderAbsenceReportPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800">
+                <select id="abs-report-candidate-filter" onchange="renderAbsenceReportPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800">
                   <option value="all">All Candidates (Full Promotion Dossier)</option>
                   <option value="grpA">Group A Only</option>
                   <option value="grpB">Group B Only</option>
                 </select>
 
                 <!-- Incident Type Filter -->
-                <select id="abs-report-type-filter" onchange="renderAbsenceReportPrintArea()" class="text-xs font-bold p-2 rounded-xl border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800">
+                <select id="abs-report-type-filter" onchange="renderAbsenceReportPrintArea()" class="text-xs font-semibold p-2 rounded-md border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-slate-800">
                   <option value="all">All Incidents (Absent &amp; Late)</option>
-                  <option value="Absent">🔴 Absent Only</option>
-                  <option value="Late">🟡 Late Only</option>
+                  <option value="Absent">Absent Only</option>
+                  <option value="Late">Late Only</option>
                 </select>
 
-                <button type="button" onclick="syncAbsencesFromGoogleSheet(true); setTimeout(renderAbsenceReportPrintArea, 1200);" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center gap-1.5 cursor-pointer" title="Fetch fresh records from Google Sheet">
-                  <span>🔄</span>
-                  <span>Sync Cloud</span>
+                <button type="button" onclick="syncAbsencesFromGoogleSheet(true); setTimeout(renderAbsenceReportPrintArea, 1200);" class="px-3 py-2 rounded-md text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer" title="Fetch fresh records from Google Sheet">
+                  Sync Cloud
                 </button>
-                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5 cursor-pointer border border-amber-400">
-                  <span>🖨️</span>
-                  <span>Print / Save as PDF</span>
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-md text-xs font-semibold bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 transition-colors cursor-pointer border border-amber-400">
+                  Print / Save as PDF
                 </button>
-                <button type="button" onclick="closeAbsenceReportModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-all cursor-pointer">
+                <button type="button" onclick="closeAbsenceReportModal()" class="px-3 py-2 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
                   ✕ Close
                 </button>
               </div>
@@ -489,7 +438,7 @@
       activeAbsPromo = promo;
       document.querySelectorAll('.abs-promo-btn').forEach(btn => {
         const isActive = btn.textContent.trim() === promo;
-        btn.className = "abs-promo-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all border " + (isActive ? 'bg-slate-800 text-white border-slate-800 shadow-2xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100');
+        btn.className = "abs-promo-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors border " + (isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100');
       });
       updateAbsStudentOptions();
     }
@@ -498,7 +447,7 @@
       activeAbsTrack = track;
       document.querySelectorAll('.abs-track-btn').forEach(btn => {
         const isActive = btn.textContent.trim() === track;
-        btn.className = "abs-track-btn flex-1 h-10 px-3 rounded-xl text-xs font-bold transition-all border " + (isActive ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200');
+        btn.className = "abs-track-btn flex-1 h-10 px-3 rounded-md text-xs font-semibold transition-colors border cursor-pointer " + (isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200');
       });
     }
 
@@ -507,7 +456,7 @@
       document.querySelectorAll('.abs-group-btn').forEach(btn => {
         const txt = btn.textContent.trim();
         const isActive = txt.endsWith(group) || txt === group;
-        btn.className = "abs-group-btn flex-1 h-10 px-3 rounded-xl text-xs font-bold transition-all border " + (isActive ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200');
+        btn.className = "abs-group-btn flex-1 h-10 px-3 rounded-md text-xs font-semibold transition-colors border cursor-pointer " + (isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200');
       });
       updateAbsStudentOptions();
     }
@@ -535,12 +484,12 @@
         const isAbsentBtn = btn.getAttribute('onclick').includes("'Absent'");
         if (isAbsentBtn) {
           const isActive = activeAbsStatus === 'Absent';
-          btn.className = "abs-status-btn flex-1 h-10 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition-all cursor-pointer " + (isActive ? 'bg-rose-50 text-rose-800 border-rose-300 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200');
+          btn.className = "abs-status-btn flex-1 h-10 px-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer " + (isActive ? 'bg-rose-50 text-rose-800 border-rose-300' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200');
           const dot = btn.querySelector('.rounded-full');
           if (dot) dot.className = "w-2 h-2 rounded-full " + (isActive ? 'bg-rose-500' : 'bg-slate-300');
         } else {
           const isActive = activeAbsStatus === 'Late';
-          btn.className = "abs-status-btn flex-1 h-10 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition-all cursor-pointer " + (isActive ? 'bg-amber-50 text-amber-900 border-amber-300 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200');
+          btn.className = "abs-status-btn flex-1 h-10 px-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors cursor-pointer " + (isActive ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200');
           const dot = btn.querySelector('.rounded-full');
           if (dot) dot.className = "w-2 h-2 rounded-full " + (isActive ? 'bg-amber-500' : 'bg-slate-300');
         }
@@ -929,14 +878,14 @@
         const gvizUrl = "https://docs.google.com/spreadsheets/d/" + BUILTIN_SHEET_CONFIG.sheetId + "/gviz/tq?tqx=out:json&gid=" + BUILTIN_SHEET_CONFIG.gid + "&_t=" + Date.now();
         const res = await fetch(gvizUrl, { cache: "no-store" });
         if (res.ok) {
-          badge.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5 shadow-2xs";
-          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>🟢 Google Sheet Live</span>';
+          badge.className = "text-[10px] font-semibold px-2.5 py-1 rounded-sm bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5";
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Google Sheet Live</span>';
           return;
         }
       } catch (e) {}
 
-      badge.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1.5 shadow-2xs";
-      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>⚪ Local Storage Mode</span>';
+      badge.className = "text-[10px] font-semibold px-2.5 py-1 rounded-sm bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1.5";
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Local Storage Mode</span>';
     }
 
     async function syncAbsencesFromGoogleSheet(isManual = false) {
@@ -980,11 +929,11 @@
           renderAbsenceLogs();
           const badge = document.getElementById('abs-backend-status-badge');
           if (badge) {
-            badge.className = "text-[10px] font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5 shadow-2xs";
-            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>🟢 Google Sheet Live</span>';
+            badge.className = "text-[10px] font-semibold px-2.5 py-1 rounded-sm bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1.5";
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Google Sheet Live</span>';
           }
           if (isManual) {
-            alert("✓ Synced successfully! Retrieved " + sheetRecords.length + " attendance record(s) from master Google Sheet.");
+            alert("Synced successfully! Retrieved " + sheetRecords.length + " attendance record(s) from master Google Sheet.");
           }
         }
       } catch (err) {
@@ -1072,8 +1021,8 @@
       tbody.innerHTML = filtered.map(l => {
         const isLate = l.status === 'Late';
         const statusBadge = isLate 
-          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">🟡 Late</span>'
-          : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">🔴 Absent</span>';
+          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Late</span>'
+          : '<span class="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-rose-100 text-rose-800 border border-rose-200">Absent</span>';
 
         const sourceBadge = l.source === 'sheet'
           ? '<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" title="Synchronized from Google Sheet">Sheet</span>'
@@ -1167,7 +1116,7 @@
       ].join("\n");
 
       navigator.clipboard.writeText(tsvContent).then(() => {
-        alert("✓ Copied " + logs.length + " record(s) to clipboard!\n\nReady to paste (Cmd+V / Ctrl+V) directly into Google Sheets or Excel.");
+        alert("Copied " + logs.length + " record(s) to clipboard!\n\nReady to paste (Cmd+V / Ctrl+V) directly into Google Sheets or Excel.");
       }).catch(() => {
         const ta = document.createElement("textarea");
         ta.value = tsvContent;
@@ -1175,7 +1124,7 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        alert("✓ Copied " + logs.length + " record(s) to clipboard!");
+        alert("Copied " + logs.length + " record(s) to clipboard!");
       });
     }
 
@@ -1303,17 +1252,17 @@
       const scopeLabel = candidateFilter === "all" ? "Full Promotion (" + displayedStudents.length + " students)" : (candidateFilter === "grpA" ? "Group A" : (candidateFilter === "grpB" ? "Group B" : displayedStudents[0]?.name || "Individual"));
 
       container.innerHTML = `
-        <div class="absence-report-card bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="absence-report-card bg-white rounded-none p-6 sm:p-8 border border-slate-200 space-y-6">
           <!-- Official Institutional Transcript Header -->
           <div class="flex flex-col sm:flex-row sm:items-start justify-between pb-4 border-b-2 border-slate-800 gap-4">
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-black uppercase tracking-widest text-white bg-slate-800 px-2 py-0.5 rounded">
+                <span class="text-[10px] font-mono font-semibold uppercase tracking-widest text-white bg-slate-800 px-2 py-0.5 rounded-sm">
                   ENAC • DÉPARTEMENT LH / LAN
                 </span>
-                <span class="text-[11px] font-mono text-slate-500 font-bold">${sem.title} • ${sem.tracks}</span>
+                <span class="text-[11px] font-mono text-slate-500 font-semibold">${sem.title} • ${sem.tracks}</span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-black text-slate-950 tracking-tight pt-1">
+              <h2 class="text-xl sm:text-2xl font-semibold text-slate-950 tracking-tight pt-1">
                 Official Attendance &amp; Absence Dossier
               </h2>
               <div class="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-700">
@@ -1326,20 +1275,20 @@
             </div>
 
             <!-- Executive Summary Metrics -->
-            <div class="shrink-0 flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="shrink-0 flex items-center gap-3 bg-slate-50 p-3 rounded-none border border-slate-200 tabular-nums">
               <div class="text-center px-2">
-                <span class="text-[10px] uppercase font-bold text-slate-500 block">Candidates</span>
-                <span class="text-xl font-black text-slate-900">${displayedStudents.length}</span>
+                <span class="text-[10px] uppercase font-semibold text-slate-500 block">Candidates</span>
+                <span class="text-xl font-semibold text-slate-900">${displayedStudents.length}</span>
               </div>
               <div class="h-8 w-px bg-slate-200"></div>
               <div class="text-center px-2">
-                <span class="text-[10px] uppercase font-bold text-rose-600 block">Absences</span>
-                <span class="text-xl font-black text-rose-600">${totalAbsences}</span>
+                <span class="text-[10px] uppercase font-semibold text-rose-600 block">Absences</span>
+                <span class="text-xl font-semibold text-rose-600">${totalAbsences}</span>
               </div>
               <div class="h-8 w-px bg-slate-200"></div>
               <div class="text-center px-2">
-                <span class="text-[10px] uppercase font-bold text-amber-600 block">Latenesses</span>
-                <span class="text-xl font-black text-amber-600">${totalLates}</span>
+                <span class="text-[10px] uppercase font-semibold text-amber-600 block">Latenesses</span>
+                <span class="text-xl font-semibold text-amber-600">${totalLates}</span>
               </div>
             </div>
           </div>
@@ -1347,16 +1296,15 @@
           <!-- Promotion Candidate Standing Table -->
           <div class="space-y-3">
             <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
-              <h4 class="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                <span>👥</span>
-                <span>Candidate Attendance Standings</span>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-800">
+                Candidate Attendance Standings
               </h4>
-              <span class="text-xs text-slate-500 font-medium">${displayedStudents.length} candidates listed</span>
+              <span class="text-xs text-slate-500 font-medium tabular-nums">${displayedStudents.length} candidates listed</span>
             </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <div class="overflow-x-auto rounded-none border border-slate-200">
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase tracking-wider text-[10px]">
+                  <tr class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200 uppercase tracking-wider text-[10px]">
                     <th class="py-2.5 px-3">Student Name</th>
                     <th class="py-2.5 px-3">Class Group</th>
                     <th class="py-2.5 px-3 text-center">Absences</th>
@@ -1364,7 +1312,7 @@
                     <th class="py-2.5 px-3 text-right">Attendance Standing</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 bg-white">
+                <tbody class="divide-y divide-slate-200 bg-white">
                   ${displayedStudents.map(st => {
                     const stLogs = allLogs.filter(l => {
                       const lId = l.studentId || l.student;
@@ -1373,19 +1321,19 @@
                     });
                     const absCount = stLogs.filter(l => l.status === "Absent").length;
                     const lateCount = stLogs.filter(l => l.status === "Late").length;
-                    let standingBadge = '<span class="px-2 py-0.5 rounded font-bold text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-200">✓ 100% Present</span>';
+                    let standingBadge = '<span class="px-2 py-0.5 rounded-sm font-semibold text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-200">100% Present</span>';
                     if (absCount > 2) {
-                      standingBadge = '<span class="px-2 py-0.5 rounded font-bold text-[10px] bg-rose-100 text-rose-800 border border-rose-200">⚠️ Review Required</span>';
+                      standingBadge = '<span class="px-2 py-0.5 rounded-sm font-semibold text-[10px] bg-rose-100 text-rose-800 border border-rose-200">Review Required</span>';
                     } else if (absCount > 0 || lateCount > 1) {
-                      standingBadge = '<span class="px-2 py-0.5 rounded font-bold text-[10px] bg-amber-100 text-amber-800 border border-amber-200">Satisfactory</span>';
+                      standingBadge = '<span class="px-2 py-0.5 rounded-sm font-semibold text-[10px] bg-amber-100 text-amber-800 border border-amber-200">Satisfactory</span>';
                     }
 
                     return `
-                      <tr class="hover:bg-slate-50/60 transition-colors">
-                        <td class="py-2.5 px-3 font-bold text-slate-900">${st.name}</td>
+                      <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-2.5 px-3 font-semibold text-slate-900">${st.name}</td>
                         <td class="py-2.5 px-3 text-slate-600 font-medium">${st.group}</td>
-                        <td class="py-2.5 px-3 text-center font-mono font-bold ${absCount > 0 ? 'text-rose-600' : 'text-slate-400'}">${absCount}</td>
-                        <td class="py-2.5 px-3 text-center font-mono font-bold ${lateCount > 0 ? 'text-amber-600' : 'text-slate-400'}">${lateCount}</td>
+                        <td class="py-2.5 px-3 text-center font-mono font-semibold tabular-nums ${absCount > 0 ? 'text-rose-600' : 'text-slate-400'}">${absCount}</td>
+                        <td class="py-2.5 px-3 text-center font-mono font-semibold tabular-nums ${lateCount > 0 ? 'text-amber-600' : 'text-slate-400'}">${lateCount}</td>
                         <td class="py-2.5 px-3 text-right">${standingBadge}</td>
                       </tr>
                     `;
@@ -1398,22 +1346,21 @@
           <!-- Chronological Incidents Log Table -->
           <div class="space-y-3 pt-2">
             <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
-              <h4 class="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                <span>📋</span>
-                <span>Chronological Incident Records</span>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-800">
+                Chronological Incident Records
               </h4>
-              <span class="text-xs text-slate-500 font-medium">${filteredLogs.length} incident record(s)</span>
+              <span class="text-xs text-slate-500 font-medium tabular-nums">${filteredLogs.length} incident record(s)</span>
             </div>
 
             ${filteredLogs.length === 0 ? `
-              <div class="p-6 text-center text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs">
+              <div class="p-6 text-center text-slate-500 bg-slate-50 rounded-none border border-dashed border-slate-200 text-xs">
                 No absence or lateness records found for the selected scope.
               </div>
             ` : `
-              <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <div class="overflow-x-auto rounded-none border border-slate-200">
                 <table class="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200 uppercase tracking-wider text-[10px]">
+                    <tr class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200 uppercase tracking-wider text-[10px]">
                       <th class="py-2.5 px-3">Date</th>
                       <th class="py-2.5 px-3">Candidate</th>
                       <th class="py-2.5 px-3">Track</th>
@@ -1422,12 +1369,12 @@
                       <th class="py-2.5 px-3 text-right">Source</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-slate-100 bg-white font-mono text-[11px]">
+                  <tbody class="divide-y divide-slate-200 bg-white font-mono text-[11px]">
                     ${filteredLogs.map(l => {
                       const isAbsent = l.status === "Absent";
                       const statusBadge = isAbsent 
-                        ? '<span class="px-2 py-0.5 rounded font-bold bg-rose-100 text-rose-800 border border-rose-200">🔴 Absent</span>'
-                        : '<span class="px-2 py-0.5 rounded font-bold bg-amber-100 text-amber-800 border border-amber-200">🟡 Late</span>';
+                        ? '<span class="px-2 py-0.5 rounded-sm font-semibold bg-rose-100 text-rose-800 border border-rose-200">Absent</span>'
+                        : '<span class="px-2 py-0.5 rounded-sm font-semibold bg-amber-100 text-amber-800 border border-amber-200">Late</span>';
                       const sourceBadge = l.source === "sheet"
                         ? '<span class="text-[10px] text-emerald-700 font-bold font-sans">Verified Google Sheet</span>'
                         : '<span class="text-[10px] text-slate-500 font-bold font-sans">Local Record</span>';
