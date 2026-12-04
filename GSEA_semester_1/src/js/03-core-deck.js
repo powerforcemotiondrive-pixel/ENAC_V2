@@ -4,8 +4,10 @@
       window.addEventListener('beforeunload', () => ScormAPI.finish());
       window.addEventListener('pagehide', () => ScormAPI.finish());
       window.addEventListener('unload', () => ScormAPI.finish());
-      document.getElementById('prev-btn').addEventListener('click', () => stepDeck(-1));
-      document.getElementById('next-btn').addEventListener('click', () => stepDeck(1));
+      const prevBtnEl = document.getElementById('prev-btn');
+      if (prevBtnEl) prevBtnEl.addEventListener('click', () => stepDeck(-1));
+      const nextBtnEl = document.getElementById('next-btn');
+      if (nextBtnEl) nextBtnEl.addEventListener('click', () => stepDeck(1));
 
 
       // Modal Drawer Close triggers
@@ -300,7 +302,11 @@
       }
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA SEMESTER 1 AT (LV121E)' : 'GSEA SEMESTER 1 AG (LV101E)';
+        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+      }
+      const courseCodeEl = document.getElementById('deck-course-code');
+      if (courseCodeEl) {
+        courseCodeEl.textContent = currentProgram === 'aas' ? 'LV121E' : 'LV101E';
       }
       const footerTrack = document.getElementById('footer-curriculum-track');
       if (footerTrack) {
@@ -327,37 +333,41 @@
       aasBtn.setAttribute('aria-selected', !isAg ? 'true' : 'false');
 
       if (isAg) {
-        agBtn.style.backgroundColor = currentTheme.accent;
-        agBtn.style.borderColor = currentTheme.accentDark;
+        agBtn.style.backgroundColor = 'transparent';
+        agBtn.style.borderColor = 'transparent';
+        agBtn.style.borderBottomColor = currentTheme.accent;
         agBtn.style.color = '#ffffff';
         agBtn.style.boxShadow = 'none';
-        agBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1 border";
-        agBtn.onmouseenter = () => { agBtn.style.backgroundColor = currentTheme.accentDark; };
-        agBtn.onmouseleave = () => { agBtn.style.backgroundColor = currentTheme.accent; };
+        agBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border-b-2";
+        agBtn.onmouseenter = null;
+        agBtn.onmouseleave = null;
 
         aasBtn.style.backgroundColor = 'transparent';
         aasBtn.style.borderColor = 'transparent';
-        aasBtn.style.color = 'rgba(255, 255, 255, 0.75)';
+        aasBtn.style.borderBottomColor = 'transparent';
+        aasBtn.style.color = '';
         aasBtn.style.boxShadow = 'none';
-        aasBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-white border";
-        aasBtn.onmouseenter = () => { aasBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)'; aasBtn.style.color = '#ffffff'; };
-        aasBtn.onmouseleave = () => { aasBtn.style.backgroundColor = 'transparent'; aasBtn.style.color = 'rgba(255, 255, 255, 0.75)'; };
+        aasBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-white";
+        aasBtn.onmouseenter = null;
+        aasBtn.onmouseleave = null;
       } else {
-        aasBtn.style.backgroundColor = currentTheme.accent;
-        aasBtn.style.borderColor = currentTheme.accentDark;
+        aasBtn.style.backgroundColor = 'transparent';
+        aasBtn.style.borderColor = 'transparent';
+        aasBtn.style.borderBottomColor = currentTheme.accent;
         aasBtn.style.color = '#ffffff';
         aasBtn.style.boxShadow = 'none';
-        aasBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1 border";
-        aasBtn.onmouseenter = () => { aasBtn.style.backgroundColor = currentTheme.accentDark; };
-        aasBtn.onmouseleave = () => { aasBtn.style.backgroundColor = currentTheme.accent; };
+        aasBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border-b-2";
+        aasBtn.onmouseenter = null;
+        aasBtn.onmouseleave = null;
 
         agBtn.style.backgroundColor = 'transparent';
         agBtn.style.borderColor = 'transparent';
-        agBtn.style.color = 'rgba(255, 255, 255, 0.75)';
+        agBtn.style.borderBottomColor = 'transparent';
+        agBtn.style.color = '';
         agBtn.style.boxShadow = 'none';
-        agBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-white border";
-        agBtn.onmouseenter = () => { agBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)'; agBtn.style.color = '#ffffff'; };
-        agBtn.onmouseleave = () => { agBtn.style.backgroundColor = 'transparent'; agBtn.style.color = 'rgba(255, 255, 255, 0.75)'; };
+        agBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-white";
+        agBtn.onmouseenter = null;
+        agBtn.onmouseleave = null;
       }
 
       // Synchronize Course Deck Portfolio launch button with active track
@@ -464,33 +474,19 @@
         btn.setAttribute('title', `Module 0${idx + 1}: ${mod.subtitle || mod.name}`);
 
         if (isSelected) {
-          // Sharp elevated active module tab (MOD 1 / MOD 2 / MOD 3)
-          btn.style.backgroundColor = currentTheme.accent;
-          btn.style.borderColor = currentTheme.accentDark;
-          btn.style.color = '#ffffff';
-          btn.style.boxShadow = 'none';
-          btn.className = "flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono tabular-nums font-semibold tracking-wide transition-colors border cursor-pointer select-none text-white";
-          btn.onmouseenter = () => {
-            btn.style.backgroundColor = currentTheme.accentDark;
-          };
-          btn.onmouseleave = () => {
-            btn.style.backgroundColor = currentTheme.accent;
-          };
-        } else {
-          // Sleek dark cockpit segmented tab (MOD 1 / MOD 2 / MOD 3)
           btn.style.backgroundColor = 'transparent';
           btn.style.borderColor = 'transparent';
-          btn.style.color = 'rgba(255, 255, 255, 0.72)';
+          btn.style.borderBottomColor = currentTheme.accent;
+          btn.style.color = '#ffffff';
           btn.style.boxShadow = 'none';
-          btn.className = "flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono tabular-nums font-medium tracking-wide transition-colors border border-transparent cursor-pointer select-none text-white/70 hover:text-white hover:bg-white/10";
-          btn.onmouseenter = () => {
-            btn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
-            btn.style.color = '#ffffff';
-          };
-          btn.onmouseleave = () => {
-            btn.style.backgroundColor = 'transparent';
-            btn.style.color = 'rgba(255, 255, 255, 0.72)';
-          };
+          btn.className = "flex items-center justify-center px-1 py-1 rounded-none text-xs font-mono tabular-nums font-semibold tracking-wide transition-colors border-b-2 cursor-pointer select-none text-white";
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.borderColor = 'transparent';
+          btn.style.borderBottomColor = 'transparent';
+          btn.style.color = '';
+          btn.style.boxShadow = 'none';
+          btn.className = "flex items-center justify-center px-1 py-1 rounded-none text-xs font-mono tabular-nums font-medium tracking-wide transition-colors border-b-2 border-transparent cursor-pointer select-none text-slate-400 hover:text-white";
         }
 
         btn.innerHTML = `<span class="font-mono font-bold text-[10.5px] sm:text-xs tracking-tight">MOD ${idx + 1}</span>`;
@@ -552,13 +548,16 @@
       // Header Main Title & Subheader
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA SEMESTER 1 AT (LV121E)' : 'GSEA SEMESTER 1 AG (LV101E)';
+        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+      }
+      const courseCodeEl = document.getElementById('deck-course-code');
+      if (courseCodeEl) {
+        courseCodeEl.textContent = currentProgram === 'aas' ? 'LV121E' : 'LV101E';
       }
 
       const subtitle = document.getElementById('deck-subtitle');
       if (subtitle) {
-        subtitle.textContent = `${mod.name} - ${mod.subtitle}`;
-        subtitle.style.color = mod.highlight;
+        subtitle.textContent = `${mod.name} • ${mod.subtitle}`;
       }
 
       // Counter badge
@@ -623,23 +622,14 @@
       // Clean GSEA 26A Flight Deck HUD Callsign Badge Theme
       const promoBadge = document.getElementById('promo-callsign-badge');
       const promoDot = document.getElementById('promo-badge-dot');
-      const promoText = document.getElementById('promo-badge-text');
       if (promoBadge && promoDot) {
         promoDot.style.backgroundColor = mod.accent;
         promoDot.style.boxShadow = 'none';
-        promoBadge.style.borderColor = `${mod.accent}66`;
+        promoBadge.style.borderColor = '';
+        promoBadge.style.backgroundColor = '';
         promoBadge.style.boxShadow = 'none';
-        if (promoText) {
-          promoText.style.color = '#ffffff';
-        }
-        promoBadge.onmouseenter = () => {
-          promoBadge.style.borderColor = mod.accent;
-          promoBadge.style.backgroundColor = 'rgba(0, 0, 0, 0.65)';
-        };
-        promoBadge.onmouseleave = () => {
-          promoBadge.style.borderColor = `${mod.accent}66`;
-          promoBadge.style.backgroundColor = 'rgba(0, 0, 0, 0.45)';
-        };
+        promoBadge.onmouseenter = null;
+        promoBadge.onmouseleave = null;
       }
 
       // Clean Neutral Canvas Backdrop
@@ -670,11 +660,20 @@
           menuEl.appendChild(divider);
         }
 
+        // Divider before Portfolio
+        if (page.isPortfolio) {
+          const divider = document.createElement('div');
+          divider.className = "px-3 pt-2.5 pb-1 mt-1 border-t border-slate-200/80 text-[10px] font-mono uppercase tracking-wider text-slate-400 select-none";
+          divider.textContent = "Portfolio";
+          menuEl.appendChild(divider);
+        }
+
         const item = document.createElement('button');
         item.type = 'button';
         item.setAttribute('data-card-idx', idx);
 
         const badgeNum = page.isNoticeboard ? '00' : (page.sessionNum < 10 ? `0${page.sessionNum}` : `${page.sessionNum}`);
+        const menuTitle = page.title.replace(/^Session\s+\d+\s*[-–:]\s*/i, '');
 
         if (page.isMuted) {
           item.setAttribute('aria-label', `${page.title} (Muted)`);
@@ -683,7 +682,7 @@
           item.innerHTML = `
             <div class="flex items-baseline gap-2.5 min-w-0 pointer-events-none">
               <span class="flight-strip-badge font-mono text-[11px] tabular-nums shrink-0 text-slate-400">${badgeNum}</span>
-              <span class="flight-strip-title truncate text-slate-400 pointer-events-none">${page.title}</span>
+              <span class="flight-strip-title truncate text-slate-400 pointer-events-none">${menuTitle}</span>
             </div>
             <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 shrink-0">Muted</span>
           `;
@@ -691,7 +690,7 @@
           item.setAttribute('aria-label', `Navigate to ${page.title}`);
           item.innerHTML = `
             <span class="flight-strip-badge font-mono text-[11px] tabular-nums shrink-0">${badgeNum}</span>
-            <span class="flight-strip-title truncate pointer-events-none">${page.title}</span>
+            <span class="flight-strip-title truncate pointer-events-none">${menuTitle}</span>
           `;
           item.addEventListener('click', () => renderCard(idx));
         }
@@ -829,10 +828,10 @@
         }
 
         if (milestoneText) {
-          const badgeText = cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'FE Tip')));
+          const badgeText = (page && page.isPortfolio) ? 'Portfolio Habit' : (cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'FE Tip'))));
           calloutsHtml += `
             <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
-              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-100 border border-amber-300/60 text-amber-900 shrink-0 mt-0.5">${badgeText}</span>
+              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 border border-sky-200 text-[#0284c7] shrink-0 mt-0.5">${badgeText}</span>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
                 ${milestoneText}
               </p>
@@ -895,7 +894,7 @@
         // Update card tag pill (Option A Balanced Horizontal Grid)
         const tagPill = document.getElementById('card-tag-pill');
         if (tagPill) {
-          let tagText = page.tag || (page.isAdmin ? "Administration" : (page.sessionNum === 5 ? "Formative Evaluation" : (page.sessionNum === 6 ? "DDRS Sustainability" : (page.isObjectives ? "Curriculum" : (page.isImmersion ? "Immersion" : `Session 0${page.sessionNum}`)))));
+          let tagText = page.tag || (page.isPortfolio ? "Learning Portfolio" : (page.isAdmin ? "Administration" : (page.sessionNum === 5 ? "Formative Evaluation" : (page.sessionNum === 6 ? "DDRS Sustainability" : (page.isObjectives ? "Curriculum" : (page.isImmersion ? "Immersion" : `Session 0${page.sessionNum}`))))));
           tagPill.textContent = tagText;
           const pillAccent = mod.accent || mod.primary;
           const pillText = mod.accentDark || mod.primary;
@@ -957,7 +956,22 @@
           return btn;
         };
 
-        if (page.isImmersion) {
+        if (page.isPortfolio) {
+          const portBtn = document.createElement('button');
+          portBtn.type = 'button';
+          portBtn.className = "inline-flex items-center gap-2 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-none text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer select-none border border-black/10";
+          const ctaBg = mod.accent || mod.primary;
+          const ctaHover = mod.accentDark || mod.primaryDark;
+          portBtn.style.backgroundColor = ctaBg;
+          portBtn.onmouseenter = () => portBtn.style.backgroundColor = ctaHover;
+          portBtn.onmouseleave = () => portBtn.style.backgroundColor = ctaBg;
+          const portLabel = currentProgram === 'aas' ? 'Open AT Portfolio' : 'Open AG Portfolio';
+          portBtn.innerHTML = `<span>${portLabel}</span> <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>`;
+          portBtn.addEventListener('click', () => {
+            openPortfolioDrawer(currentProgram);
+          });
+          actionContainer.appendChild(portBtn);
+        } else if (page.isImmersion) {
           actionContainer.appendChild(createThemedCTA("Open Immersion Guide", "immersion_overview", "immersion.html"));
         } else if (page.isObjectives || page.title === "Semester Objectives" || page.title === "Student Guide & Objectives") {
           actionContainer.appendChild(createThemedCTA("Open Student Guide", "student_guide", ""));
@@ -992,12 +1006,14 @@
       const accessiblePages = pages.filter(p => !p.isMuted);
       const isNextDisabled = (currentIndex === pages.length - 1) || (pages[currentIndex + 1] && pages[currentIndex + 1].isMuted);
 
+      const counterBadgeEl = document.getElementById('counter-badge');
+      const footerStatusEl = document.getElementById('footer-status');
       if (page.isNoticeboard) {
-        document.getElementById('counter-badge').textContent = `Noticeboard`;
-        document.getElementById('footer-status').textContent = `Active: Student Noticeboard • GSEA 26A`;
+        if (counterBadgeEl) counterBadgeEl.textContent = `Noticeboard`;
+        if (footerStatusEl) footerStatusEl.textContent = `Active: Student Noticeboard • GSEA 26A`;
       } else {
-        document.getElementById('counter-badge').textContent = `${page.sessionNum} of ${accessiblePages.length - 1}`;
-        document.getElementById('footer-status').textContent = `Active: ${mod.name} - ${page.title}`;
+        if (counterBadgeEl) counterBadgeEl.textContent = `${page.sessionNum} of ${accessiblePages.length - 1}`;
+        if (footerStatusEl) footerStatusEl.textContent = `Active: ${mod.name} - ${page.title}`;
       }
 
       const deckTitleEl = document.getElementById('deck-title');
@@ -1005,8 +1021,10 @@
         deckTitleEl.textContent = page.title;
       }
 
-      document.getElementById('prev-btn').disabled = (currentIndex === 0);
-      document.getElementById('next-btn').disabled = isNextDisabled;
+      const prevBtnEl = document.getElementById('prev-btn');
+      if (prevBtnEl) prevBtnEl.disabled = (currentIndex === 0);
+      const nextBtnEl = document.getElementById('next-btn');
+      if (nextBtnEl) nextBtnEl.disabled = isNextDisabled;
 
       updateMenu(currentIndex);
       try {
@@ -1967,39 +1985,39 @@
       const drawerFooterVersion = document.getElementById('drawer-footer-version-badge');
 
       if (isAg) {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-emerald-600";
+        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
         if (iconAg) iconAg.classList.remove("hidden");
         if (iconAas) iconAas.classList.add("hidden");
         if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AG";
         if (subtitleEl) subtitleEl.innerText = "General English (LV101E) • Formative Learning Portfolio & Self-Evaluation Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-emerald-600";
+        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
         if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
         if (drawerFooterBadge) {
           drawerFooterBadge.innerText = "AG • LV101E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-emerald-600 shrink-0";
+          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
         }
         if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 General English (AG)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-emerald-400 font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
       } else {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-blue-600";
+        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
         if (iconAg) iconAg.classList.add("hidden");
         if (iconAas) iconAas.classList.remove("hidden");
         if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AT";
         if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E) • Formative Learning Portfolio & Technical Operations Log";
         if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-blue-600";
+        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
         if (drawerFooterBadge) {
           drawerFooterBadge.innerText = "AT • LV121E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-blue-600 shrink-0";
+          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
         }
         if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 Technical English (AT)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-blue-400 font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
       }
     };
 
     window.openPortfolioDrawer = function(trackKey) {
       const activeTrack = trackKey || currentProgram || 'ag';
-      const targetUrl = `portfolio.html?track=${activeTrack}&_v=1.2.0`;
+      const targetUrl = `portfolio.html?track=${activeTrack}&_v=2.0.1`;
 
       const modalEl = document.getElementById('deck-portfolio-modal');
       const backdropEl = document.getElementById('portfolio-modal-backdrop');
@@ -2198,8 +2216,6 @@
         renderRevisionTab(sessionData, theme);
       } else if (modalState.tab === 'materials') {
         renderMaterialsTab(sessionData, theme);
-      } else if (modalState.tab === 'notepad') {
-        renderNotepadTab(sessionData, theme);
       } else if (modalState.tab === 'toeic_guide') {
         renderToeicGuideTab(theme);
       } else if (modalState.tab === 'toeic') {
@@ -2735,10 +2751,10 @@
       noticeboardEl.innerHTML = `
         <!-- 1. Arrival Banner (Dynamic Cinematic Track Hero Banner) -->
         <div class="relative overflow-hidden rounded-none border border-slate-200 bg-slate-900">
-          <div class="relative w-full h-48 sm:h-60 md:h-64">
+          <div class="relative w-full h-36 sm:h-44 md:h-48">
             <img src="${heroImage}" alt="Semester 1 Noticeboard" class="w-full h-full object-cover object-center select-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-6 space-y-1 sm:space-y-1.5">
-              <span class="text-[10.5px] sm:text-[11px] font-mono font-semibold text-amber-300 uppercase tracking-wider">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5 space-y-1">
+              <span class="text-[10.5px] sm:text-[11px] font-mono font-semibold text-[#38bdf8] uppercase tracking-wider">
                 ${heroBadge}
               </span>
               <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight">
@@ -2752,12 +2768,12 @@
         </div>
 
         <!-- 1b. Semester 1 Overview & Student Success Strategy -->
-        <div class="rounded-none border border-slate-200 ${isAg ?'border-t-2 border-t-amber-600':'border-t-2 border-t-sky-600'} bg-white p-4 sm:p-5 space-y-3.5">
+        <div class="rounded-none border border-slate-200 border-t-2 border-t-[#009FE3] bg-white p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
             <div class="flex items-start sm:items-center">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-mono font-semibold uppercase tracking-wider ${isAg ?'text-amber-800 bg-amber-100/80 border-amber-200':'text-sky-800 bg-sky-100/80 border-sky-200'} border px-2 py-0.5 rounded-none">Course Roadmap</span>
+                  <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7] bg-sky-50 border-sky-200 border px-2 py-0.5 rounded-none">Course Roadmap</span>
                   <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">${isAg ? 'LV101E General English' : 'LV121E Technical English'}</span>
                 </div>
                 <h3 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight mt-0.5">
@@ -2765,7 +2781,7 @@
                 </h3>
               </div>
             </div>
-            <button type="button" onclick="window.openSemester1OverviewModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-none ${isAg ?'bg-amber-600 hover:bg-amber-700 active:bg-amber-800':'bg-sky-600 hover:bg-sky-700 active:bg-sky-800'} text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto shrink-0">
+            <button type="button" onclick="window.openSemester1OverviewModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto shrink-0">
               <span>Open Full Guide &amp; Tips</span>
               <span class="text-xs">➔</span>
             </button>
@@ -2812,11 +2828,11 @@
             <!-- Button 1: Jump to Active Lesson -->
             <button type="button" onclick="switchModule(${activeModIdx}, ${activeSessionIdx})" class="group flex items-center justify-between px-3.5 py-3 rounded-none bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer text-left">
               <div class="min-w-0">
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/60 font-mono w-fit">ACTIVE LESSON</div>
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-sky-50 text-[#0284c7] border border-sky-200 font-mono w-fit">ACTIVE LESSON</div>
                 <div class="text-xs sm:text-[13px] font-semibold text-slate-900 truncate mt-0.5">Jump to Today's Lesson</div>
                 <div class="text-[10.5px] font-mono text-slate-500 truncate mt-0.5">Week ${activeInfo.weekNum} &bull; ${activeSessionName}</div>
               </div>
-              <span class="text-amber-500 font-bold text-sm ml-2 shrink-0">&rarr;</span>
+              <span class="text-[#009FE3] font-bold text-sm ml-2 shrink-0">&rarr;</span>
             </button>
 
             <!-- Button 2: Weekly Calendar -->
@@ -2850,7 +2866,7 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-none ${isAg ?'bg-amber-500':'bg-sky-500'}"></span>
+              <span class="w-2 h-2 rounded-none bg-[#009FE3]"></span>
               <span class="text-xs font-semibold uppercase tracking-wider text-slate-800 font-mono">This Week's Course Announcements</span>
             </div>
             <span class="text-[10.5px] font-mono font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-none border border-slate-200">Week ${activeInfo.weekNum} • Module ${activeInfo.modIdx + 1} Focus</span>
@@ -2902,7 +2918,7 @@
             <!-- Announcement 4: Formative Evaluation (FE) Countdown or Active State -->
             <div class="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider ${activeInfo.isFe ?"bg-amber-100 text-amber-900 border border-amber-300/60" : "bg-slate-100 text-slate-700 border border-slate-200"} font-mono">${activeInfo.isFe ? "ACTIVE EVALUATION" : "UPCOMING EVALUATION"}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider ${activeInfo.isFe ?"bg-sky-50 text-[#0284c7] border border-sky-200" : "bg-slate-100 text-slate-700 border border-slate-200"} font-mono">${activeInfo.isFe ? "ACTIVE EVALUATION" : "UPCOMING EVALUATION"}</span>
                 <span class="text-[10.5px] font-mono text-slate-500 font-medium">Week ${activeInfo.feWeek}</span>
               </div>
               <h3 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900">
@@ -2969,7 +2985,7 @@
         <div class="p-4 sm:p-5 rounded-none border border-slate-200 bg-white space-y-3 text-xs text-slate-700">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-none bg-emerald-500"></span>
+              <span class="w-2 h-2 rounded-none bg-[#009FE3]"></span>
               <span class="font-semibold text-slate-900 uppercase tracking-wide text-[11px]">Teaching Team &amp; Course Administration</span>
             </div>
             <span class="text-[10.5px] font-mono text-slate-500">ENAC Département LH/LAN</span>
@@ -2986,7 +3002,7 @@
 
             <!-- Box 2: General English Teachers -->
             <div class="p-3 rounded-none bg-slate-50 border border-slate-200 space-y-1">
-              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-700">General English (LV101E)</div>
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7]">General English (LV101E)</div>
               <div class="text-slate-900 font-semibold text-xs pt-0.5">
                 <div><span class="font-mono text-slate-500 text-[10.5px]">Group A:</span> Geri MIDDLETON</div>
                 <div class="mt-0.5"><span class="font-mono text-slate-500 text-[10.5px]">Group B:</span> Penny WRIGHT</div>
@@ -2996,7 +3012,7 @@
 
             <!-- Box 3: Technical English Teachers -->
             <div class="p-3 rounded-none bg-slate-50 border border-slate-200 space-y-1">
-              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-sky-700">Technical English (LV121E)</div>
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7]">Technical English (LV121E)</div>
               <div class="text-slate-900 font-semibold text-xs pt-0.5">
                 <div><span class="font-mono text-slate-500 text-[10.5px]">Group A:</span> Tracy NEILL</div>
                 <div class="mt-0.5"><span class="font-mono text-slate-500 text-[10.5px]">Group B:</span> Ally HEWETT</div>

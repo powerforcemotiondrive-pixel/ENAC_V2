@@ -122,7 +122,7 @@
       box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
     .skill-tile:hover .skill-word {
-      color: var(--skills-accent, #ea580c) !important;
+      color: var(--skills-accent, #009FE3) !important;
     }
 
     .module-buttons-group {
@@ -489,86 +489,72 @@
     <div class="moodle-deck-canvas bg-white rounded-none border border-slate-300 shadow-sm flex flex-col overflow-hidden">
       
       <!-- Header bar -->
-      <header id="deck-header" class="textured-surface bg-[#374151] text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#1f2937] shrink-0 relative overflow-hidden">
-        <div id="deck-header-info" class="flex items-center space-x-3 sm:space-x-4">
-          <div id="deck-icon-box" class="bg-[#ea580c] p-2.5 rounded-none text-white flex items-center justify-center">
-            <!-- Theme Icon -->
-            <svg width="20" height="20" style="width: 20px; height: 20px;" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-            </svg>
-          </div>
-          <div class="flex flex-col justify-center min-h-[40px] max-h-[40px] overflow-hidden">
-            <h1 id="deck-main-title" class="text-sm sm:text-base font-semibold tracking-tight text-white truncate">GSEA SEMESTER 1 AG (LV101E)</h1>
-            <p id="deck-subtitle" class="text-[11.5px] sm:text-xs font-medium leading-4 truncate text-slate-300 mt-0.5">Module 1 - Travel, Transport &amp; Leisure</p>
+      <header id="deck-header" class="textured-surface bg-[#374151] text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#1f2937] shrink-0 relative overflow-hidden font-sans">
+        <div id="deck-header-info" class="flex items-center gap-3 min-w-0">
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="bg-white px-2 py-1 rounded-none inline-flex items-center shrink-0" title="ENAC">
+            <img src="images/enac_rf_logo.png" alt="République Française • ENAC" class="h-7 sm:h-8 w-auto object-contain block">
+          </a>
+          <div class="border-l border-white/20 pl-3 flex items-center gap-3 min-w-0">
+            <h1 id="deck-main-title" class="text-base sm:text-lg font-semibold tracking-tight text-white font-sans truncate">GSEA Semester 1 AG</h1>
+            <span id="deck-course-code" class="font-mono text-xs uppercase tracking-wider text-slate-300 bg-white/10 px-2 py-0.5 rounded-none shrink-0">LV101E</span>
           </div>
         </div>
-
-        <!-- Navigation Controls -->
-        <div class="flex items-center space-x-2">
-          <button id="deck-portfolio-btn" type="button" onclick="openPortfolioDrawer()" class="flex items-center space-x-1.5 bg-[#1f2937] hover:bg-[#111827] text-slate-100 px-2.5 sm:px-3 py-1.5 rounded-none font-medium text-xs transition-colors border border-white/15 cursor-pointer mr-1" title="Open Formative Learning Portfolio Drawer">
-            <span id="deck-port-dot" class="w-1.5 h-1.5 rounded-none bg-emerald-400"></span>
-            <span id="deck-port-label">AG Portfolio</span>
-          </button>
-          <span id="counter-badge" class="text-xs font-mono tabular-nums font-medium text-white bg-[#1f2937] px-2.5 py-1 rounded-none border border-white/15 mr-1">1 of 6</span>
-          <button id="prev-btn" class="flex items-center space-x-1 bg-[#1f2937] hover:bg-[#111827] text-slate-100 px-3 py-1.5 rounded-none font-medium text-xs transition-colors border border-white/15 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer" type="button">
-            <span class="pointer-events-none">Previous</span>
-          </button>
-          <button id="next-btn" class="flex items-center space-x-1 bg-[#ea580c] hover:bg-[#c2410c] text-white px-3.5 py-1.5 rounded-none font-semibold text-xs transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer" type="button">
-            <span class="pointer-events-none">Next</span>
-          </button>
-        </div>
+        <p id="deck-subtitle" class="font-mono text-xs text-slate-300 truncate">Module 1 &bull; Travel, Transport &amp; Leisure</p>
       </header>
 
       <!-- Flight Deck Navigation Ribbon -->
-      <nav id="flight-deck-ribbon" class="bg-[#1f2937] text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-[#111827] flex items-center justify-between gap-1 sm:gap-3 shrink-0 z-10 transition-colors duration-200 overflow-x-auto no-scrollbar">
-        <!-- Left: Curriculum Track Switcher (AG / AT) (Balanced Flex-1 Anchor) -->
-        <div class="flex-1 flex items-center justify-start gap-1.5 sm:gap-2 shrink-0 min-w-fit">
-          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Track:</span>
-          <div id="program-switcher" class="inline-flex items-center bg-black/40 p-0.5 rounded-none border border-white/15" role="tablist" aria-label="Curriculum Track">
-            <button id="prog-btn-ag"
-                    type="button"
-                    role="tab"
-                    aria-selected="true"
-                    title="General English (AG)"
-                    class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5 text-white">
-              <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-              <span>AG</span>
-            </button>
-            <button id="prog-btn-aas"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    title="Technical English (AT)"
-                    class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5 text-white/70 hover:text-white hover:bg-white/10">
-              <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-              <span>AT</span>
-            </button>
+      <nav id="flight-deck-ribbon" class="bg-[#1f2937] text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-[#111827] flex items-center justify-between gap-2 sm:gap-3 shrink-0 z-10 transition-colors duration-200 overflow-x-auto no-scrollbar">
+        <!-- Left: Track & Module Switchers grouped together -->
+        <div class="flex items-center gap-2.5 sm:gap-4 shrink-0 min-w-fit">
+          <!-- Curriculum Track Switcher (AG / AT) -->
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mobile-hide">Track:</span>
+            <div id="program-switcher" class="inline-flex items-center gap-3" role="tablist" aria-label="Curriculum Track">
+              <button id="prog-btn-ag"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      title="General English (AG)"
+                      class="px-1 py-1 rounded-none text-xs font-mono font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 text-white">
+                <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                <span>AG</span>
+              </button>
+              <button id="prog-btn-aas"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      title="Technical English (AT)"
+                      class="px-1 py-1 rounded-none text-xs font-mono font-medium border-b-2 border-transparent transition-colors cursor-pointer flex items-center gap-1.5 text-slate-400 hover:text-white">
+                <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <span>AT</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Module Selection Tabs (MOD 1 / MOD 2 / MOD 3) -->
+          <div class="flex items-center gap-2 shrink-0 border-l border-white/15 pl-2.5 sm:pl-4">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1 mobile-hide">
+              <svg width="12" height="12" class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>
+              <span>Module:</span>
+            </span>
+            <div id="module-selector-container" class="module-buttons-group inline-flex items-center gap-3" role="tablist" aria-label="Course Module Selection">
+              <!-- Populated via script: MOD 1, MOD 2, MOD 3 -->
+            </div>
           </div>
         </div>
 
-        <!-- Center: Flight Deck HUD Promotion Callsign Badge (Locked to True 50% Center, Desktop/Tablet only) -->
-        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
+        <!-- Right: Promotion Callsign / e-Campus Link -->
+        <div class="flex items-center justify-end shrink-0 mobile-hide">
           <a id="promo-callsign-badge"
              href="https://e-campus.enac.fr"
              target="_blank"
              rel="noopener noreferrer"
-             class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-none bg-black/45 border border-white/15 transition-colors duration-200 select-none group cursor-pointer hover:border-white/40 hover:bg-black/60 no-underline"
+             class="inline-flex items-center gap-1.5 px-1 py-1 rounded-none transition-colors duration-200 select-none group cursor-pointer no-underline"
              title="Return to ENAC e-Campus (https://e-campus.enac.fr) ↗">
-            <span id="promo-badge-dot" class="w-1.5 h-1.5 rounded-none bg-orange-500 transition-colors duration-200"></span>
-            <span id="promo-badge-text" class="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-slate-100 uppercase transition-colors duration-200 group-hover:text-white">GSEA 26A</span>
-            <svg class="w-2.5 h-2.5 text-slate-400 group-hover:text-white opacity-0 group-hover:opacity-100 -ml-0.5 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+            <span id="promo-badge-dot" class="w-1.5 h-1.5 rounded-none bg-[#009FE3] transition-colors duration-200"></span>
+            <span id="promo-badge-text" class="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-slate-300 uppercase transition-colors duration-200 group-hover:text-white">GSEA 26A</span>
+            <svg class="w-2.5 h-2.5 text-slate-400 group-hover:text-white opacity-60 group-hover:opacity-100 -ml-0.5 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
           </a>
-        </div>
-
-        <!-- Right: Module Selection Tabs (MOD 1 / MOD 2 / MOD 3) (Balanced Flex-1 Anchor) -->
-        <div class="flex-1 flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 min-w-fit">
-          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1">
-            <svg width="12" height="12" class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>
-            <span>Module:</span>
-          </span>
-          <div id="module-selector-container" class="module-buttons-group inline-flex items-center bg-black/40 p-0.5 rounded-none border border-white/15" role="tablist" aria-label="Course Module Selection">
-            <!-- Populated via script: MOD 1, MOD 2, MOD 3 -->
-          </div>
         </div>
       </nav>
 
@@ -623,7 +609,7 @@
             <div id="card-callouts" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5"></div>
 
             <!-- Stylized Skills Footer Area -->
-            <div id="card-skills" class="w-full pt-2.5 pb-2.5 px-3.5 sm:px-4 rounded-none border border-slate-200 bg-slate-50/60 flex flex-col" style="--skills-color: #0f172a; --skills-accent: #ea580c;">
+            <div id="card-skills" class="w-full pt-2.5 pb-2.5 px-3.5 sm:px-4 rounded-none border border-slate-200 bg-slate-50/60 flex flex-col" style="--skills-color: #0f172a; --skills-accent: #009FE3;">
               <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-200/70 select-none">
                 <div class="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
                   <svg width="13" height="13" class="shrink-0 transition-colors" style="color: var(--skills-accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
@@ -653,7 +639,6 @@
       <footer class="textured-surface bg-[#1f2937] border-t border-[#111827] px-3.5 py-2 text-[11px] text-slate-300 flex justify-between items-center shrink-0 rounded-none">
         <!-- Left: Status indicator (Balanced Flex-1 Anchor on desktop, natural fit on mobile) -->
         <div class="flex items-center justify-start gap-2 min-w-0 sm:flex-1 shrink-0">
-          <span class="w-1.5 h-1.5 rounded-none bg-emerald-400 shrink-0"></span>
           <span id="footer-status" class="font-mono text-xs text-slate-200 truncate mobile-hide">Ready</span>
         </div>
 
@@ -671,7 +656,7 @@
             <span id="footer-curriculum-track" class="mobile-hide">GSEA Semester 1 General English (AG) • </span>
             <span>Phil PARRIS <span class="text-slate-400 font-mono text-[10px]">(LH/LAN)</span></span>
             <span class="text-slate-500">•</span>
-            <span class="font-mono text-emerald-400 font-semibold bg-black/40 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">v1.2.0</span>
+            <span class="font-mono text-[#009FE3] font-semibold bg-black/40 px-1.5 py-0.5 rounded-none border border-white/10 text-[10px]">V2.0.1</span>
           </span>
           <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
             <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
@@ -693,7 +678,7 @@
         <header id="modal-header" class="textured-surface bg-[#374151] text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col gap-3 border-b border-[#1f2937] shrink-0">
           <div class="flex items-center justify-between gap-2.5 sm:gap-3">
             <div class="flex items-center gap-2 min-w-0">
-              <span id="modal-tag" class="bg-amber-500/15 border border-amber-500/35 text-amber-300 font-mono text-[10.5px] sm:text-xs font-semibold px-2.5 py-0.5 sm:py-1 rounded-none tracking-wide w-fit shrink-0">Module 1 • Session 1</span>
+              <span id="modal-tag" class="bg-[#009FE3]/15 border border-[#009FE3]/35 text-[#38bdf8] font-mono text-[10.5px] sm:text-xs font-semibold px-2.5 py-0.5 sm:py-1 rounded-none tracking-wide w-fit shrink-0">Module 1 • Session 1</span>
             </div>
             
             <div class="flex items-center space-x-2 shrink-0">
@@ -709,10 +694,6 @@
             <button data-tab="content" id="modal-tab-content" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">Lesson Content</button>
             <button data-tab="revision" id="modal-tab-revision" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">Vocabulary</button>
             <button data-tab="materials" id="modal-tab-materials" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">Additional Materials</button>
-            <button data-tab="notepad" id="modal-tab-notepad" class="modal-tab-btn modal-tab-standard flex items-center gap-1.5 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap shrink-0">
-              <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              <span>My Notes</span>
-            </button>
             <button data-tab="toeic_guide" id="modal-tab-toeic-guide" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">TOEIC</button>
             <button data-tab="toeic" id="modal-tab-toeic" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">TOEIC Practice</button>
             <button data-tab="ddrs" id="modal-tab-ddrs" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">DDRS</button>
@@ -746,7 +727,6 @@
         <!-- Drawer Footer -->
         <footer id="modal-drawer-footer" class="textured-surface bg-[#1f2937] border-t border-[#111827] px-4 py-2.5 sm:px-6 sm:py-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] hidden sm:flex items-center justify-between text-xs text-slate-300 shrink-0">
           <div class="flex items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-none bg-emerald-400"></span>
             <span id="modal-scorm-status" class="font-mono text-xs text-slate-200">SCORM 1.2 Connected • Active Tracking</span>
           </div>
           <div class="flex items-center gap-3 shrink-0">
@@ -775,7 +755,7 @@
         <!-- Dynamic Header (Word, IPA, Audio Button, Close) -->
         <div id="criteria-modal-header" class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
           <div class="flex items-center gap-3 min-w-0">
-            <div id="criteria-modal-badge" class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-orange-600 shrink-0">
+            <div id="criteria-modal-badge" class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-[#009FE3] shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <div class="min-w-0">
@@ -824,7 +804,7 @@
         <!-- Sticky Header (Track Tag, Session Number, Title, Close Button) -->
         <header id="overview-modal-header" class="px-4 py-3.5 sm:px-5 sm:py-4 bg-[#1f2937] text-white flex items-center justify-between border-b border-slate-800 shrink-0">
           <div class="flex items-center gap-3 min-w-0">
-            <div id="overview-modal-badge" class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-orange-600 shrink-0">
+            <div id="overview-modal-badge" class="w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs text-white bg-[#009FE3] shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <div class="min-w-0">
@@ -867,7 +847,7 @@
         <!-- Drawer Header -->
         <header id="portfolio-drawer-header" class="textured-surface bg-[#1f2937] text-white px-3.5 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between border-b border-[#111827] shrink-0 gap-3">
           <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
-            <div id="portfolio-drawer-icon" class="w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-emerald-600">
+            <div id="portfolio-drawer-icon" class="w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]">
               <svg id="portfolio-drawer-icon-ag" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
               </svg>
@@ -889,7 +869,7 @@
           <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
             <!-- In-Drawer Track Switcher -->
             <div class="inline-flex items-center bg-black/40 p-0.5 rounded-none border border-white/15">
-              <button id="drawer-tab-btn-ag" type="button" onclick="setDrawerTrack('ag')" class="px-2 py-1 rounded-none text-[11px] font-mono font-semibold transition-colors cursor-pointer text-white bg-emerald-600">
+              <button id="drawer-tab-btn-ag" type="button" onclick="setDrawerTrack('ag')" class="px-2 py-1 rounded-none text-[11px] font-mono font-semibold transition-colors cursor-pointer text-white bg-[#009FE3]">
                 AG
               </button>
               <button id="drawer-tab-btn-aas" type="button" onclick="setDrawerTrack('aas')" class="px-2 py-1 rounded-none text-[11px] font-mono font-medium transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/10">
@@ -920,13 +900,13 @@
         <!-- Drawer Flight-Deck Footer -->
         <footer id="portfolio-drawer-footer" class="textured-surface bg-[#1f2937] text-white px-3.5 py-2.5 sm:px-6 sm:py-2.5 hidden sm:flex items-center justify-between border-t border-[#111827] shrink-0 text-xs text-slate-300">
           <div class="flex items-center gap-2 min-w-0">
-            <span id="drawer-footer-track-badge" class="px-2 py-0.5 rounded-none text-[10px] font-mono font-semibold text-white bg-emerald-600 shrink-0">AG • LV101E</span>
+            <span id="drawer-footer-track-badge" class="px-2 py-0.5 rounded-none text-[10px] font-mono font-semibold text-white bg-[#009FE3] shrink-0">AG • LV101E</span>
             <span id="drawer-footer-course-title" class="font-semibold text-white tracking-wide truncate text-[11px] sm:text-xs">GSEA Semester 1 General English (AG)</span>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
             <span class="text-slate-300 hidden sm:inline text-[11px] sm:text-xs">Phil PARRIS <span class="text-slate-400 font-mono text-[10px] sm:text-[11px]">(LH/LAN)</span></span>
             <span class="text-slate-500 hidden sm:inline">•</span>
-            <span id="drawer-footer-version-badge" class="font-mono text-emerald-400 font-semibold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs">v1.2.0</span>
+            <span id="drawer-footer-version-badge" class="font-mono text-[#009FE3] font-semibold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs">V2.0.1</span>
             <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
               <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
             </a>
@@ -1313,96 +1293,107 @@
         });
       }
 
+      pages.push({
+        tag: isAas ? "Technical English • Learning Portfolio" : "General English • Learning Portfolio",
+        title: isAas ? "AT Learning Portfolio" : "AG Learning Portfolio",
+        description: isAas
+          ? "Log your Technical English (LV121E) spoken vocabulary, operational definitions, and post-session reflections throughout Semester 1.<br><br><em>Subject overview:</em> Continuous formative tracking across Aerodrome Operations, Aircraft Systems, Human Factors, and Aviation Safety & Security.<br><br>Add at least 3 new technical terms and 1 reflection sentence after each session to build confidence ahead of your Formative Evaluations."
+          : "Log your General English (LV101E) spoken vocabulary, idiomatic expressions, and post-session reflections throughout Semester 1.<br><br><em>Subject overview:</em> Continuous formative tracking across Travel & Transport, Climate & Environment, and Emerging Technology.<br><br>Add at least 3 new spoken words and 1 reflection sentence after each session to build confidence ahead of your Formative Evaluations.",
+        isPortfolio: true,
+        sessionNum: (!isAas && modNumber === 3) ? 10 : 9,
+        imageUrl: "images/course_admin.jpg"
+      });
+
       return pages;
     };
 
     const MODULE_THEMES = {
       1: {
-        primary: "#1e293b", // Deep Transit Slate (Travel, Transport & Leisure)
+        primary: "#1e293b", // Deep Cockpit Slate (Unified ENAC Palette)
         primaryDark: "#0f172a",
         primaryDarker: "#090d16",
-        accent: "#ea580c", // Vibrant Sunset Coral / Warm Terracotta
-        accentDark: "#c2410c",
-        accentDarker: "#9a3412",
-        highlight: "#ffedd5", // Warm Apricot Glow
+        accent: "#009FE3", // ENAC Sky Blue
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
         worksheet: "#1e293b",
         worksheetDark: "#0f172a",
-        activeMenuBg: "rgba(234, 88, 12, 0.12)",
-        activeMenuText: "#c2410c",
-        activeMenuBorder: "#ea580c"
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       },
       2: {
-        primary: "#1e293b", // Deep Cockpit Slate (Aligned with Header/Footer Chassis)
+        primary: "#1e293b",
         primaryDark: "#0f172a",
         primaryDarker: "#090d16",
-        accent: "#10b981", // Sustainable Living Emerald (Retained for Badges, Icons & Buttons)
-        accentDark: "#059669",
-        accentDarker: "#047857",
-        highlight: "#d1fae5",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
         worksheet: "#1e293b",
         worksheetDark: "#0f172a",
-        activeMenuBg: "rgba(16, 185, 129, 0.12)",
-        activeMenuText: "#059669",
-        activeMenuBorder: "#10b981"
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       },
       3: {
-        primary: "#1a2238", // Deep Quantum Indigo (New Technology)
-        primaryDark: "#121727",
-        primaryDarker: "#0a0e19",
-        accent: "#3b82f6", // Silicon Cobalt / Digital Blue
-        accentDark: "#2563eb",
-        accentDarker: "#1d4ed8",
-        highlight: "#e0e7ff",
-        worksheet: "#1a2238",
-        worksheetDark: "#121727",
-        activeMenuBg: "rgba(59, 130, 246, 0.12)",
-        activeMenuText: "#2563eb",
-        activeMenuBorder: "#3b82f6"
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       }
     };
 
     const AAS_MODULE_THEMES = {
       1: {
-        primary: "#152438", // Deep Midnight Navy (Aerodrome Apron at Dusk)
-        primaryDark: "#0d1724",
-        primaryDarker: "#070c14",
-        accent: "#d97706", // Runway Amber / Beacon Gold
-        accentDark: "#b45309",
-        accentDarker: "#92400e",
-        highlight: "#fef3c7",
-        worksheet: "#152438",
-        worksheetDark: "#0d1724",
-        activeMenuBg: "rgba(217, 119, 6, 0.12)",
-        activeMenuText: "#d97706",
-        activeMenuBorder: "#d97706"
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       },
       2: {
-        primary: "#182b42", // Stratosphere Blue (Flight Physics & Cruising)
-        primaryDark: "#101f31",
-        primaryDarker: "#0a1420",
-        accent: "#0284c7", // Aero Horizon Cyan
-        accentDark: "#0369a1",
-        accentDarker: "#075985",
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
         highlight: "#e0f2fe",
-        worksheet: "#182b42",
-        worksheetDark: "#101f31",
-        activeMenuBg: "rgba(2, 132, 199, 0.12)",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
         activeMenuText: "#0284c7",
-        activeMenuBorder: "#0284c7"
+        activeMenuBorder: "#009FE3"
       },
       3: {
-        primary: "#1a2332", // Stealth Cockpit Charcoal (Safety & Crisis Management)
-        primaryDark: "#121924",
-        primaryDarker: "#0b1018",
-        accent: "#0f766e", // Aviation System Teal / Safe Status
-        accentDark: "#115e59",
-        accentDarker: "#134e4a",
-        highlight: "#ccfbf1",
-        worksheet: "#1a2332",
-        worksheetDark: "#121924",
-        activeMenuBg: "rgba(15, 118, 110, 0.12)",
-        activeMenuText: "#0f766e",
-        activeMenuBorder: "#0f766e"
+        primary: "#1e293b",
+        primaryDark: "#0f172a",
+        primaryDarker: "#090d16",
+        accent: "#009FE3",
+        accentDark: "#0284c7",
+        accentDarker: "#0369a1",
+        highlight: "#e0f2fe",
+        worksheet: "#1e293b",
+        worksheetDark: "#0f172a",
+        activeMenuBg: "rgba(0, 159, 227, 0.12)",
+        activeMenuText: "#0284c7",
+        activeMenuBorder: "#009FE3"
       }
     };
 
@@ -1411,7 +1402,7 @@
         id: "ag",
         code: "AG",
         name: "General English",
-        footerDesc: "GSEA Semester 1 General English (AG) • Phil PARRIS (LH/LAN) • v1.2.0",
+        footerDesc: "GSEA Semester 1 General English (AG) • Phil PARRIS (LH/LAN) • V2.0.1",
         modules: [
           {
             id: 1,
@@ -1443,7 +1434,7 @@
         id: "aas",
         code: "AT",
         name: "Technical English",
-        footerDesc: "GSEA Semester 1 Technical English (AT) • Phil PARRIS (LH/LAN) • v1.2.0",
+        footerDesc: "GSEA Semester 1 Technical English (AT) • Phil PARRIS (LH/LAN) • V2.0.1",
         modules: [
           {
             id: 1,
@@ -1484,8 +1475,10 @@
       window.addEventListener('beforeunload', () => ScormAPI.finish());
       window.addEventListener('pagehide', () => ScormAPI.finish());
       window.addEventListener('unload', () => ScormAPI.finish());
-      document.getElementById('prev-btn').addEventListener('click', () => stepDeck(-1));
-      document.getElementById('next-btn').addEventListener('click', () => stepDeck(1));
+      const prevBtnEl = document.getElementById('prev-btn');
+      if (prevBtnEl) prevBtnEl.addEventListener('click', () => stepDeck(-1));
+      const nextBtnEl = document.getElementById('next-btn');
+      if (nextBtnEl) nextBtnEl.addEventListener('click', () => stepDeck(1));
 
 
       // Modal Drawer Close triggers
@@ -1780,7 +1773,11 @@
       }
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA SEMESTER 1 AT (LV121E)' : 'GSEA SEMESTER 1 AG (LV101E)';
+        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+      }
+      const courseCodeEl = document.getElementById('deck-course-code');
+      if (courseCodeEl) {
+        courseCodeEl.textContent = currentProgram === 'aas' ? 'LV121E' : 'LV101E';
       }
       const footerTrack = document.getElementById('footer-curriculum-track');
       if (footerTrack) {
@@ -1807,37 +1804,41 @@
       aasBtn.setAttribute('aria-selected', !isAg ? 'true' : 'false');
 
       if (isAg) {
-        agBtn.style.backgroundColor = currentTheme.accent;
-        agBtn.style.borderColor = currentTheme.accentDark;
+        agBtn.style.backgroundColor = 'transparent';
+        agBtn.style.borderColor = 'transparent';
+        agBtn.style.borderBottomColor = currentTheme.accent;
         agBtn.style.color = '#ffffff';
         agBtn.style.boxShadow = 'none';
-        agBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1 border";
-        agBtn.onmouseenter = () => { agBtn.style.backgroundColor = currentTheme.accentDark; };
-        agBtn.onmouseleave = () => { agBtn.style.backgroundColor = currentTheme.accent; };
+        agBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border-b-2";
+        agBtn.onmouseenter = null;
+        agBtn.onmouseleave = null;
 
         aasBtn.style.backgroundColor = 'transparent';
         aasBtn.style.borderColor = 'transparent';
-        aasBtn.style.color = 'rgba(255, 255, 255, 0.75)';
+        aasBtn.style.borderBottomColor = 'transparent';
+        aasBtn.style.color = '';
         aasBtn.style.boxShadow = 'none';
-        aasBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-white border";
-        aasBtn.onmouseenter = () => { aasBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)'; aasBtn.style.color = '#ffffff'; };
-        aasBtn.onmouseleave = () => { aasBtn.style.backgroundColor = 'transparent'; aasBtn.style.color = 'rgba(255, 255, 255, 0.75)'; };
+        aasBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-white";
+        aasBtn.onmouseenter = null;
+        aasBtn.onmouseleave = null;
       } else {
-        aasBtn.style.backgroundColor = currentTheme.accent;
-        aasBtn.style.borderColor = currentTheme.accentDark;
+        aasBtn.style.backgroundColor = 'transparent';
+        aasBtn.style.borderColor = 'transparent';
+        aasBtn.style.borderBottomColor = currentTheme.accent;
         aasBtn.style.color = '#ffffff';
         aasBtn.style.boxShadow = 'none';
-        aasBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1 border";
-        aasBtn.onmouseenter = () => { aasBtn.style.backgroundColor = currentTheme.accentDark; };
-        aasBtn.onmouseleave = () => { aasBtn.style.backgroundColor = currentTheme.accent; };
+        aasBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1.5 border-b-2";
+        aasBtn.onmouseenter = null;
+        aasBtn.onmouseleave = null;
 
         agBtn.style.backgroundColor = 'transparent';
         agBtn.style.borderColor = 'transparent';
-        agBtn.style.color = 'rgba(255, 255, 255, 0.75)';
+        agBtn.style.borderBottomColor = 'transparent';
+        agBtn.style.color = '';
         agBtn.style.boxShadow = 'none';
-        agBtn.className = "px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1 opacity-75 hover:opacity-100 hover:text-white border";
-        agBtn.onmouseenter = () => { agBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)'; agBtn.style.color = '#ffffff'; };
-        agBtn.onmouseleave = () => { agBtn.style.backgroundColor = 'transparent'; agBtn.style.color = 'rgba(255, 255, 255, 0.75)'; };
+        agBtn.className = "px-1 py-1 rounded-none text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 border-b-2 border-transparent text-slate-400 hover:text-white";
+        agBtn.onmouseenter = null;
+        agBtn.onmouseleave = null;
       }
 
       // Synchronize Course Deck Portfolio launch button with active track
@@ -1944,33 +1945,19 @@
         btn.setAttribute('title', `Module 0${idx + 1}: ${mod.subtitle || mod.name}`);
 
         if (isSelected) {
-          // Sharp elevated active module tab (MOD 1 / MOD 2 / MOD 3)
-          btn.style.backgroundColor = currentTheme.accent;
-          btn.style.borderColor = currentTheme.accentDark;
-          btn.style.color = '#ffffff';
-          btn.style.boxShadow = 'none';
-          btn.className = "flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono tabular-nums font-semibold tracking-wide transition-colors border cursor-pointer select-none text-white";
-          btn.onmouseenter = () => {
-            btn.style.backgroundColor = currentTheme.accentDark;
-          };
-          btn.onmouseleave = () => {
-            btn.style.backgroundColor = currentTheme.accent;
-          };
-        } else {
-          // Sleek dark cockpit segmented tab (MOD 1 / MOD 2 / MOD 3)
           btn.style.backgroundColor = 'transparent';
           btn.style.borderColor = 'transparent';
-          btn.style.color = 'rgba(255, 255, 255, 0.72)';
+          btn.style.borderBottomColor = currentTheme.accent;
+          btn.style.color = '#ffffff';
           btn.style.boxShadow = 'none';
-          btn.className = "flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-none text-[11px] sm:text-xs font-mono tabular-nums font-medium tracking-wide transition-colors border border-transparent cursor-pointer select-none text-white/70 hover:text-white hover:bg-white/10";
-          btn.onmouseenter = () => {
-            btn.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
-            btn.style.color = '#ffffff';
-          };
-          btn.onmouseleave = () => {
-            btn.style.backgroundColor = 'transparent';
-            btn.style.color = 'rgba(255, 255, 255, 0.72)';
-          };
+          btn.className = "flex items-center justify-center px-1 py-1 rounded-none text-xs font-mono tabular-nums font-semibold tracking-wide transition-colors border-b-2 cursor-pointer select-none text-white";
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.borderColor = 'transparent';
+          btn.style.borderBottomColor = 'transparent';
+          btn.style.color = '';
+          btn.style.boxShadow = 'none';
+          btn.className = "flex items-center justify-center px-1 py-1 rounded-none text-xs font-mono tabular-nums font-medium tracking-wide transition-colors border-b-2 border-transparent cursor-pointer select-none text-slate-400 hover:text-white";
         }
 
         btn.innerHTML = `<span class="font-mono font-bold text-[10.5px] sm:text-xs tracking-tight">MOD ${idx + 1}</span>`;
@@ -2032,13 +2019,16 @@
       // Header Main Title & Subheader
       const mainTitle = document.getElementById('deck-main-title');
       if (mainTitle) {
-        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA SEMESTER 1 AT (LV121E)' : 'GSEA SEMESTER 1 AG (LV101E)';
+        mainTitle.textContent = currentProgram === 'aas' ? 'GSEA Semester 1 AT' : 'GSEA Semester 1 AG';
+      }
+      const courseCodeEl = document.getElementById('deck-course-code');
+      if (courseCodeEl) {
+        courseCodeEl.textContent = currentProgram === 'aas' ? 'LV121E' : 'LV101E';
       }
 
       const subtitle = document.getElementById('deck-subtitle');
       if (subtitle) {
-        subtitle.textContent = `${mod.name} - ${mod.subtitle}`;
-        subtitle.style.color = mod.highlight;
+        subtitle.textContent = `${mod.name} • ${mod.subtitle}`;
       }
 
       // Counter badge
@@ -2103,23 +2093,14 @@
       // Clean GSEA 26A Flight Deck HUD Callsign Badge Theme
       const promoBadge = document.getElementById('promo-callsign-badge');
       const promoDot = document.getElementById('promo-badge-dot');
-      const promoText = document.getElementById('promo-badge-text');
       if (promoBadge && promoDot) {
         promoDot.style.backgroundColor = mod.accent;
         promoDot.style.boxShadow = 'none';
-        promoBadge.style.borderColor = `${mod.accent}66`;
+        promoBadge.style.borderColor = '';
+        promoBadge.style.backgroundColor = '';
         promoBadge.style.boxShadow = 'none';
-        if (promoText) {
-          promoText.style.color = '#ffffff';
-        }
-        promoBadge.onmouseenter = () => {
-          promoBadge.style.borderColor = mod.accent;
-          promoBadge.style.backgroundColor = 'rgba(0, 0, 0, 0.65)';
-        };
-        promoBadge.onmouseleave = () => {
-          promoBadge.style.borderColor = `${mod.accent}66`;
-          promoBadge.style.backgroundColor = 'rgba(0, 0, 0, 0.45)';
-        };
+        promoBadge.onmouseenter = null;
+        promoBadge.onmouseleave = null;
       }
 
       // Clean Neutral Canvas Backdrop
@@ -2150,11 +2131,20 @@
           menuEl.appendChild(divider);
         }
 
+        // Divider before Portfolio
+        if (page.isPortfolio) {
+          const divider = document.createElement('div');
+          divider.className = "px-3 pt-2.5 pb-1 mt-1 border-t border-slate-200/80 text-[10px] font-mono uppercase tracking-wider text-slate-400 select-none";
+          divider.textContent = "Portfolio";
+          menuEl.appendChild(divider);
+        }
+
         const item = document.createElement('button');
         item.type = 'button';
         item.setAttribute('data-card-idx', idx);
 
         const badgeNum = page.isNoticeboard ? '00' : (page.sessionNum < 10 ? `0${page.sessionNum}` : `${page.sessionNum}`);
+        const menuTitle = page.title.replace(/^Session\s+\d+\s*[-–:]\s*/i, '');
 
         if (page.isMuted) {
           item.setAttribute('aria-label', `${page.title} (Muted)`);
@@ -2163,7 +2153,7 @@
           item.innerHTML = `
             <div class="flex items-baseline gap-2.5 min-w-0 pointer-events-none">
               <span class="flight-strip-badge font-mono text-[11px] tabular-nums shrink-0 text-slate-400">${badgeNum}</span>
-              <span class="flight-strip-title truncate text-slate-400 pointer-events-none">${page.title}</span>
+              <span class="flight-strip-title truncate text-slate-400 pointer-events-none">${menuTitle}</span>
             </div>
             <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 shrink-0">Muted</span>
           `;
@@ -2171,7 +2161,7 @@
           item.setAttribute('aria-label', `Navigate to ${page.title}`);
           item.innerHTML = `
             <span class="flight-strip-badge font-mono text-[11px] tabular-nums shrink-0">${badgeNum}</span>
-            <span class="flight-strip-title truncate pointer-events-none">${page.title}</span>
+            <span class="flight-strip-title truncate pointer-events-none">${menuTitle}</span>
           `;
           item.addEventListener('click', () => renderCard(idx));
         }
@@ -2309,10 +2299,10 @@
         }
 
         if (milestoneText) {
-          const badgeText = cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'FE Tip')));
+          const badgeText = (page && page.isPortfolio) ? 'Portfolio Habit' : (cardIdx === 4 ? 'FE Target' : (cardIdx === 6 || (page && page.isAdmin) ? 'Admin Action' : (page && page.isImmersion ? 'Homestay' : (page && page.isObjectives ? 'Syllabus' : 'FE Tip'))));
           calloutsHtml += `
             <div class="p-3.5 bg-white border border-slate-200 rounded-none flex items-start gap-2.5 h-full">
-              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-100 border border-amber-300/60 text-amber-900 shrink-0 mt-0.5">${badgeText}</span>
+              <span class="inline-flex items-center text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 border border-sky-200 text-[#0284c7] shrink-0 mt-0.5">${badgeText}</span>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
                 ${milestoneText}
               </p>
@@ -2375,7 +2365,7 @@
         // Update card tag pill (Option A Balanced Horizontal Grid)
         const tagPill = document.getElementById('card-tag-pill');
         if (tagPill) {
-          let tagText = page.tag || (page.isAdmin ? "Administration" : (page.sessionNum === 5 ? "Formative Evaluation" : (page.sessionNum === 6 ? "DDRS Sustainability" : (page.isObjectives ? "Curriculum" : (page.isImmersion ? "Immersion" : `Session 0${page.sessionNum}`)))));
+          let tagText = page.tag || (page.isPortfolio ? "Learning Portfolio" : (page.isAdmin ? "Administration" : (page.sessionNum === 5 ? "Formative Evaluation" : (page.sessionNum === 6 ? "DDRS Sustainability" : (page.isObjectives ? "Curriculum" : (page.isImmersion ? "Immersion" : `Session 0${page.sessionNum}`))))));
           tagPill.textContent = tagText;
           const pillAccent = mod.accent || mod.primary;
           const pillText = mod.accentDark || mod.primary;
@@ -2437,7 +2427,22 @@
           return btn;
         };
 
-        if (page.isImmersion) {
+        if (page.isPortfolio) {
+          const portBtn = document.createElement('button');
+          portBtn.type = 'button';
+          portBtn.className = "inline-flex items-center gap-2 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-none text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer select-none border border-black/10";
+          const ctaBg = mod.accent || mod.primary;
+          const ctaHover = mod.accentDark || mod.primaryDark;
+          portBtn.style.backgroundColor = ctaBg;
+          portBtn.onmouseenter = () => portBtn.style.backgroundColor = ctaHover;
+          portBtn.onmouseleave = () => portBtn.style.backgroundColor = ctaBg;
+          const portLabel = currentProgram === 'aas' ? 'Open AT Portfolio' : 'Open AG Portfolio';
+          portBtn.innerHTML = `<span>${portLabel}</span> <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>`;
+          portBtn.addEventListener('click', () => {
+            openPortfolioDrawer(currentProgram);
+          });
+          actionContainer.appendChild(portBtn);
+        } else if (page.isImmersion) {
           actionContainer.appendChild(createThemedCTA("Open Immersion Guide", "immersion_overview", "immersion.html"));
         } else if (page.isObjectives || page.title === "Semester Objectives" || page.title === "Student Guide & Objectives") {
           actionContainer.appendChild(createThemedCTA("Open Student Guide", "student_guide", ""));
@@ -2472,12 +2477,14 @@
       const accessiblePages = pages.filter(p => !p.isMuted);
       const isNextDisabled = (currentIndex === pages.length - 1) || (pages[currentIndex + 1] && pages[currentIndex + 1].isMuted);
 
+      const counterBadgeEl = document.getElementById('counter-badge');
+      const footerStatusEl = document.getElementById('footer-status');
       if (page.isNoticeboard) {
-        document.getElementById('counter-badge').textContent = `Noticeboard`;
-        document.getElementById('footer-status').textContent = `Active: Student Noticeboard • GSEA 26A`;
+        if (counterBadgeEl) counterBadgeEl.textContent = `Noticeboard`;
+        if (footerStatusEl) footerStatusEl.textContent = `Active: Student Noticeboard • GSEA 26A`;
       } else {
-        document.getElementById('counter-badge').textContent = `${page.sessionNum} of ${accessiblePages.length - 1}`;
-        document.getElementById('footer-status').textContent = `Active: ${mod.name} - ${page.title}`;
+        if (counterBadgeEl) counterBadgeEl.textContent = `${page.sessionNum} of ${accessiblePages.length - 1}`;
+        if (footerStatusEl) footerStatusEl.textContent = `Active: ${mod.name} - ${page.title}`;
       }
 
       const deckTitleEl = document.getElementById('deck-title');
@@ -2485,8 +2492,10 @@
         deckTitleEl.textContent = page.title;
       }
 
-      document.getElementById('prev-btn').disabled = (currentIndex === 0);
-      document.getElementById('next-btn').disabled = isNextDisabled;
+      const prevBtnEl = document.getElementById('prev-btn');
+      if (prevBtnEl) prevBtnEl.disabled = (currentIndex === 0);
+      const nextBtnEl = document.getElementById('next-btn');
+      if (nextBtnEl) nextBtnEl.disabled = isNextDisabled;
 
       updateMenu(currentIndex);
       try {
@@ -3447,39 +3456,39 @@
       const drawerFooterVersion = document.getElementById('drawer-footer-version-badge');
 
       if (isAg) {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-emerald-600";
+        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
         if (iconAg) iconAg.classList.remove("hidden");
         if (iconAas) iconAas.classList.add("hidden");
         if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AG";
         if (subtitleEl) subtitleEl.innerText = "General English (LV101E) • Formative Learning Portfolio & Self-Evaluation Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-emerald-600";
+        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
         if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
         if (drawerFooterBadge) {
           drawerFooterBadge.innerText = "AG • LV101E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-emerald-600 shrink-0";
+          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
         }
         if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 General English (AG)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-emerald-400 font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
       } else {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-blue-600";
+        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
         if (iconAg) iconAg.classList.add("hidden");
         if (iconAas) iconAas.classList.remove("hidden");
         if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AT";
         if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E) • Formative Learning Portfolio & Technical Operations Log";
         if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-blue-600";
+        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
         if (drawerFooterBadge) {
           drawerFooterBadge.innerText = "AT • LV121E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-blue-600 shrink-0";
+          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
         }
         if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 Technical English (AT)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-blue-400 font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
       }
     };
 
     window.openPortfolioDrawer = function(trackKey) {
       const activeTrack = trackKey || currentProgram || 'ag';
-      const targetUrl = `portfolio.html?track=${activeTrack}&_v=1.2.0`;
+      const targetUrl = `portfolio.html?track=${activeTrack}&_v=2.0.1`;
 
       const modalEl = document.getElementById('deck-portfolio-modal');
       const backdropEl = document.getElementById('portfolio-modal-backdrop');
@@ -3678,8 +3687,6 @@
         renderRevisionTab(sessionData, theme);
       } else if (modalState.tab === 'materials') {
         renderMaterialsTab(sessionData, theme);
-      } else if (modalState.tab === 'notepad') {
-        renderNotepadTab(sessionData, theme);
       } else if (modalState.tab === 'toeic_guide') {
         renderToeicGuideTab(theme);
       } else if (modalState.tab === 'toeic') {
@@ -4215,10 +4222,10 @@
       noticeboardEl.innerHTML = `
         <!-- 1. Arrival Banner (Dynamic Cinematic Track Hero Banner) -->
         <div class="relative overflow-hidden rounded-none border border-slate-200 bg-slate-900">
-          <div class="relative w-full h-48 sm:h-60 md:h-64">
+          <div class="relative w-full h-36 sm:h-44 md:h-48">
             <img src="${heroImage}" alt="Semester 1 Noticeboard" class="w-full h-full object-cover object-center select-none" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-6 space-y-1 sm:space-y-1.5">
-              <span class="text-[10.5px] sm:text-[11px] font-mono font-semibold text-amber-300 uppercase tracking-wider">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5 space-y-1">
+              <span class="text-[10.5px] sm:text-[11px] font-mono font-semibold text-[#38bdf8] uppercase tracking-wider">
                 ${heroBadge}
               </span>
               <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-tight tracking-tight">
@@ -4232,12 +4239,12 @@
         </div>
 
         <!-- 1b. Semester 1 Overview & Student Success Strategy -->
-        <div class="rounded-none border border-slate-200 ${isAg ?'border-t-2 border-t-amber-600':'border-t-2 border-t-sky-600'} bg-white p-4 sm:p-5 space-y-3.5">
+        <div class="rounded-none border border-slate-200 border-t-2 border-t-[#009FE3] bg-white p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
             <div class="flex items-start sm:items-center">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-mono font-semibold uppercase tracking-wider ${isAg ?'text-amber-800 bg-amber-100/80 border-amber-200':'text-sky-800 bg-sky-100/80 border-sky-200'} border px-2 py-0.5 rounded-none">Course Roadmap</span>
+                  <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7] bg-sky-50 border-sky-200 border px-2 py-0.5 rounded-none">Course Roadmap</span>
                   <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">${isAg ? 'LV101E General English' : 'LV121E Technical English'}</span>
                 </div>
                 <h3 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight mt-0.5">
@@ -4245,7 +4252,7 @@
                 </h3>
               </div>
             </div>
-            <button type="button" onclick="window.openSemester1OverviewModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-none ${isAg ?'bg-amber-600 hover:bg-amber-700 active:bg-amber-800':'bg-sky-600 hover:bg-sky-700 active:bg-sky-800'} text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto shrink-0">
+            <button type="button" onclick="window.openSemester1OverviewModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-none bg-[#009FE3] hover:bg-[#0284c7] active:bg-[#0369a1] text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto shrink-0">
               <span>Open Full Guide &amp; Tips</span>
               <span class="text-xs">➔</span>
             </button>
@@ -4292,11 +4299,11 @@
             <!-- Button 1: Jump to Active Lesson -->
             <button type="button" onclick="switchModule(${activeModIdx}, ${activeSessionIdx})" class="group flex items-center justify-between px-3.5 py-3 rounded-none bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer text-left">
               <div class="min-w-0">
-                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/60 font-mono w-fit">ACTIVE LESSON</div>
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider bg-sky-50 text-[#0284c7] border border-sky-200 font-mono w-fit">ACTIVE LESSON</div>
                 <div class="text-xs sm:text-[13px] font-semibold text-slate-900 truncate mt-0.5">Jump to Today's Lesson</div>
                 <div class="text-[10.5px] font-mono text-slate-500 truncate mt-0.5">Week ${activeInfo.weekNum} &bull; ${activeSessionName}</div>
               </div>
-              <span class="text-amber-500 font-bold text-sm ml-2 shrink-0">&rarr;</span>
+              <span class="text-[#009FE3] font-bold text-sm ml-2 shrink-0">&rarr;</span>
             </button>
 
             <!-- Button 2: Weekly Calendar -->
@@ -4330,7 +4337,7 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-none ${isAg ?'bg-amber-500':'bg-sky-500'}"></span>
+              <span class="w-2 h-2 rounded-none bg-[#009FE3]"></span>
               <span class="text-xs font-semibold uppercase tracking-wider text-slate-800 font-mono">This Week's Course Announcements</span>
             </div>
             <span class="text-[10.5px] font-mono font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-none border border-slate-200">Week ${activeInfo.weekNum} • Module ${activeInfo.modIdx + 1} Focus</span>
@@ -4382,7 +4389,7 @@
             <!-- Announcement 4: Formative Evaluation (FE) Countdown or Active State -->
             <div class="p-4 rounded-none border border-slate-200 bg-white space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider ${activeInfo.isFe ?"bg-amber-100 text-amber-900 border border-amber-300/60" : "bg-slate-100 text-slate-700 border border-slate-200"} font-mono">${activeInfo.isFe ? "ACTIVE EVALUATION" : "UPCOMING EVALUATION"}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[10px] font-semibold uppercase tracking-wider ${activeInfo.isFe ?"bg-sky-50 text-[#0284c7] border border-sky-200" : "bg-slate-100 text-slate-700 border border-slate-200"} font-mono">${activeInfo.isFe ? "ACTIVE EVALUATION" : "UPCOMING EVALUATION"}</span>
                 <span class="text-[10.5px] font-mono text-slate-500 font-medium">Week ${activeInfo.feWeek}</span>
               </div>
               <h3 class="text-xs sm:text-sm font-bold tracking-tight text-slate-900">
@@ -4449,7 +4456,7 @@
         <div class="p-4 sm:p-5 rounded-none border border-slate-200 bg-white space-y-3 text-xs text-slate-700">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-none bg-emerald-500"></span>
+              <span class="w-2 h-2 rounded-none bg-[#009FE3]"></span>
               <span class="font-semibold text-slate-900 uppercase tracking-wide text-[11px]">Teaching Team &amp; Course Administration</span>
             </div>
             <span class="text-[10.5px] font-mono text-slate-500">ENAC Département LH/LAN</span>
@@ -4466,7 +4473,7 @@
 
             <!-- Box 2: General English Teachers -->
             <div class="p-3 rounded-none bg-slate-50 border border-slate-200 space-y-1">
-              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-700">General English (LV101E)</div>
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7]">General English (LV101E)</div>
               <div class="text-slate-900 font-semibold text-xs pt-0.5">
                 <div><span class="font-mono text-slate-500 text-[10.5px]">Group A:</span> Geri MIDDLETON</div>
                 <div class="mt-0.5"><span class="font-mono text-slate-500 text-[10.5px]">Group B:</span> Penny WRIGHT</div>
@@ -4476,7 +4483,7 @@
 
             <!-- Box 3: Technical English Teachers -->
             <div class="p-3 rounded-none bg-slate-50 border border-slate-200 space-y-1">
-              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-sky-700">Technical English (LV121E)</div>
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7]">Technical English (LV121E)</div>
               <div class="text-slate-900 font-semibold text-xs pt-0.5">
                 <div><span class="font-mono text-slate-500 text-[10.5px]">Group A:</span> Tracy NEILL</div>
                 <div class="mt-0.5"><span class="font-mono text-slate-500 text-[10.5px]">Group B:</span> Ally HEWETT</div>
@@ -20286,7 +20293,7 @@
             <div class="p-3 bg-slate-50 border border-slate-200 rounded-none flex items-center justify-between text-xs text-slate-600">
               <span class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                Course Coordination &amp; Administration: <strong>Phil PARRIS (LH/LAN)</strong> • <span class="font-mono text-slate-500 font-bold">v1.2.0</span>
+                Course Coordination &amp; Administration: <strong>Phil PARRIS (LH/LAN)</strong> • <span class="font-mono text-[#009FE3] font-bold">V2.0.1</span>
               </span>
               <span class="text-slate-400 text-[11px]">Academic Year 2026–2027</span>
             </div>
