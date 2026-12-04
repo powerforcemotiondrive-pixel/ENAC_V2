@@ -18,7 +18,9 @@
  */
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const INDEX_HTML_PATH = path.join(ROOT_DIR, 'index.html');
@@ -28,6 +30,10 @@ const buildHtml = require('./build-html');
 const DEFAULT_CSV_PATH = path.join(ROOT_DIR, 'data', 'media-latest.csv');
 const EXAMPLE_CSV_PATH = path.join(ROOT_DIR, 'data', 'media-latest.example.csv');
 const ARCHIVE_JSON_PATH = path.join(ROOT_DIR, 'data', 'media-archive.json');
+const MEDIA_IMAGES_SRC_DIR = path.join(ROOT_DIR, 'data', 'media-images');
+const ASSETS_IMG_DIR = path.join(ROOT_DIR, 'assets', 'img');
+const MEDIA_THUMB_SLOTS = ['bbc-1', 'bbc-2', 'bbc-3', 'film-1', 'film-2', 'film-3'];
+const SUPPORTED_IMG_EXTS = ['.webp', '.png', '.jpg', '.jpeg', '.avif', '.tiff'];
 
 function parseCSV(text) {
   const lines = [];
@@ -158,6 +164,109 @@ function extractActiveItemsFromHTML(html) {
   }
 
   return { extractedNews, extractedFilms };
+}
+
+function findSharpBin() {
+  const localSharp = path.join(ROOT_DIR, 'node_modules', '.bin', 'sharp');
+  if (fs.existsSync(localSharp)) return localSharp;
+
+  try {
+    const npxCacheDir = path.join(os.homedir(), '.npm', '_npx');
+    if (fs.existsSync(npxCacheDir)) {
+      for (const entry of fs.readdirSync(npxCacheDir)) {
+        const candidate = path.join(npxCacheDir, entry, 'node_modules', '.bin', 'sharp');
+        if (fs.existsSync(candidate)) return candidate;
+      }
+    }
+  } catch (e) {
+    // Ignore cache scan errors
+  }
+
+  try {
+    const globalSharp = execFileSync('which', ['sharp'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (globalSharp) return globalSharp;
+  } catch (e) {
+    // Not on PATH
+  }
+
+  return null;
+}
+
+function cropToWebp128(srcPath, destPath) {
+  const sharpBin = findSharpBin();
+  if (sharpBin) {
+    try {
+      execFileSync(
+        sharpBin,
+        ['-i', srcPath, '-o', destPath, '-f', 'webp', '-q', '82', 'resize', '128', '128', '--fit', 'cover', '--position', 'centre'],
+        { stdio: 'pipe' }
+      );
+      return true;
+    } catch (e) {
+      console.warn(`  ⚠️ sharp failed for ${path.basename(srcPath)}: ${e.message}`);
+    }
+  } else {
+    try {
+      execFileSync(
+        'npx',
+        ['--yes', 'sharp-cli', '-i', srcPath, '-o', destPath, '-f', 'webp', '-q', '82', 'resize', '128', '128', '--fit', 'cover', '--position', 'centre'],
+        { stdio: 'pipe' }
+      );
+      return true;
+    } catch (e) {
+      // Fall through to sips + cwebp
+    }
+  }
+
+  // Fallback: macOS sips center-crop + resize to 128x128 PNG, then cwebp -q 82
+  const tmpPng = path.join(os.tmpdir(), `gsea-thumb-${Date.now()}-${Math.random().toString(36).slice(2)}.png`);
+  try {
+    const info = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', srcPath], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const wMatch = info.match(/pixelWidth:\s*(\d+)/);
+    const hMatch = info.match(/pixelHeight:\s*(\d+)/);
+    if (!wMatch || !hMatch) throw new Error('Could not read image dimensions via sips');
+    const minDim = Math.min(parseInt(wMatch[1], 10), parseInt(hMatch[1], 10));
+
+    execFileSync('sips', ['-c', String(minDim), String(minDim), '-z', '128', '128', '-s', 'format', 'png', srcPath, '--out', tmpPng], { stdio: 'pipe' });
+    execFileSync('cwebp', ['-q', '82', tmpPng, '-o', destPath], { stdio: 'pipe' });
+    return true;
+  } catch (e) {
+    console.warn(`  ⚠️ Could not convert ${path.basename(srcPath)} to 128x128 WebP (no sharp or sips+cwebp available): ${e.message}`);
+    return false;
+  } finally {
+    if (fs.existsSync(tmpPng)) {
+      try { fs.unlinkSync(tmpPng); } catch (e) { /* ignore */ }
+    }
+  }
+}
+
+function processMediaThumbnails() {
+  if (!fs.existsSync(MEDIA_IMAGES_SRC_DIR)) return;
+
+  fs.mkdirSync(ASSETS_IMG_DIR, { recursive: true });
+  const files = fs.readdirSync(MEDIA_IMAGES_SRC_DIR);
+  let processedCount = 0;
+
+  for (const slot of MEDIA_THUMB_SLOTS) {
+    const match = files.find((file) => {
+      const ext = path.extname(file).toLowerCase();
+      const base = path.basename(file, path.extname(file)).toLowerCase();
+      return base === slot && SUPPORTED_IMG_EXTS.includes(ext);
+    });
+
+    if (!match) continue;
+
+    const srcPath = path.join(MEDIA_IMAGES_SRC_DIR, match);
+    const destPath = path.join(ASSETS_IMG_DIR, `media-${slot}.webp`);
+    if (cropToWebp128(srcPath, destPath)) {
+      processedCount++;
+      console.log(`  ✓ Cropped ${match} -> assets/img/media-${slot}.webp (128x128 WebP, q82)`);
+    }
+  }
+
+  if (processedCount > 0) {
+    console.log(`🖼️  Updated ${processedCount} weekly media thumbnail(s) in assets/img/.`);
+  }
 }
 
 function main() {
@@ -355,7 +464,10 @@ function main() {
     }
   }
 
-  // 3. Recompile index.html from modular source modules
+  // 3. Process any local weekly media thumbnails (data/media-images/ -> assets/img/media-*.webp)
+  processMediaThumbnails();
+
+  // 4. Recompile index.html from modular source modules
   buildHtml();
   console.log('✅ Modular source and index.html media sections updated successfully!');
   console.log(`📌 Up Next Notice: "${noticeHeadline}"`);

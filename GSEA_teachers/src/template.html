@@ -106,7 +106,7 @@
 
   <div class="w-full min-h-screen flex flex-col rounded-none">
     <!-- Single Full-Bleed Header Bar -->
-    <header id="portal-header" class="w-full bg-[#1e293b] text-white border-b border-[#0f172a] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 rounded-none no-print">
+    <header id="portal-header" class="w-full cockpit-header-surface text-white border-b border-[#0f172a] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 rounded-none no-print">
       <div class="flex items-center gap-3 min-w-0">
         <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="bg-white px-2 py-1 rounded-sm inline-flex items-center shrink-0" title="ENAC">
           <img src="images/enac_rf_logo.png" alt="République Française • ENAC" class="h-7 sm:h-8 w-auto object-contain block">
@@ -144,7 +144,7 @@
     <!-- Full-Bleed Workspace Split -->
     <div class="flex-1 flex flex-col md:flex-row w-full min-h-0">
       <!-- Flat Left Sidebar -->
-      <aside class="w-full md:w-56 bg-slate-100/75 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0 no-print">
+      <aside class="w-full md:w-56 bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0 no-print">
         <div class="hidden md:block px-3 py-2 text-[10px] font-mono uppercase tracking-wider text-slate-500 border-b border-slate-200">
           Workspace
         </div>
@@ -153,23 +153,23 @@
             <span class="nav-num font-mono text-[11px] tabular-nums shrink-0 text-[#0284c7] font-semibold">00</span>
             <span class="truncate">Overview</span>
           </button>
-          <button type="button" onclick="switchTab('calendar')" id="tab-btn-calendar" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/60 hover:text-slate-900">
+          <button type="button" onclick="switchTab('calendar')" id="tab-btn-calendar" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900">
             <span class="nav-num font-mono text-[11px] tabular-nums shrink-0 text-slate-400">01</span>
             <span class="truncate">Programme</span>
           </button>
-          <button type="button" onclick="switchTab('rotas')" id="tab-btn-rotas" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/60 hover:text-slate-900">
+          <button type="button" onclick="switchTab('rotas')" id="tab-btn-rotas" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900">
             <span class="nav-num font-mono text-[11px] tabular-nums shrink-0 text-slate-400">02</span>
             <span class="truncate">Tutorial Rotas</span>
           </button>
-          <button type="button" onclick="switchTab('groups')" id="tab-btn-groups" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/60 hover:text-slate-900">
+          <button type="button" onclick="switchTab('groups')" id="tab-btn-groups" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900">
             <span class="nav-num font-mono text-[11px] tabular-nums shrink-0 text-slate-400">03</span>
             <span class="truncate">Groups &amp; Absences</span>
           </button>
-          <button type="button" onclick="switchTab('evaluations')" id="tab-btn-evaluations" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/60 hover:text-slate-900">
+          <button type="button" onclick="switchTab('evaluations')" id="tab-btn-evaluations" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900">
             <span class="nav-num font-mono text-[11px] tabular-nums shrink-0 text-slate-400">04</span>
             <span class="truncate">Evaluation</span>
           </button>
-          <button type="button" onclick="switchTab('portfolio')" id="tab-btn-portfolio" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/60 hover:text-slate-900">
+          <button type="button" onclick="switchTab('portfolio')" id="tab-btn-portfolio" class="nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900">
             <span class="nav-num font-mono text-[11px] tabular-nums shrink-0 text-slate-400">05</span>
             <span class="truncate">Portfolios</span>
           </button>
@@ -203,6 +203,23 @@
             <button type="button" onclick="openMediaArchiveModal('films')" class="w-full text-left text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors cursor-pointer">
               <span>Past Films Archive</span>
               <span class="font-mono text-slate-400">&rarr;</span>
+            </button>
+            <div class="border-t border-slate-200/80 my-1"></div>
+            <a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors">
+              <span>BBC News</span>
+              <span class="font-mono text-slate-400">&nearr;</span>
+            </a>
+            <a href="https://www.bbc.com/travel" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors">
+              <span>BBC Travel</span>
+              <span class="font-mono text-slate-400">&nearr;</span>
+            </a>
+            <a href="https://skybrary.aero" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-[#0284c7] flex items-center justify-between py-0.5 transition-colors">
+              <span>SKYbrary Aviation</span>
+              <span class="font-mono text-slate-400">&nearr;</span>
+            </a>
+            <button type="button" onclick="openWebDirectoryModal()" class="w-full text-left text-[#0284c7] hover:text-slate-900 font-medium flex items-center justify-between pt-1 mt-0.5 border-t border-slate-200/80 transition-colors cursor-pointer">
+              <span>All Curated Sites (13)</span>
+              <span class="font-mono">&rarr;</span>
             </button>
           </div>
         </div>
@@ -265,6 +282,40 @@
         <button
           type="button"
           onclick="closeMediaArchiveModal()"
+          class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categorized Curated Web Directory Modal -->
+  <div id="web-directory-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div onclick="closeWebDirectoryModal()" class="fixed inset-0"></div>
+    <div class="relative bg-white rounded-lg max-w-2xl w-full p-5 sm:p-6 border border-slate-200 space-y-4 z-10">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">Curated Web Directory</h3>
+          <span class="text-xs text-slate-400 font-mono">News, Aviation &amp; Culture &bull; 13 external sites</span>
+        </div>
+        <button
+          type="button"
+          onclick="closeWebDirectoryModal()"
+          class="w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer text-xs font-bold"
+          title="Close (Esc)"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="web-directory-list" class="space-y-4 max-h-[70vh] overflow-y-auto pr-1"></div>
+
+      <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+        <span class="text-xs text-slate-400 font-mono">Click link to open external page &nearr;</span>
+        <button
+          type="button"
+          onclick="closeWebDirectoryModal()"
           class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors cursor-pointer"
         >
           Close

@@ -143,7 +143,7 @@
           btn.className = "nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-white text-slate-900 font-semibold border-b-2 md:border-b-0 md:border-l-2 border-[#009FE3] shadow-2xs";
           if (numSpan) numSpan.className = "nav-num font-mono text-[11px] tabular-nums shrink-0 text-[#0284c7] font-semibold";
         } else {
-          btn.className = "nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/60 hover:text-slate-900";
+          btn.className = "nav-tab-btn md:w-full text-left px-3 py-1.5 rounded-none flex items-baseline gap-2.5 text-[13px] transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 md:border-b-0 md:border-l-2 border-transparent text-slate-700 hover:bg-slate-200/70 hover:text-slate-900";
           if (numSpan) numSpan.className = "nav-num font-mono text-[11px] tabular-nums shrink-0 text-slate-400";
         }
       });

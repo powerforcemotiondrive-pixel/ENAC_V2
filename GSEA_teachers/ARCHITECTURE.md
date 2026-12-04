@@ -8,97 +8,62 @@
 
 ---
 
-## 2. Layout & Visual Hierarchy (Top to Bottom)
+## 2. Layout & Visual Hierarchy (V2 Editorial Cockpit)
 
-The application uses a **responsive, centered cockpit container** (`max-w-7xl mx-auto`) framed by a slate background (`bg-slate-900`) with subtle radar grid textures.
+The application uses a **full-bleed Editorial Cockpit shell** (`min-h-screen flex flex-col`) pairing a micro-textured top header, a fixed left navigation rail (`md:w-56 bg-slate-100`), and a flat, high-legibility main workspace (`bg-slate-50/70`, `max-w-7xl mx-auto`).
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ 1. EXECUTIVE DARK BLUE HEADER (Flush-left title & department subtitle)      │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 2. MASTER SEMESTER SELECTION STRIP [ • Semester 1 ] [ Semester 2 ] [ ... ]  │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 3. HIGH-CONTRAST WHITE NAVIGATION BAR (Overview • Calendar • Rotas • etc.)  │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 4. DYNAMIC VIEWPORT / TAB CONTENT (Injected via JavaScript)                 │
-│    - Tab 0: Overview (Noticeboard, Speaking Warm-ups, Cinema, Live Traffic) │
-│    - Tab 1: Programme & Calendar (Syllabus & weekly schedules)              │
-│    - Tab 2: FE Tutorial Rotas (Evaluation timetables, pairs/trios)          │
-│    - Tab 3: Groups & Absences (Rosters, absence logger, printable register) │
-│    - Tab 4: Formative Evaluations (Grading calculator, rubrics, print sheet)│
-│    - Tab 5: Learning Portfolios (Student reflections, buzzwords, compliance)│
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 5. STATUS FOOTER: [• ENAC • Département LH / LAN]    [Phil PARRIS • v1.2.0 • 🏛️]│
-└─────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. COCKPIT HEADER (.cockpit-header-surface): [ENAC] Title | S1•GSEA26A ↗     │
+│                                              [S1][S2][S3][S4] [Print] [FS]   │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ 2. LEFT SIDEBAR  │ 3. MAIN WORKSPACE (bg-slate-50/70, max-w-7xl mx-auto)     │
+│  (md:w-56        │                                                           │
+│   bg-slate-100)  │  - Tab 00: Overview (Clean White Editorial Header,         │
+│                  │    4-col KPI strip, 3x3 Noticeboard/Cinema, Live Traffic) │
+│  00 Overview     │  - Tab 01: Programme (Unified getTabHeaderHtml() + grid)  │
+│  01 Programme    │  - Tab 02: Tutorial Rotas (FE 30m pair/trio slots)        │
+│  02 Rotas        │  - Tab 03: Groups & Absences (Rosters + Absence Logger)   │
+│  03 Groups       │  - Tab 04: Evaluation (20-pt grading + criteria rubrics)  │
+│  04 Evaluation   │  - Tab 05: Portfolios (Reflections, keywords, compliance) │
+│  05 Portfolios   │                                                           │
+│                  │                                                           │
+│ [ACTIVE SEM W49] │                                                           │
+│ [QUICK LINKS]    │                                                           │
+│  All Sites (13)→ │                                                           │
+│ ←/→ sem  | Print │                                                           │
+├──────────────────┴───────────────────────────────────────────────────────────┤
+│ 4. SLIM FOOTER: GSEA Teachers Hub • Semester X      Phil PARRIS (LH/LAN)     │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Zone Breakdown:
 
-#### Zone 1: Executive Dark Blue Cockpit Header (`#portal-header`)
-- **Background**: Textured dark navy surface (`bg-[#0f172a]` with `border-b border-slate-900/60`).
-- **Typography & Alignment**: 100% flush-left alignment with no trailing clutter:
-  - **Main Title**: `GSEA TEACHERS HUB` (bold, white, uppercase, tracking-tight).
-  - **Subtitle**: `ENAC • DÉPARTEMENT LH / LAN` (font-mono, slate-300, uppercase).
-- **Clean Aesthetic**: Clutter-free with no airplane icons or top-right logos; the ENAC crest has been relocated to the footer far-right.
+#### Zone 1: Full-Bleed Cockpit Header (`#portal-header`)
+- **Surface**: `.cockpit-header-surface` (`#1e293b` with subtle `16px` dot-matrix micro-texture and `border-b border-[#0f172a]`).
+- **Left Side**: ENAC République Française logo (`images/enac_rf_logo.png`), `GSEA Teachers Hub` title, and active cohort eCampus pill (`#header-ecampus-link`, e.g., `S1 • GSEA26A ↗`).
+- **Right Side**:
+  - Segmented `S1`–`S4` semester switcher (`#semester-selector-group`) with ENAC Sky Blue (`#009FE3`) active state.
+  - `Print` button and `Fullscreen` toggle (`#portal-fullscreen-btn`, hidden on mobile).
 
-#### Zone 2: Master Semester Selection Strip (`#semester-nav-bar`)
-- **Position**: Sits directly under the header title, flush-left aligned.
-- **Styling**: `bg-slate-950/90 border-b border-slate-800` containing a rounded segmented control (`#semester-selector-group`).
-- **Interactive Buttons**:
-  - `• Semester 1 (AG + AT)`: Golden Amber active pill (`bg-amber-400 text-slate-950 font-bold`).
-  - `• Semester 2 (AG + AAS)`: Dark slate inactive button with hover transition.
-  - `• Semester 3 (AT)`: Dark slate inactive button (Technical English only; AG disabled).
-  - `• Semester 4 (AP)`: Dark slate inactive button (Professional English).
-- **Reactivity**: Clicking any semester immediately mutates `activeSemester` and re-renders all timetables, student rosters, rotas, and portfolio data without a browser refresh.
+#### Zone 2: Fixed Left Sidebar (`<aside>`)
+- **Surface & Responsiveness**: `w-full md:w-56 bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200` on desktop; collapses to a horizontal scrollable tab strip (`flex-row overflow-x-auto`) on mobile.
+- **Numbered Workspace Tabs (`#main-nav-tabs`)**: `00 Overview`, `01 Programme`, `02 Tutorial Rotas`, `03 Groups & Absences`, `04 Evaluation`, `05 Portfolios`. Active tabs use `bg-white text-slate-900 font-semibold border-l-2 border-[#009FE3] shadow-2xs`.
+- **Active Semester Card (`#sidebar-semester-snapshot`)**: Compact white specification card (`bg-white border border-slate-200`) displaying dynamic ISO week (`#sidebar-current-week`, e.g., `W49`) and single-row key-value metadata (`Promotion`, `Cohort`, `Tracks`, `Milestone`).
+- **Quick Links**: Direct links to `ENAC eCampus`, `Listening / Live Traffic`, `Past Articles Archive`, `Past Films Archive`, `BBC News`, `BBC Travel`, `SKYbrary Aviation`, and `All Curated Sites (13) →` (opens `#web-directory-modal`).
+- **Pinned Utility Strip**: `←/→ semester` keyboard shortcut hint and `Print view` action.
 
-#### Zone 3: High-Contrast White Navigation Bar (`#main-tab-nav`)
-- **Position**: Sits directly beneath the dark semester strip and above the main content canvas.
-- **Styling**: Light, clean, modern bar (`bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5`).
-- **Tabs**:
-  1. `Overview`
-  2. `Programme & Calendar`
-  3. `FE Tutorial Rotas`
-  4. `Groups & Absences`
-  5. `Formative Evaluations`
-  6. `Learning Portfolios`
-- **Pill States**:
-  - **Active Tab**: `bg-slate-900 text-white font-bold shadow-xs`.
-  - **Inactive Tabs**: `text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium`.
+#### Zone 3: Main Workspace (`#portal-main-scroll` / `#portal-content`)
+Renders the active tab dynamically inside `max-w-7xl mx-auto space-y-4` on a flat `bg-slate-50/70` canvas:
+- **Unified Tab Headers (`01`–`05`)**: `getTabHeaderHtml()` renders a consistent uppercase `font-mono` kicker, `text-2xl sm:text-3xl` title, 1-line subtitle, and right-aligned primary action (`Print Programme`, `Print A4 Rota Sheet`, `Absence Report (PDF)`, `Student Grade Reports (PDF)`, `Compliance Report (PDF)`).
+- **Tab `00` Overview**:
+  - *Clean White Editorial Header*: Banner-free white title bar (`ENAC • DÉPARTEMENT LANGUES (LH/LAN)`, `GSEA English Teachers Hub`, semester/track subtitle, and `Open Semester X on eCampus ↗` CTA), attached flush to the 4-column Telemetry KPI strip (`ACTIVE PROMOTION`, `COHORT HEADCOUNT`, `NEXT MILESTONE`, `PORTFOLIO SUBMISSIONS`).
+  - *Weekly Noticeboard & Culture / Media (`WEEKLY_NOTICEBOARD_DATA`)*: Light-canvas typographic header with `Past Articles` / `Past Films` archive modals, single-line Listening Hub callout, and an aligned 2-column CSS Grid (`lg:grid-cols-2`) pairing 3 BBC articles with 3 IMDb films using `w-12 h-14` monochrome vector/monogram tiles.
+  - *Recent Aviation Live Traffic & ATC Debriefs*: Compact 2-column side-by-side layout (`lg:grid-cols-2`) featuring `max-w-md` `youtube.com/embed/...` players (`referrerpolicy="no-referrer-when-downgrade"`) above Operational Incident Debrief notes for Case 01 (DFW Runway Evacuation) and Case 02 (Taxiway Collision).
+- **Tab `01` Programme**, **Tab `02` Tutorial Rotas**, **Tab `03` Groups & Absences**, **Tab `04` Evaluation**, and **Tab `05` Portfolios**: Render inside flat `bg-white border border-slate-200 rounded-none` panels with `rounded-sm` status badges and `rounded-md` controls.
 
-#### Zone 4: Main Content Area (`<main id="main-content">`)
-Renders the active tab dynamically via vanilla JS dispatcher:
-
-- **Tab 0: Overview (The Daily Teaching Dashboard)**:
-  - **Promotion Pulse Banner**: Displays active cohort callsign, semester track mix, dates, and a 1-click button to launch the official ENAC eCampus Moodle space.
-  - **Unified Weekly Noticeboard & Cultural Media (`WEEKLY_NOTICEBOARD_DATA`)**:
-    - *Header Ribbon*: `WEEKLY NOTICEBOARD AND CULTURE / MEDIA` with descriptive subtitle explaining its classroom purpose, plus modal buttons for *Past Articles* and *Past Films*.
-    - *Left Column (`Classroom Speaking Warm-ups (AT & AG)`)*: 5-minute warm-up explanation, an "Up Next" weekly teaching focus card, and 2 curated topical BBC articles (Aviation Safety / AT & Tourism / AG) with direct links.
-    - *Right Column (`Cultural Cinema & Independent Listening`)*: Cultural immersion explanation and 3 curated IMDb film suggestions (French, British/American, and International cinema) for students to practice listening comprehension outside class.
-  - **Recent Aviation Live Traffic & ATC Debriefs (2 Cases Max)**:
-    - Stacked deep horizontal cards providing a full-width experience on desktop:
-      - *Left Column (`lg:col-span-7`)*: Large 16:9 responsive YouTube player (~420px height) providing crystal-clear legibility for radar maps, callsign labels, and ATC captions.
-      - *Right Column (`lg:col-span-5`)*: Pedagogical incident debrief panel with Situation, Phraseology & ATC Coordination analysis, and classroom speaking prompts.
-      - *Case 1*: Active Runway Evacuation at DFW (`-LDLo2WhCIU`) — American Airlines B737 cabin smoke emergency stop, ARFF rollout, and trailing arrival go-around instructions.
-      - *Case 2*: Apron & Taxiway Ground Collision (`i4IePwbw8kU`) — Wingtip strike and horizontal stabilizer structural damage during ground maneuvering, focusing on progressive taxi readbacks.
-
-- **Tab 1: Programme & Calendar**:
-  - Interactive multi-semester course calendar displaying session titles, dates, room allocations, teaching notes, and track progression.
-
-- **Tab 2: FE Tutorial Rotas**:
-  - Formative evaluation timetables, student pair/trio slot distributions, time windows, and teacher assignment rosters.
-
-- **Tab 3: Groups & Absences**:
-  - Multi-group rosters (`Group A`, `Group B`, etc.), real-time absence logger, Google Sheets cloud sync integration, and printable attendance registers.
-
-- **Tab 4: Formative Evaluations**:
-  - Digital grading calculator with CEFR B2 descriptors, multi-criteria weighting, live qualitative feedback composer, Google Apps Script backend sync, and printable student grade dossiers.
-
-- **Tab 5: Learning Portfolios**:
-  - Whole-semester student reflections, top 12–16 buzzwords with definitions, 5–6 high-frequency grammar/pronunciation traps (❌ Wrong vs ✅ Right), student reflection quotes, compliance heatmaps, and printable portfolio reports.
-
-#### Zone 5: Status Footer (`<footer class="textured-surface bg-[#1e293b]">`)
-- **Left Side**: Pulsing emerald status dot + `ENAC • Département LH / LAN`.
-- **Far Right Side**: `Phil PARRIS` • `v1.2.0` • white ENAC crest (`images/enac_logo_white.png`) dynamically hyperlinked to open the active semester's eCampus space in a new tab.
+#### Zone 4: Slim Footer (`<footer>`)
+- Displays `#footer-status` (`GSEA Teachers Hub • Semester X • Promotion`) on the left and `Phil PARRIS (LH/LAN)` on the right.
 
 ---
 
@@ -109,19 +74,19 @@ To prevent codebase bloat, `GSEA_teachers` is organized into a **clean modular s
 ```
 GSEA_teachers/
 ├── src/
-│   ├── template.html              # HTML shell, navigation bar, modals, and print skeletons
-│   ├── input.css                  # Tailwind CSS v4 source input
+│   ├── template.html              # V2 full-bleed shell, left sidebar, modals (#media-archive-modal, #web-directory-modal), print rules
+│   ├── input.css                  # Tailwind CSS v4 source input & .cockpit-header-surface micro-texture
 │   └── js/
 │       ├── 01-auth-engine.js      # Authorship token, student pseudonymization mapping, escapeHtml
 │       ├── 02-config-semesters.js # Multi-semester dataset (SEMESTERS_DATA for S1–S4)
-│       ├── 03-core-deck.js         # Navigation state, semester switching, view dispatcher
+│       ├── 03-core-deck.js         # Navigation state, semester switching, getCurrentIsoWeek(), getTabHeaderHtml(), view dispatcher
 │       ├── 04-tab-overview.js     # Noticeboard (WEEKLY_NOTICEBOARD_DATA), cinema, live traffic
 │       ├── 05-tab-evaluations.js  # Grading calculator, rubrics, Google Sheets sync
 │       ├── 06-tab-calendar-rotas.js # Weekly calendar syllabi and FE tutorial rotas
 │       ├── 07-tab-groups-absences.js # Student groups, absence logger, attendance dossiers
 │       ├── 08-portfolio-data.js   # Embedded student reflection matrices (PORTFOLIO_DATA_S1..S4)
 │       ├── 09-tab-portfolio.js    # Portfolio reflection views, compliance, dossiers
-│       ├── 10-media-archive.js    # Media archive dataset and modal handler
+│       ├── 10-media-archive.js    # Media archive dataset, CURATED_WEB_DIRECTORY (13 sites), & modal handlers (#media-archive-modal, #web-directory-modal)
 │       └── 11-footer-init.js      # DOMContentLoaded initialization hook
 ├── scripts/
 │   ├── build-html.js              # Compiles src/template.html + src/js/*.js -> index.html

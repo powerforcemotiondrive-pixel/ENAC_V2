@@ -1025,15 +1025,15 @@
           : '<span class="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-rose-100 text-rose-800 border border-rose-200">Absent</span>';
 
         const sourceBadge = l.source === 'sheet'
-          ? '<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" title="Synchronized from Google Sheet">Sheet</span>'
-          : '<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-slate-100 text-slate-600 border border-slate-200" title="Cached locally on device">Local</span>';
+          ? '<span class="px-2 py-0.5 rounded-sm text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" title="Synchronized from Google Sheet">Sheet</span>'
+          : '<span class="px-2 py-0.5 rounded-sm text-[9px] font-bold bg-slate-100 text-slate-600 border border-slate-200" title="Cached locally on device">Local</span>';
 
         const trackVal = l.classType || l.track || 'AT';
         const trackBadge = trackVal === 'AT' 
-          ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase text-white bg-blue-800">AT</span>'
+          ? '<span class="px-1.5 py-0.5 rounded-sm text-[9px] font-black uppercase text-white bg-blue-800">AT</span>'
           : (trackVal === 'AAS' 
-            ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase text-white bg-indigo-800">AAS</span>'
-            : '<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase text-white bg-emerald-800">AG</span>');
+            ? '<span class="px-1.5 py-0.5 rounded-sm text-[9px] font-black uppercase text-white bg-indigo-800">AAS</span>'
+            : '<span class="px-1.5 py-0.5 rounded-sm text-[9px] font-black uppercase text-white bg-emerald-800">AG</span>');
 
         const sName = formatStudentName(l.studentName || l.student || '');
         const grpVal = l.group ? (l.group.length === 1 ? ('Group ' + l.group) : l.group) : 'Group A';

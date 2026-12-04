@@ -73,3 +73,84 @@ window.MEDIA_ARCHIVE_DATA = {
       const modal = document.getElementById("media-archive-modal");
       if (modal) modal.classList.add("hidden");
     }
+
+    window.CURATED_WEB_DIRECTORY = [
+      {
+        category: "News & Current Affairs",
+        sites: [
+          { name: "BBC News", url: "https://www.bbc.com/news", desc: "Global and UK breaking news & warm-up articles" },
+          { name: "The Guardian", url: "https://www.theguardian.com", desc: "International news, environment & opinion" },
+          { name: "Reuters", url: "https://www.reuters.com", desc: "Factual global wire reporting" }
+        ]
+      },
+      {
+        category: "Aviation & Operations",
+        sites: [
+          { name: "SKYbrary", url: "https://skybrary.aero", desc: "EUROCONTROL operational safety & ATC reference" },
+          { name: "FlightGlobal", url: "https://www.flightglobal.com", desc: "Commercial aviation & airline industry news" },
+          { name: "Simple Flying", url: "https://simpleflying.com", desc: "Accessible daily commercial aviation features" },
+          { name: "Flightradar24 Blog", url: "https://www.flightradar24.com/blog", desc: "Live flight tracking & route analysis" }
+        ]
+      },
+      {
+        category: "Culture, Cinema & Ideas",
+        sites: [
+          { name: "BBC Travel", url: "https://www.bbc.com/travel", desc: "Global mobility, tourism & cultural stories" },
+          { name: "BBC Future", url: "https://www.bbc.com/future", desc: "Science, technology & climate transition" },
+          { name: "BFI", url: "https://www.bfi.org.uk", desc: "British Film Institute & international cinema criticism" },
+          { name: "MUBI Notebook", url: "https://mubi.com/en/notebook", desc: "Global arthouse film essays" },
+          { name: "Aeon", url: "https://aeon.co", desc: "Long-form essays & short documentaries on society" },
+          { name: "The Conversation", url: "https://theconversation.com/uk", desc: "Academic research written for general readers" }
+        ]
+      }
+    ];
+
+    function openWebDirectoryModal() {
+      const modal = document.getElementById("web-directory-modal");
+      const listEl = document.getElementById("web-directory-list");
+      if (!modal || !listEl) return;
+
+      listEl.innerHTML = (window.CURATED_WEB_DIRECTORY || []).map(section => `
+        <div class="space-y-1.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#0284c7] font-semibold pb-1 border-b border-slate-200">
+            ${escapeHtml(section.category)}
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${(section.sites || []).map(site => `
+              <a
+                href="${escapeHtml(site.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between gap-3 py-2 px-2 hover:bg-slate-50 rounded-md transition-colors group text-xs"
+                title="Open ${escapeHtml(site.name)} in new tab ↗"
+              >
+                <div class="min-w-0">
+                  <span class="font-semibold text-slate-900 group-hover:text-[#0284c7] transition-colors">${escapeHtml(site.name)}</span>
+                  <span class="text-slate-500 ml-2">&mdash; ${escapeHtml(site.desc)}</span>
+                </div>
+                <span class="text-slate-400 group-hover:text-[#0284c7] shrink-0 font-mono font-bold">&nearr;</span>
+              </a>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeWebDirectoryModal() {
+      const modal = document.getElementById("web-directory-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    window.openWebDirectoryModal = openWebDirectoryModal;
+    window.closeWebDirectoryModal = closeWebDirectoryModal;
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const dirModal = document.getElementById("web-directory-modal");
+        if (dirModal && !dirModal.classList.contains("hidden")) {
+          closeWebDirectoryModal();
+        }
+      }
+    });
