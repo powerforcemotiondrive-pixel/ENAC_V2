@@ -14,33 +14,9 @@
       const primaryColor = (theme && theme.primary) || "#1d4ed8";
 
       return `
-          <!-- Session Platform Guide & Pedagogical Roadmap -->
+          <!-- Session Briefing & Pedagogical Roadmap -->
           <div class="space-y-3">
-            <!-- 1. Compact Platform Usage Bar -->
-            <div class="bg-slate-900 text-white rounded-none p-3 sm:p-3.5 border border-slate-800">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-                <div class="flex items-center gap-2 shrink-0">
-                  
-                  <span class="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">How to Use This Platform:</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-[11px] text-slate-300 w-full md:w-auto">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-blue-400 font-bold">In-Class:</span>
-                    <span>Live digital worksheet &amp; pair speaking</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-indigo-400 font-bold">Offline / Paper:</span>
-                    <span>Downloadable 7-page PDF (top right)</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-amber-400 font-bold">Self-Study:</span>
-                    <span>Vocabulary &amp; Additional Materials tabs</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2. Session Context & Pedagogical Roadmap Grid -->
+            <!-- Session Context & Pedagogical Roadmap Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
               <!-- Left: Operational Context & Spoken Goals -->
               <div class="lg:col-span-7 bg-white border border-slate-200 rounded-none p-4 sm:p-5 flex flex-col justify-between space-y-3.5">

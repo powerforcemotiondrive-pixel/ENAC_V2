@@ -15,30 +15,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Action Bar with Official 7-Page PDF Link -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Extreme Weather & Atmospheric Hazards'}</h3>
-            </div>
-            <a href="docs/GSEA_S1_M2_AG_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session 01 • Communicative General English'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Extreme Weather & Atmospheric Hazards'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Climate Change, Extreme Weather & Community Resilience'}</p>
+                <a href="docs/GSEA_S1_M2_AG_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card1.jpg'}" alt="${ov.title || 'Extreme Weather'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session 01 • Communicative General English'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Extreme Weather & Atmospheric Hazards'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Climate Change, Extreme Weather & Community Resilience'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card1.jpg'}" alt="${ov.title || 'Extreme Weather'}" onerror="this.onerror=null;this.src='images/ag_m2card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -382,30 +373,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Action Bar with Official 7-Page PDF Link -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Sustainable Cities & Low-Emission Mobility'}</h3>
-            </div>
-            <a href="docs/GSEA_S1_M2_AG_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session 02 • Communicative General English'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Sustainable Cities & Low-Emission Mobility'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Urban Living, Green Neighborhoods, The 15-Minute City & Car-Free Center Debate'}</p>
+                <a href="docs/GSEA_S1_M2_AG_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card2.jpg'}" alt="${ov.title || 'Sustainable Cities'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session 02 • Communicative General English'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Sustainable Cities & Low-Emission Mobility'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Urban Living, Green Neighborhoods, The 15-Minute City & Car-Free Center Debate'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card2.jpg'}" alt="${ov.title || 'Sustainable Cities'}" onerror="this.onerror=null;this.src='images/ag_m2card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -742,29 +724,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Building & Defending Environmental Arguments'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Environmental Argumentation & Policy'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Building & Defending Environmental Arguments'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Structuring Arguments, Linking Words, Polite Disagreement & Policy Debates'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card3.jpg'}" alt="${ov.title || 'Building Arguments'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Environmental Argumentation & Policy'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Building & Defending Environmental Arguments'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Structuring Arguments, Linking Words, Polite Disagreement & Policy Debates'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card3.jpg'}" alt="${ov.title || 'Building Arguments'}" onerror="this.onerror=null;this.src='images/ag_m2card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -1035,29 +1008,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Biodiversity in Urban Areas & Transport Hubs'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Biodiversity & Ecological Infrastructure'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Biodiversity in Urban Areas & Transport Hubs'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Nature-Based Solutions, Constructed Wetlands, Ecological Corridors & Wildlife Hazard Mitigation'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card4.jpg'}" alt="${ov.title || 'Biodiversity'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Biodiversity & Ecological Infrastructure'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Biodiversity in Urban Areas & Transport Hubs'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Nature-Based Solutions, Constructed Wetlands, Ecological Corridors & Wildlife Hazard Mitigation'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card4.jpg'}" alt="${ov.title || 'Biodiversity'}" onerror="this.onerror=null;this.src='images/ag_m2card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">

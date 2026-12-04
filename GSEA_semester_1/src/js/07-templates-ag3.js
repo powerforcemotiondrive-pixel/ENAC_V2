@@ -11,29 +11,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Everyday AI & Workplace Automation'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Artificial Intelligence & Machine Learning'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Everyday AI & Workplace Automation'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Machine Learning, Predictive Analytics, Autonomous Systems & Human-in-the-Loop'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card1.jpg'}" alt="${ov.title || 'Everyday AI & Workplace Automation'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Artificial Intelligence & Machine Learning'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Everyday AI & Workplace Automation'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Machine Learning, Predictive Analytics, Autonomous Systems & Human-in-the-Loop'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card1.jpg'}" alt="${ov.title || 'Everyday AI & Workplace Automation'}" onerror="this.onerror=null;this.src='images/ag_m3card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -314,29 +305,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Future Mobility & Clean Energy Transport'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Clean Propulsion & Future Mobility'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Future Mobility & Clean Energy Transport'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Hydrogen Propulsion, Battery-Electric Aviation, Urban Air Mobility & Multi-Modal Corridors'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card2.jpg'}" alt="${ov.title || 'Future Mobility & Clean Energy Transport'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Clean Propulsion & Future Mobility'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Future Mobility & Clean Energy Transport'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Hydrogen Propulsion, Battery-Electric Aviation, Urban Air Mobility & Multi-Modal Corridors'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card2.jpg'}" alt="${ov.title || 'Future Mobility & Clean Energy Transport'}" onerror="this.onerror=null;this.src='images/ag_m3card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -617,29 +599,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Technology Ethics & Automated Decisions in AI'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Technology Ethics & Algorithmic Accountability'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Technology Ethics & Automated Decisions in AI'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Algorithmic Fairness, Explainable AI (XAI), Digital Surveillance & Tech Governance'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card3.jpg'}" alt="${ov.title || 'Technology Ethics & Automated Decisions in AI'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Technology Ethics & Algorithmic Accountability'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Technology Ethics & Automated Decisions in AI'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Algorithmic Fairness, Explainable AI (XAI), Digital Surveillance & Tech Governance'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card3.jpg'}" alt="${ov.title || 'Technology Ethics & Automated Decisions in AI'}" onerror="this.onerror=null;this.src='images/ag_m3card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -920,29 +893,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Biometrics & Digital Identity'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Contactless E-Gates, IATA One ID, Cybersecurity & Biometric Data Sovereignty'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card4.jpg'}" alt="${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Biometrics & Digital Identity'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Contactless E-Gates, IATA One ID, Cybersecurity & Biometric Data Sovereignty'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card4.jpg'}" alt="${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}" onerror="this.onerror=null;this.src='images/ag_m3card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">

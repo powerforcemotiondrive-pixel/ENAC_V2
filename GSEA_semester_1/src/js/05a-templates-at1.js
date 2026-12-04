@@ -12,29 +12,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 1 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Introduction &amp; Aviation Survey</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Commercial Aviation Dynamics</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Introduction & Aviation Survey'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Commercial Aviation Dilemmas, Passenger Disruption & Regulatory Modals'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m1card1.jpg'}" alt="${hero.title || 'Introduction & Aviation Survey'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m1card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Commercial Aviation Dynamics</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Introduction & Aviation Survey'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Commercial Aviation Dilemmas, Passenger Disruption & Regulatory Modals'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m1card1.jpg'}" alt="${hero.title || 'Introduction & Aviation Survey'}" onerror="this.onerror=null;this.src='images/aas_m1card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -515,29 +506,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 1 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Passenger Journey &amp; Airfield Movement</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Terminal Architecture &amp; Aerodrome Markings</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Passenger Journey & Airfield Movement'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Terminal Facilitation, Spatial Prepositions & Airside Guidance Systems'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m1card2.jpg'}" alt="${hero.title || 'Passenger Journey & Airfield Movement'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m1card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Terminal Architecture &amp; Aerodrome Markings</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Passenger Journey & Airfield Movement'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Terminal Facilitation, Spatial Prepositions & Airside Guidance Systems'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m1card2.jpg'}" alt="${hero.title || 'Passenger Journey & Airfield Movement'}" onerror="this.onerror=null;this.src='images/aas_m1card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -957,30 +939,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">Technical English (AT) • Module 1 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Ground Operations &amp; Turnaround Management</h3>
-            </div>
-            <a href="docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Apron Servicing Envelope • Critical Path</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Ground Operations &amp; Turnaround Management'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Coordinating critical ground handling operations in a 35 to 45-minute servicing window.'}</p>
+                <a href="docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/turnaround_apron.jpg'}" alt="${hero.title || 'Apron Turnaround'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m1card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Apron Servicing Envelope • Critical Path</span>
-                <h2 class="text-base sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Ground Operations &amp; Turnaround Management'}</h2>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 max-w-2xl">${hero.subtitle || 'Coordinating critical ground handling operations in a 35 to 45-minute servicing window.'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/turnaround_apron.jpg'}" alt="${hero.title || 'Apron Turnaround'}" onerror="this.onerror=null;this.src='images/aas_m1card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -1495,30 +1468,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Official PDF Action Bar (Zero Print-to-Teach / 100% Digital Download) -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">Technical English (AT) • Module 1 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Jobs in Aviation: Roles, Responsibilities &amp; Operational Interfaces</h3>
-            </div>
-            <a href="docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Aviation Roles &amp; Operational Interfaces</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Jobs in Aviation: Roles, Responsibilities &amp; Operational Interfaces'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Landside, Airside, Flight Crew, Air Traffic Services &amp; Civil Aviation Corps (TSEEAC).'}</p>
+                <a href="docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m1card4.jpg'}" alt="${hero.title || 'Jobs in Aviation'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m1card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Aviation Roles &amp; Operational Interfaces</span>
-                <h2 class="text-base sm:text-xl font-bold text-white mt-0.5">${hero.title || 'Jobs in Aviation: Roles, Responsibilities &amp; Operational Interfaces'}</h2>
-                <p class="text-xs text-white/90 mt-1 max-w-2xl">${hero.subtitle || 'Landside, Airside, Flight Crew, Air Traffic Services &amp; Civil Aviation Corps (TSEEAC).'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m1card4.jpg'}" alt="${hero.title || 'Jobs in Aviation'}" onerror="this.onerror=null;this.src='images/ag_m1card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
           </div>

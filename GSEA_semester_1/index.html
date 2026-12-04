@@ -355,10 +355,13 @@
       /* Hide screen-only interactive controls and UI chrome */
       .no-print,
       #deck-header,
+      #flight-deck-ribbon,
+      .sidebar-menu,
       #deck-footer,
-      #resource-modal-backdrop,
       #modal-header,
       #modal-footer,
+      #deck-noticeboard-view,
+      #deck-card-view,
       #deck-portfolio-btn,
       #deck-portfolio-modal,
       button[onclick*="printLessonContent"] {
@@ -380,17 +383,16 @@
         line-height: 1.4 !important;
       }
 
-      /* When the lesson modal is open, remove background deck from print flow */
-      body:has(#deck-resource-modal:not(.hidden)) > div:first-of-type,
-      body:has(#session-overview-modal:not(.hidden)) > div:first-of-type,
-      body.printing-lesson-active > div:first-of-type {
+      /* When the overview modal is open, remove background deck from print flow */
+      body:has(#session-overview-modal:not(.hidden)) > div:first-of-type {
         display: none !important;
       }
 
-      /* Unclamp modal drawer hierarchy from fixed/overflow/height constraints */
+      /* Unclamp workspace and modal hierarchy from fixed/overflow/height constraints */
+      .moodle-deck-canvas,
+      .workspace-split,
+      .content-panel,
       #deck-resource-modal,
-      #deck-resource-modal > div,
-      #deck-modal-drawer,
       #modal-body,
       #session-overview-modal,
       #session-overview-modal > div,
@@ -484,7 +486,7 @@
 <body class="bg-canvas-mod1 min-h-screen flex items-center justify-center font-sans antialiased text-slate-900" style="background-color: #f1f5f9;">
 
   <!-- Custom Tailwind adjustments -->
-  <div class="w-[98%] sm:w-[95%] lg:w-[90%] max-w-[1350px] mx-auto px-2 sm:px-4 py-3 font-sans">
+  <div class="w-[98%] sm:w-[96%] max-w-[1440px] mx-auto px-2 sm:px-4 py-3 font-sans">
     <!-- Main Deck Container -->
     <div class="moodle-deck-canvas bg-white rounded-none border border-slate-300 shadow-sm flex flex-col overflow-hidden">
       
@@ -579,11 +581,11 @@
 
           <!-- Content Card Details: Balanced Horizontal Grid (Option A) -->
           <div id="deck-card-view" class="space-y-4 sm:space-y-5 deck-card-fade">
-            <!-- Top Briefing Row: Left Briefing Bento Box & Right Photo Anchor (Locked to 2-Column Grid) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
+            <!-- Top Briefing Row: 2/3 Editorial Briefing & 1/3 4:3 Photo Anchor -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-3.5 items-stretch">
               
-              <!-- Left: Briefing Card Tile (Matching Bento Box with Photo) -->
-              <div class="p-4 sm:p-5 bg-slate-50/60 border border-slate-200 rounded-none min-w-0 flex flex-col justify-between h-full space-y-3 sm:space-y-3.5">
+              <!-- Left: Briefing Card Tile (8 cols) -->
+              <div class="md:col-span-8 p-4 sm:p-5 bg-slate-50/60 border border-slate-200 rounded-none min-w-0 flex flex-col justify-between h-full space-y-3 sm:space-y-3.5">
                 <div class="space-y-2.5 sm:space-y-3">
                   <div class="flex flex-wrap items-center gap-2">
                     <span id="card-tag-pill" class="inline-flex items-center text-[10px] sm:text-[10.5px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-none border"></span>
@@ -598,8 +600,8 @@
                 </div>
               </div>
 
-              <!-- Right: Session Photo (Locked to Exact Column 2 Width matching FE Tip Box) -->
-              <div id="image-container" class="w-full h-full min-h-[220px] aspect-video sm:aspect-[16/10] rounded-none overflow-hidden border border-slate-200 relative hidden group bg-slate-100">
+              <!-- Right: Session Photo (4 cols, 4:3 compact frame) -->
+              <div id="image-container" class="md:col-span-4 w-full h-full min-h-[200px] max-h-[260px] aspect-[4/3] rounded-none overflow-hidden border border-slate-200 relative hidden group bg-slate-100">
                 <img id="card-image" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" alt="Session graphic">
               </div>
 
@@ -629,6 +631,83 @@
                 <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Assessment')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Assessment</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/əˈses.mənt/</span></div>
                 <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Portfolio')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Portfolio</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/pɔːtˈfəʊ.li.əʊ/</span></div>
               </div>
+            </div>
+          </div>
+
+          <!-- Inline Resource Workspace (Replaces Slide-Over Drawer) -->
+          <div id="deck-resource-modal" class="hidden flex flex-col flex-1 -mx-4 -mt-4 sm:-mx-6 sm:-mt-6" aria-labelledby="modal-tag" role="region">
+            <!-- Sticky White Editorial Sub-Bar -->
+            <header id="modal-header" class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 pt-2.5 shrink-0">
+              <div class="flex items-center justify-between gap-3 pb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button id="modal-close-btn" type="button" aria-label="Back to overview" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#009FE3] transition-colors cursor-pointer shrink-0">
+                    <span aria-hidden="true">&larr;</span>
+                    <span>Back</span>
+                  </button>
+                  <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+                  <span id="modal-tag" class="font-mono text-[11px] uppercase tracking-wider text-slate-500 truncate">Module 1 &bull; Session 1</span>
+                </div>
+                <span class="hidden sm:inline font-mono text-[10px] text-slate-400">Esc to return</span>
+              </div>
+
+              <!-- Flat Underline Tab Strip -->
+              <nav id="modal-tab-strip" class="flex items-center gap-4 overflow-x-auto text-xs select-none scrollbar-none">
+                <button data-tab="content" id="modal-tab-content" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer">Lesson Content</button>
+                <button data-tab="revision" id="modal-tab-revision" class="modal-tab-btn modal-tab-standard pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer">Vocabulary</button>
+                <button data-tab="materials" id="modal-tab-materials" class="modal-tab-btn modal-tab-standard pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer">Additional Materials</button>
+                <button data-tab="toeic_guide" id="modal-tab-toeic-guide" class="modal-tab-btn modal-tab-standard pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer">TOEIC</button>
+                <button data-tab="toeic" id="modal-tab-toeic" class="modal-tab-btn modal-tab-standard pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer">TOEIC Practice</button>
+                <button data-tab="ddrs" id="modal-tab-ddrs" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">DDRS</button>
+                <!-- Formative Evaluation Tabs -->
+                <button data-tab="fe_guidelines" id="modal-tab-fe-guidelines" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">FE Guidelines</button>
+                <button data-tab="fe_objectives" id="modal-tab-fe-objectives" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">FE Objectives</button>
+                <button data-tab="fe_criteria" id="modal-tab-fe-criteria" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">FE Marking Criteria</button>
+                <!-- Course Administration Tabs -->
+                <button data-tab="admin_groups" id="modal-tab-admin-groups" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Class Groups &amp; Teachers</button>
+                <button data-tab="admin_calendar" id="modal-tab-admin-calendar" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Weekly Calendar</button>
+                <button data-tab="admin_rota" id="modal-tab-admin-rota" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">FE Tutorial Rotas</button>
+                <button data-tab="admin_refonte" id="modal-tab-admin-refonte" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">GSEA 2027 Refonte (LH / LAN)</button>
+                <button data-tab="admin_syllabus" id="modal-tab-admin-syllabus" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Course Syllabus</button>
+                <!-- English Immersion Tabs -->
+                <button data-tab="immersion_overview" id="modal-tab-immersion-overview" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Immersion Overview</button>
+                <button data-tab="immersion_cities" id="modal-tab-immersion-cities" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">6 Destination Guides</button>
+                <!-- Student Guide & Semester Objectives Tabs -->
+                <button data-tab="student_guide" id="modal-tab-student-guide" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Student Guide</button>
+                <button data-tab="sem_obj_en" id="modal-tab-sem-obj-en" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Objectives (EN)</button>
+                <button data-tab="sem_obj_fr" id="modal-tab-sem-obj-fr" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Objectives (FR)</button>
+                <button data-tab="portfolio_summary" id="modal-tab-portfolio-summary" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Portfolio Summary</button>
+                <button data-tab="fe_prep" id="modal-tab-fe-prep" class="modal-tab-btn pb-2 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-900 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">FE1 Quick-Prep</button>
+              </nav>
+            </header>
+
+            <!-- Inline Content Area -->
+            <div id="modal-body" class="flex-1 p-4 sm:p-6 bg-slate-50/50 space-y-4">
+              <!-- Populated via script -->
+            </div>
+          </div>
+
+          <!-- Inline Portfolio Workspace (Replaces Slide-Over Portfolio Drawer) -->
+          <div id="deck-portfolio-modal" class="hidden flex flex-col flex-1 min-h-[540px] -mx-4 -mt-4 -mb-4 sm:-mx-6 sm:-mt-6 sm:-mb-6" aria-labelledby="portfolio-drawer-title" role="region">
+            <header id="portfolio-drawer-header" class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button id="portfolio-modal-close-btn" type="button" onclick="closePortfolioDrawer()" aria-label="Back to portfolio overview" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#009FE3] transition-colors cursor-pointer shrink-0">
+                  <span aria-hidden="true">&larr;</span>
+                  <span>Back</span>
+                </button>
+                <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+                <h2 id="portfolio-drawer-title" class="text-xs font-semibold text-slate-900 truncate">GSEA Semester 1 AG</h2>
+                <span id="portfolio-drawer-subtitle" class="hidden lg:inline text-[11px] font-mono text-slate-400 truncate">General English (LV101E)</span>
+              </div>
+
+              <!-- Flat Underline Track Switcher -->
+              <div class="flex items-center gap-3 shrink-0">
+                <button id="drawer-tab-btn-ag" type="button" onclick="setDrawerTrack('ag')" class="pb-1 border-b-2 border-[#009FE3] text-xs font-mono font-semibold text-slate-900 transition-colors cursor-pointer">AG</button>
+                <button id="drawer-tab-btn-aas" type="button" onclick="setDrawerTrack('aas')" class="pb-1 border-b-2 border-transparent text-xs font-mono font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer">AT</button>
+              </div>
+            </header>
+
+            <div class="flex-1 w-full min-h-[480px] bg-slate-100 relative">
+              <iframe id="portfolio-drawer-iframe" src="about:blank" title="Formative Learning Portfolio" class="w-full h-full border-0 absolute inset-0"></iframe>
             </div>
           </div>
 
@@ -665,83 +744,6 @@
       </footer>
     </div>
 
-  </div>
-  <!-- Slide-Over Resource Modal Drawer (SCORM In-Deck Hub) -->
-  <div id="deck-resource-modal" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-    <!-- Backdrop Overlay -->
-    <div id="resource-modal-backdrop" class="fixed inset-0 bg-slate-900/60 opacity-0 transition-opacity duration-300"></div>
-
-    <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-      <div id="deck-modal-drawer" class="w-screen max-w-4xl 2xl:max-w-6xl h-full bg-white border-l border-slate-300 flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
-        
-        <!-- Drawer Header -->
-        <header id="modal-header" class="textured-surface bg-[#374151] text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col gap-3 border-b border-[#1f2937] shrink-0">
-          <div class="flex items-center justify-between gap-2.5 sm:gap-3">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="modal-tag" class="bg-[#009FE3]/15 border border-[#009FE3]/35 text-[#38bdf8] font-mono text-[10.5px] sm:text-xs font-semibold px-2.5 py-0.5 sm:py-1 rounded-none tracking-wide w-fit shrink-0">Module 1 • Session 1</span>
-            </div>
-            
-            <div class="flex items-center space-x-2 shrink-0">
-              <!-- Close Modal Button -->
-              <button id="modal-close-btn" type="button" aria-label="Close modal" class="text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 p-1.5 rounded-none text-xs font-semibold transition-colors cursor-pointer">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Modal Navigation Tab Strip -->
-          <nav id="modal-tab-strip" class="flex items-center gap-1 overflow-x-auto p-1 text-xs select-none bg-slate-900/80 border border-white/15 rounded-none scrollbar-none">
-            <button data-tab="content" id="modal-tab-content" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">Lesson Content</button>
-            <button data-tab="revision" id="modal-tab-revision" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">Vocabulary</button>
-            <button data-tab="materials" id="modal-tab-materials" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">Additional Materials</button>
-            <button data-tab="toeic_guide" id="modal-tab-toeic-guide" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">TOEIC</button>
-            <button data-tab="toeic" id="modal-tab-toeic" class="modal-tab-btn modal-tab-standard flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">TOEIC Practice</button>
-            <button data-tab="ddrs" id="modal-tab-ddrs" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">DDRS</button>
-            <!-- Formative Evaluation Tabs -->
-            <button data-tab="fe_guidelines" id="modal-tab-fe-guidelines" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">FE Guidelines</button>
-            <button data-tab="fe_objectives" id="modal-tab-fe-objectives" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">FE Objectives</button>
-            <button data-tab="fe_criteria" id="modal-tab-fe-criteria" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">FE Marking Criteria</button>
-            <!-- Course Administration Tabs -->
-            <button data-tab="admin_groups" id="modal-tab-admin-groups" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">Class Groups &amp; Teachers</button>
-            <button data-tab="admin_calendar" id="modal-tab-admin-calendar" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">Weekly Calendar</button>
-            <button data-tab="admin_rota" id="modal-tab-admin-rota" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">FE Tutorial Rotas</button>
-            <button data-tab="admin_refonte" id="modal-tab-admin-refonte" class="modal-tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">GSEA 2027 Refonte (LH / LAN)</button>
-            <button data-tab="admin_syllabus" id="modal-tab-admin-syllabus" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">Course Syllabus</button>
-            <!-- English Immersion Tabs -->
-            <button data-tab="immersion_overview" id="modal-tab-immersion-overview" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">Immersion Overview</button>
-            <button data-tab="immersion_cities" id="modal-tab-immersion-cities" class="modal-tab-btn flex items-center gap-1 px-3 py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden">6 Destination Guides</button>
-            <!-- Student Guide & Semester Objectives Tabs -->
-            <button data-tab="student_guide" id="modal-tab-student-guide" class="modal-tab-btn flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Student Guide</button>
-            <button data-tab="sem_obj_en" id="modal-tab-sem-obj-en" class="modal-tab-btn flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Objectives (EN)</button>
-            <button data-tab="sem_obj_fr" id="modal-tab-sem-obj-fr" class="modal-tab-btn flex items-center px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Objectives (FR)</button>
-            <button data-tab="portfolio_summary" id="modal-tab-portfolio-summary" class="modal-tab-btn flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">Portfolio Summary</button>
-            <button data-tab="fe_prep" id="modal-tab-fe-prep" class="modal-tab-btn flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-none font-semibold text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden">FE1 Quick-Prep</button>
-          </nav>
-        </header>
-
-        <!-- Drawer Content Area -->
-        <div id="modal-body" class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50 space-y-4">
-          <!-- Populated via script -->
-        </div>
-
-        <!-- Drawer Footer -->
-        <footer id="modal-drawer-footer" class="textured-surface bg-[#1f2937] border-t border-[#111827] px-4 py-2.5 sm:px-6 sm:py-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] hidden sm:flex items-center justify-between text-xs text-slate-300 shrink-0">
-          <div class="flex items-center gap-2">
-            <span id="modal-scorm-status" class="font-mono text-xs text-slate-200">SCORM 1.2 Connected • Active Tracking</span>
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <button type="button" onclick="closeModalDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-white/15 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-colors cursor-pointer">
-              <span>Close Drawer</span>
-              <kbd class="font-mono text-[10px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded-none border border-slate-700">Esc</kbd>
-            </button>
-            <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
-              <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
-            </a>
-          </div>
-        </footer>
-
-      </div>
-    </div>
   </div>
 
   <!-- Micro-Modal: Continuous Assessment Criteria Deep-Dive -->
@@ -832,87 +834,6 @@
             Close
           </button>
         </footer>
-      </div>
-    </div>
-  </div>
-
-  <!-- Slide-Over Portfolio Modal Drawer (In-Deck Formative Portfolio Hub) -->
-  <div id="deck-portfolio-modal" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="portfolio-drawer-title" role="dialog" aria-modal="true">
-    <!-- Backdrop Overlay -->
-    <div id="portfolio-modal-backdrop" class="fixed inset-0 bg-slate-900/60 opacity-0 transition-opacity duration-300"></div>
-
-    <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-      <div id="deck-portfolio-drawer" class="w-screen max-w-4xl 2xl:max-w-6xl h-full bg-white border-l border-slate-300 flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
-        
-        <!-- Drawer Header -->
-        <header id="portfolio-drawer-header" class="textured-surface bg-[#1f2937] text-white px-3.5 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between border-b border-[#111827] shrink-0 gap-3">
-          <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
-            <div id="portfolio-drawer-icon" class="w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]">
-              <svg id="portfolio-drawer-icon-ag" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-              </svg>
-              <svg id="portfolio-drawer-icon-aas" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <h2 id="portfolio-drawer-title" class="text-xs sm:text-sm font-semibold text-white tracking-tight truncate">
-                GSEA SEMESTER 1 AG
-              </h2>
-              <p id="portfolio-drawer-subtitle" class="text-[11px] text-slate-300 truncate mt-0.5">
-                General English (LV101E) • Formative Learning Portfolio &amp; Self-Evaluation Log
-              </p>
-            </div>
-          </div>
-
-          <!-- Drawer Action Controls (Track switcher, Live Status, Close) -->
-          <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-            <!-- In-Drawer Track Switcher -->
-            <div class="inline-flex items-center bg-black/40 p-0.5 rounded-none border border-white/15">
-              <button id="drawer-tab-btn-ag" type="button" onclick="setDrawerTrack('ag')" class="px-2 py-1 rounded-none text-[11px] font-mono font-semibold transition-colors cursor-pointer text-white bg-[#009FE3]">
-                AG
-              </button>
-              <button id="drawer-tab-btn-aas" type="button" onclick="setDrawerTrack('aas')" class="px-2 py-1 rounded-none text-[11px] font-mono font-medium transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/10">
-                AAS
-              </button>
-            </div>
-
-            <!-- Live DB Beacon -->
-            <div class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-black/40 border border-white/15 text-[10px] font-mono font-semibold text-slate-200">
-              <span class="w-1.5 h-1.5 rounded-none bg-emerald-400"></span>
-              <span>Live</span>
-            </div>
-
-            <!-- Close Drawer Button -->
-            <button id="portfolio-modal-close-btn" type="button" onclick="closePortfolioDrawer()" aria-label="Close portfolio drawer" class="text-white hover:text-white bg-black/25 hover:bg-black/40 border border-white/15 p-1.5 rounded-none text-xs font-semibold transition-colors cursor-pointer">
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
-            </button>
-          </div>
-        </header>
-
-        <!-- Drawer Content Area (Embedded Iframe) -->
-        <div class="flex-1 w-full h-full min-h-0 bg-slate-100 overflow-hidden relative">
-          <iframe id="portfolio-drawer-iframe" src="about:blank" title="Formative Learning Portfolio" class="w-full h-full border-0 absolute inset-0"></iframe>
-        </div>
-
-        <!-- Drawer Flight-Deck Footer -->
-        <footer id="portfolio-drawer-footer" class="textured-surface bg-[#1f2937] text-white px-3.5 py-2.5 sm:px-6 sm:py-2.5 hidden sm:flex items-center justify-between border-t border-[#111827] shrink-0 text-xs text-slate-300">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="drawer-footer-track-badge" class="px-2 py-0.5 rounded-none text-[10px] font-mono font-semibold text-white bg-[#009FE3] shrink-0">AG • LV101E</span>
-            <span id="drawer-footer-course-title" class="font-semibold text-white tracking-wide truncate text-[11px] sm:text-xs">GSEA Semester 1 General English (AG)</span>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <span class="text-slate-300 hidden sm:inline text-[11px] sm:text-xs">Phil PARRIS <span class="text-slate-400 font-mono text-[10px] sm:text-[11px]">(LH/LAN)</span></span>
-            <span class="text-slate-500 hidden sm:inline">•</span>
-            <span id="drawer-footer-version-badge" class="font-mono text-[#009FE3] font-semibold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs">V2.0.1</span>
-            <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
-              <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
-            </a>
-          </div>
-        </footer>
-
       </div>
     </div>
   </div>
@@ -2341,6 +2262,19 @@
       currentIndex = idx;
       const page = pages[currentIndex];
 
+      // Close any open inline workspace (resource or portfolio) when navigating via sidebar
+      const resModal = document.getElementById('deck-resource-modal');
+      if (resModal && !resModal.classList.contains('hidden')) {
+        resModal.classList.add('hidden');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      const portModal = document.getElementById('deck-portfolio-modal');
+      if (portModal && !portModal.classList.contains('hidden')) {
+        portModal.classList.add('hidden');
+      }
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
+
       const noticeboardView = document.getElementById('deck-noticeboard-view');
       const cardView = document.getElementById('deck-card-view');
 
@@ -3140,27 +3074,15 @@
       modalState.toeicSelected = null;
       modalState.standaloneUrl = standaloneUrl || '#';
 
-      // Close portfolio drawer if open
+      // Hide portfolio workspace if open
       const portModal = document.getElementById('deck-portfolio-modal');
       if (portModal && !portModal.classList.contains('hidden')) {
-        closePortfolioDrawer();
+        portModal.classList.add('hidden');
       }
 
       const modalEl = document.getElementById('deck-resource-modal');
-      const backdropEl = document.getElementById('resource-modal-backdrop');
-      const drawerEl = document.getElementById('deck-modal-drawer');
-      const headerEl = document.getElementById('modal-header');
       const tagEl = document.getElementById('modal-tag');
       const ddrsTabBtn = document.getElementById('modal-tab-ddrs');
-
-      const theme = (modulesData && modulesData[modalState.modNum - 1]) || (modulesData && modulesData[0]) || { primary: '#1e293b', primaryDark: '#0f172a', accent: '#d97706' };
-      headerEl.style.backgroundColor = theme.primary;
-      headerEl.style.borderColor = theme.primaryDark;
-      if (tagEl && theme.accent) {
-        tagEl.style.borderColor = theme.accent + "55";
-        tagEl.style.backgroundColor = theme.accent + "22";
-        tagEl.style.color = "#ffffff";
-      }
 
       const progConfig = PROGRAMS_CONFIG[modalState.program] || PROGRAMS_CONFIG.ag;
       const isObjectivesSession = tabKey === 'student_guide' || tabKey.startsWith('sem_obj_') || tabKey === 'portfolio_summary' || (modalState.sessionNum === 8 && tabKey === 'fe_prep') || modalState.tab === 'student_guide' || modalState.tab.startsWith('sem_obj_') || modalState.tab === 'portfolio_summary' || (modalState.sessionNum === 8 && modalState.tab === 'fe_prep');
@@ -3356,31 +3278,39 @@
         tagEl.textContent = `${progConfig.code} Module ${modalState.modNum} • Session ${modalState.sessionNum}`;
       }
 
-      modalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      void modalEl.offsetWidth; // trigger reflow
-      backdropEl.classList.remove('opacity-0');
-      backdropEl.classList.add('opacity-100');
-      drawerEl.classList.remove('translate-x-full');
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (noticeboardView) noticeboardView.classList.add('hidden');
+      if (cardView) cardView.classList.add('hidden');
+      if (modalEl) modalEl.classList.remove('hidden');
+
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
 
       switchModalTab(modalState.tab);
     }
 
     function closeModalDrawer() {
       const modalEl = document.getElementById('deck-resource-modal');
-      const backdropEl = document.getElementById('resource-modal-backdrop');
-      const drawerEl = document.getElementById('deck-modal-drawer');
       if (!modalEl || modalEl.classList.contains('hidden')) return;
 
-      backdropEl.classList.remove('opacity-100');
-      backdropEl.classList.add('opacity-0');
-      drawerEl.classList.add('translate-x-full');
-      document.body.style.overflow = '';
+      modalEl.classList.add('hidden');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      setTimeout(() => {
-        modalEl.classList.add('hidden');
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      }, 300);
+      const mod = modulesData[currentModuleIndex];
+      const page = mod && mod.pages && mod.pages[currentIndex];
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (page && page.isNoticeboard) {
+        if (noticeboardView) noticeboardView.classList.remove('hidden');
+        if (cardView) cardView.classList.add('hidden');
+      } else {
+        if (cardView) cardView.classList.remove('hidden');
+        if (noticeboardView) noticeboardView.classList.add('hidden');
+      }
+
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     }
 
     function toggleDeckFullScreen() {
@@ -3443,46 +3373,21 @@
     window.syncPortfolioDrawerHeader = function(trackKey) {
       const activeTrack = trackKey || 'ag';
       const isAg = (activeTrack === 'ag');
-      const iconBox = document.getElementById('portfolio-drawer-icon');
-      const iconAg = document.getElementById('portfolio-drawer-icon-ag');
-      const iconAas = document.getElementById('portfolio-drawer-icon-aas');
       const titleEl = document.getElementById('portfolio-drawer-title');
       const subtitleEl = document.getElementById('portfolio-drawer-subtitle');
       const drawerBtnAg = document.getElementById('drawer-tab-btn-ag');
       const drawerBtnAas = document.getElementById('drawer-tab-btn-aas');
 
-      const drawerFooterBadge = document.getElementById('drawer-footer-track-badge');
-      const drawerFooterTitle = document.getElementById('drawer-footer-course-title');
-      const drawerFooterVersion = document.getElementById('drawer-footer-version-badge');
-
       if (isAg) {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
-        if (iconAg) iconAg.classList.remove("hidden");
-        if (iconAas) iconAas.classList.add("hidden");
-        if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AG";
-        if (subtitleEl) subtitleEl.innerText = "General English (LV101E) • Formative Learning Portfolio & Self-Evaluation Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerFooterBadge) {
-          drawerFooterBadge.innerText = "AG • LV101E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
-        }
-        if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 General English (AG)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (titleEl) titleEl.innerText = "GSEA Semester 1 AG";
+        if (subtitleEl) subtitleEl.innerText = "General English (LV101E)";
+        if (drawerBtnAg) drawerBtnAg.className = "pb-1 border-b-2 border-[#009FE3] text-xs font-mono font-semibold text-slate-900 transition-colors cursor-pointer";
+        if (drawerBtnAas) drawerBtnAas.className = "pb-1 border-b-2 border-transparent text-xs font-mono font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer";
       } else {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
-        if (iconAg) iconAg.classList.add("hidden");
-        if (iconAas) iconAas.classList.remove("hidden");
-        if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AT";
-        if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E) • Formative Learning Portfolio & Technical Operations Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
-        if (drawerFooterBadge) {
-          drawerFooterBadge.innerText = "AT • LV121E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
-        }
-        if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 Technical English (AT)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (titleEl) titleEl.innerText = "GSEA Semester 1 AT";
+        if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E)";
+        if (drawerBtnAg) drawerBtnAg.className = "pb-1 border-b-2 border-transparent text-xs font-mono font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer";
+        if (drawerBtnAas) drawerBtnAas.className = "pb-1 border-b-2 border-[#009FE3] text-xs font-mono font-semibold text-slate-900 transition-colors cursor-pointer";
       }
     };
 
@@ -3491,22 +3396,21 @@
       const targetUrl = `portfolio.html?track=${activeTrack}&_v=2.0.1`;
 
       const modalEl = document.getElementById('deck-portfolio-modal');
-      const backdropEl = document.getElementById('portfolio-modal-backdrop');
-      const drawerEl = document.getElementById('deck-portfolio-drawer');
       const iframeEl = document.getElementById('portfolio-drawer-iframe');
+      if (!modalEl || !iframeEl) return;
 
-      if (!modalEl || !drawerEl || !iframeEl) return;
-
-      // Close session resource modal if open
+      // Hide resource workspace & card/noticeboard views
       const resModal = document.getElementById('deck-resource-modal');
       if (resModal && !resModal.classList.contains('hidden')) {
-        closeModalDrawer();
+        resModal.classList.add('hidden');
       }
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (noticeboardView) noticeboardView.classList.add('hidden');
+      if (cardView) cardView.classList.add('hidden');
 
-      // Update Header branding
       window.syncPortfolioDrawerHeader(activeTrack);
 
-      // Sync iframe content
       const loadedTrack = iframeEl.getAttribute('data-loaded-track');
       if (loadedTrack !== activeTrack || iframeEl.src === 'about:blank' || !iframeEl.src) {
         iframeEl.src = targetUrl;
@@ -3516,34 +3420,32 @@
           if (iframeEl.contentWindow && typeof iframeEl.contentWindow.switchTrack === 'function') {
             iframeEl.contentWindow.switchTrack(activeTrack, false);
           }
-        } catch (e) {
-          // ignore cross-frame errors
-        }
+        } catch (e) {}
       }
 
       modalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      void modalEl.offsetWidth; // trigger reflow
-
-      backdropEl.classList.remove('opacity-0');
-      backdropEl.classList.add('opacity-100');
-      drawerEl.classList.remove('translate-x-full');
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     };
 
     window.closePortfolioDrawer = function() {
       const modalEl = document.getElementById('deck-portfolio-modal');
-      const backdropEl = document.getElementById('portfolio-modal-backdrop');
-      const drawerEl = document.getElementById('deck-portfolio-drawer');
       if (!modalEl || modalEl.classList.contains('hidden')) return;
 
-      backdropEl.classList.remove('opacity-100');
-      backdropEl.classList.add('opacity-0');
-      drawerEl.classList.add('translate-x-full');
-      document.body.style.overflow = '';
-
-      setTimeout(() => {
-        modalEl.classList.add('hidden');
-      }, 300);
+      modalEl.classList.add('hidden');
+      const mod = modulesData[currentModuleIndex];
+      const page = mod && mod.pages && mod.pages[currentIndex];
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (page && page.isNoticeboard) {
+        if (noticeboardView) noticeboardView.classList.remove('hidden');
+        if (cardView) cardView.classList.add('hidden');
+      } else {
+        if (cardView) cardView.classList.remove('hidden');
+        if (noticeboardView) noticeboardView.classList.add('hidden');
+      }
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     };
 
     window.setDrawerTrack = function(trackKey) {
@@ -3571,25 +3473,28 @@
     function switchModalTab(tabKey) {
       modalState.tab = tabKey;
       const theme = modulesData[modalState.modNum - 1] || {};
-      const activeColor = theme.accent || '#d97706';
+      const activeColor = theme.accent || '#009FE3';
       const tabBtns = document.querySelectorAll('.modal-tab-btn');
       tabBtns.forEach(btn => {
         const isSelected = btn.getAttribute('data-tab') === tabKey;
+        btn.style.backgroundColor = 'transparent';
         if (isSelected) {
-          btn.style.backgroundColor = activeColor;
-          btn.classList.add('text-white', 'shadow-xs', 'font-bold');
-          btn.classList.remove('text-slate-200', 'text-white/80', 'hover:bg-white/10', 'bg-white/25');
+          btn.style.borderBottomColor = activeColor;
+          btn.classList.add('text-slate-900', 'font-semibold');
+          btn.classList.remove('text-slate-500', 'hover:text-slate-900', 'font-medium', 'border-transparent');
           if (btn.scrollIntoView) {
             btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
           }
         } else {
-          btn.style.backgroundColor = 'transparent';
-          btn.classList.remove('text-white', 'shadow-xs', 'font-bold', 'bg-white/25');
-          btn.classList.add('text-slate-200', 'hover:bg-white/10');
+          btn.style.borderBottomColor = 'transparent';
+          btn.classList.remove('text-slate-900', 'font-semibold');
+          btn.classList.add('text-slate-500', 'hover:text-slate-900', 'font-medium', 'border-transparent');
         }
       });
 
       renderModalBody();
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     }
 
     function getActiveModalCourseData() {
@@ -4972,33 +4877,9 @@
       const primaryColor = (theme && theme.primary) || "#1d4ed8";
 
       return `
-          <!-- Session Platform Guide & Pedagogical Roadmap -->
+          <!-- Session Briefing & Pedagogical Roadmap -->
           <div class="space-y-3">
-            <!-- 1. Compact Platform Usage Bar -->
-            <div class="bg-slate-900 text-white rounded-none p-3 sm:p-3.5 border border-slate-800">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-                <div class="flex items-center gap-2 shrink-0">
-                  
-                  <span class="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">How to Use This Platform:</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-[11px] text-slate-300 w-full md:w-auto">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-blue-400 font-bold">In-Class:</span>
-                    <span>Live digital worksheet &amp; pair speaking</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-indigo-400 font-bold">Offline / Paper:</span>
-                    <span>Downloadable 7-page PDF (top right)</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-amber-400 font-bold">Self-Study:</span>
-                    <span>Vocabulary &amp; Additional Materials tabs</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2. Session Context & Pedagogical Roadmap Grid -->
+            <!-- Session Context & Pedagogical Roadmap Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
               <!-- Left: Operational Context & Spoken Goals -->
               <div class="lg:col-span-7 bg-white border border-slate-200 rounded-none p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
@@ -5263,29 +5144,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 1 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Introduction &amp; Aviation Survey</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Commercial Aviation Dynamics</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Introduction & Aviation Survey'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Commercial Aviation Dilemmas, Passenger Disruption & Regulatory Modals'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m1card1.jpg'}" alt="${hero.title || 'Introduction & Aviation Survey'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m1card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Commercial Aviation Dynamics</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Introduction & Aviation Survey'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Commercial Aviation Dilemmas, Passenger Disruption & Regulatory Modals'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m1card1.jpg'}" alt="${hero.title || 'Introduction & Aviation Survey'}" onerror="this.onerror=null;this.src='images/aas_m1card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -5766,29 +5638,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 1 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Passenger Journey &amp; Airfield Movement</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Terminal Architecture &amp; Aerodrome Markings</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Passenger Journey & Airfield Movement'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Terminal Facilitation, Spatial Prepositions & Airside Guidance Systems'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m1card2.jpg'}" alt="${hero.title || 'Passenger Journey & Airfield Movement'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m1card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Terminal Architecture &amp; Aerodrome Markings</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Passenger Journey & Airfield Movement'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Terminal Facilitation, Spatial Prepositions & Airside Guidance Systems'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m1card2.jpg'}" alt="${hero.title || 'Passenger Journey & Airfield Movement'}" onerror="this.onerror=null;this.src='images/aas_m1card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -6208,30 +6071,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">Technical English (AT) • Module 1 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Ground Operations &amp; Turnaround Management</h3>
-            </div>
-            <a href="docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Apron Servicing Envelope • Critical Path</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Ground Operations &amp; Turnaround Management'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Coordinating critical ground handling operations in a 35 to 45-minute servicing window.'}</p>
+                <a href="docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/turnaround_apron.jpg'}" alt="${hero.title || 'Apron Turnaround'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m1card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Apron Servicing Envelope • Critical Path</span>
-                <h2 class="text-base sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Ground Operations &amp; Turnaround Management'}</h2>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 max-w-2xl">${hero.subtitle || 'Coordinating critical ground handling operations in a 35 to 45-minute servicing window.'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/turnaround_apron.jpg'}" alt="${hero.title || 'Apron Turnaround'}" onerror="this.onerror=null;this.src='images/aas_m1card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -6746,30 +6600,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Official PDF Action Bar (Zero Print-to-Teach / 100% Digital Download) -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">Technical English (AT) • Module 1 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Jobs in Aviation: Roles, Responsibilities &amp; Operational Interfaces</h3>
-            </div>
-            <a href="docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Aviation Roles &amp; Operational Interfaces</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Jobs in Aviation: Roles, Responsibilities &amp; Operational Interfaces'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Landside, Airside, Flight Crew, Air Traffic Services &amp; Civil Aviation Corps (TSEEAC).'}</p>
+                <a href="docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m1card4.jpg'}" alt="${hero.title || 'Jobs in Aviation'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m1card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Aviation Roles &amp; Operational Interfaces</span>
-                <h2 class="text-base sm:text-xl font-bold text-white mt-0.5">${hero.title || 'Jobs in Aviation: Roles, Responsibilities &amp; Operational Interfaces'}</h2>
-                <p class="text-xs text-white/90 mt-1 max-w-2xl">${hero.subtitle || 'Landside, Airside, Flight Crew, Air Traffic Services &amp; Civil Aviation Corps (TSEEAC).'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m1card4.jpg'}" alt="${hero.title || 'Jobs in Aviation'}" onerror="this.onerror=null;this.src='images/ag_m1card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
           </div>
@@ -7680,29 +7525,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 1 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Introduction &amp; Travel Anecdotes</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Travel & Transport'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Introduction & Travel Anecdotes'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Travel Stories, Flight Disruptions & Sustainable Mobility'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m1card1.jpg'}" alt="${ov.title || 'Introduction & Travel Anecdotes'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m1card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Travel & Transport'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Introduction & Travel Anecdotes'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Travel Stories, Flight Disruptions & Sustainable Mobility'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m1card1.jpg'}" alt="${ov.title || 'Introduction & Travel Anecdotes'}" onerror="this.onerror=null;this.src='images/ag_m1card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -8074,29 +7910,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 1 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Evolution of Transport &amp; Sustainable Mobility</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Transport Evolution & Green Mobility'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Evolution of Transport & Sustainable Mobility'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Modal Shift, High-Speed Rail & Lower Carbon Journeys'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m1card2.jpg'}" alt="${ov.title || 'Evolution of Transport'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m1card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Transport Evolution & Green Mobility'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Evolution of Transport & Sustainable Mobility'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Modal Shift, High-Speed Rail & Lower Carbon Journeys'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m1card2.jpg'}" alt="${ov.title || 'Evolution of Transport'}" onerror="this.onerror=null;this.src='images/ag_m1card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -8432,30 +8259,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 1 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Overtourism &amp; Tourism Policy</h3>
-            </div>
-            <a href="docs/GSEA_S1_M1_AG_S3_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Managing Tourism & City Life'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Overtourism & Tourism Policy'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Managing Visitor Numbers, Protecting Local Life & City Regulations'}</p>
+                <a href="docs/GSEA_S1_M1_AG_S3_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m1card3.jpg'}" alt="${ov.title || 'Overtourism'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m1card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Managing Tourism & City Life'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Overtourism & Tourism Policy'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Managing Visitor Numbers, Protecting Local Life & City Regulations'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m1card3.jpg'}" alt="${ov.title || 'Overtourism'}" onerror="this.onerror=null;this.src='images/ag_m1card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -8913,30 +8731,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Official PDF Action Bar (Zero Print-to-Teach / 100% Digital Download) -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 1 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Ecotourism &amp; Sustainable Destination Design</h3>
-            </div>
-            <a href="docs/GSEA_S1_M1_AG_S4_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Ecotourism & Sustainable Destination Design'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Ecotourism & Sustainable Destination Design'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Responsible Travel, Fragile Ecosystems, Genuine Green Projects & Community Benefits'}</p>
+                <a href="docs/GSEA_S1_M1_AG_S4_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m1card4.jpg'}" alt="${ov.title || 'Ecotourism & Sustainable Destination Design'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m1card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Ecotourism & Sustainable Destination Design'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Ecotourism & Sustainable Destination Design'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Responsible Travel, Fragile Ecosystems, Genuine Green Projects & Community Benefits'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m1card4.jpg'}" alt="${ov.title || 'Ecotourism & Sustainable Destination Design'}" onerror="this.onerror=null;this.src='images/ag_m1card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -9335,30 +9144,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Action Bar with Official 7-Page PDF Link -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Extreme Weather & Atmospheric Hazards'}</h3>
-            </div>
-            <a href="docs/GSEA_S1_M2_AG_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session 01 • Communicative General English'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Extreme Weather & Atmospheric Hazards'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Climate Change, Extreme Weather & Community Resilience'}</p>
+                <a href="docs/GSEA_S1_M2_AG_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card1.jpg'}" alt="${ov.title || 'Extreme Weather'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session 01 • Communicative General English'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Extreme Weather & Atmospheric Hazards'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Climate Change, Extreme Weather & Community Resilience'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card1.jpg'}" alt="${ov.title || 'Extreme Weather'}" onerror="this.onerror=null;this.src='images/ag_m2card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -9702,30 +9502,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Action Bar with Official 7-Page PDF Link -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Sustainable Cities & Low-Emission Mobility'}</h3>
-            </div>
-            <a href="docs/GSEA_S1_M2_AG_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session 02 • Communicative General English'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Sustainable Cities & Low-Emission Mobility'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Urban Living, Green Neighborhoods, The 15-Minute City & Car-Free Center Debate'}</p>
+                <a href="docs/GSEA_S1_M2_AG_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card2.jpg'}" alt="${ov.title || 'Sustainable Cities'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session 02 • Communicative General English'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Sustainable Cities & Low-Emission Mobility'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Urban Living, Green Neighborhoods, The 15-Minute City & Car-Free Center Debate'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card2.jpg'}" alt="${ov.title || 'Sustainable Cities'}" onerror="this.onerror=null;this.src='images/ag_m2card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -10062,29 +9853,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Building & Defending Environmental Arguments'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Environmental Argumentation & Policy'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Building & Defending Environmental Arguments'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Structuring Arguments, Linking Words, Polite Disagreement & Policy Debates'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card3.jpg'}" alt="${ov.title || 'Building Arguments'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Environmental Argumentation & Policy'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Building & Defending Environmental Arguments'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Structuring Arguments, Linking Words, Polite Disagreement & Policy Debates'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card3.jpg'}" alt="${ov.title || 'Building Arguments'}" onerror="this.onerror=null;this.src='images/ag_m2card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -10355,29 +10137,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 2 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Biodiversity in Urban Areas & Transport Hubs'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Biodiversity & Ecological Infrastructure'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Biodiversity in Urban Areas & Transport Hubs'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Nature-Based Solutions, Constructed Wetlands, Ecological Corridors & Wildlife Hazard Mitigation'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m2card4.jpg'}" alt="${ov.title || 'Biodiversity'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m2card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Biodiversity & Ecological Infrastructure'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Biodiversity in Urban Areas & Transport Hubs'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Nature-Based Solutions, Constructed Wetlands, Ecological Corridors & Wildlife Hazard Mitigation'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m2card4.jpg'}" alt="${ov.title || 'Biodiversity'}" onerror="this.onerror=null;this.src='images/ag_m2card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -10682,29 +10455,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Everyday AI & Workplace Automation'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Artificial Intelligence & Machine Learning'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Everyday AI & Workplace Automation'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Machine Learning, Predictive Analytics, Autonomous Systems & Human-in-the-Loop'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card1.jpg'}" alt="${ov.title || 'Everyday AI & Workplace Automation'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Artificial Intelligence & Machine Learning'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Everyday AI & Workplace Automation'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Machine Learning, Predictive Analytics, Autonomous Systems & Human-in-the-Loop'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card1.jpg'}" alt="${ov.title || 'Everyday AI & Workplace Automation'}" onerror="this.onerror=null;this.src='images/ag_m3card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -10985,29 +10749,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Future Mobility & Clean Energy Transport'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Clean Propulsion & Future Mobility'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Future Mobility & Clean Energy Transport'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Hydrogen Propulsion, Battery-Electric Aviation, Urban Air Mobility & Multi-Modal Corridors'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card2.jpg'}" alt="${ov.title || 'Future Mobility & Clean Energy Transport'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Clean Propulsion & Future Mobility'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Future Mobility & Clean Energy Transport'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Hydrogen Propulsion, Battery-Electric Aviation, Urban Air Mobility & Multi-Modal Corridors'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card2.jpg'}" alt="${ov.title || 'Future Mobility & Clean Energy Transport'}" onerror="this.onerror=null;this.src='images/ag_m3card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -11288,29 +11043,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Technology Ethics & Automated Decisions in AI'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Technology Ethics & Algorithmic Accountability'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Technology Ethics & Automated Decisions in AI'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Algorithmic Fairness, Explainable AI (XAI), Digital Surveillance & Tech Governance'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card3.jpg'}" alt="${ov.title || 'Technology Ethics & Automated Decisions in AI'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Technology Ethics & Algorithmic Accountability'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Technology Ethics & Automated Decisions in AI'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Algorithmic Fairness, Explainable AI (XAI), Digital Surveillance & Tech Governance'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card3.jpg'}" alt="${ov.title || 'Technology Ethics & Automated Decisions in AI'}" onerror="this.onerror=null;this.src='images/ag_m3card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -11591,29 +11337,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">General English (AG) • Module 3 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Session Overview Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Biometrics & Digital Identity'}</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Contactless E-Gates, IATA One ID, Cybersecurity & Biometric Data Sovereignty'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Session Overview Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${ov.image || 'images/ag_m3card4.jpg'}" alt="${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/ag_m3card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-blue-300 uppercase tracking-wider">${ov.badge || 'Session Overview • Biometrics & Digital Identity'}</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${ov.subtitle || 'Contactless E-Gates, IATA One ID, Cybersecurity & Biometric Data Sovereignty'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${ov.image || 'images/ag_m3card4.jpg'}" alt="${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}" onerror="this.onerror=null;this.src='images/ag_m3card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -11905,30 +11642,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Canonical Action Bar (Rule 1.T) -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 2 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Aerodynamics &amp; Flight Principles</h3>
-            </div>
-            <a href="docs/GSEA_S1_M2_AT_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">FLIGHT PHYSICS &amp; AERODYNAMIC CONTROLS</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Aerodynamics &amp; Flight Principles'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'The Four Forces of Flight, The Three Axes &amp; Aerodynamic Control Surfaces'}</p>
+                <a href="docs/GSEA_S1_M2_AT_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m2card1.jpg'}" alt="${hero.title || 'Aerodynamics & Flight Principles'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m2card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider">FLIGHT PHYSICS &amp; AERODYNAMIC CONTROLS</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Aerodynamics &amp; Flight Principles'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'The Four Forces of Flight, The Three Axes &amp; Aerodynamic Control Surfaces'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m2card1.jpg'}" alt="${hero.title || 'Aerodynamics & Flight Principles'}" onerror="this.onerror=null;this.src='images/aas_m2card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -12381,30 +12109,21 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Canonical Action Bar (Rule 1.T) -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 2 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Aircraft Anatomy: Structure &amp; Systems'}</h3>
-            </div>
-            <a href="docs/GSEA_S1_M2_AT_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 border border-blue-700 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">AIRFRAME STRUCTURES &amp; SYSTEMS ANATOMY</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Aircraft Anatomy: Structure &amp; Systems'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'External Airframe Components, Flight Deck Controls &amp; Pre-Flight Walkaround Inspections'}</p>
+                <a href="docs/GSEA_S1_M2_AT_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Lesson Worksheet (PDF)</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m2card2.jpg'}" alt="${hero.title || 'Aircraft Anatomy'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m2card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider">AIRFRAME STRUCTURES &amp; SYSTEMS ANATOMY</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Aircraft Anatomy: Structure &amp; Systems'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'External Airframe Components, Flight Deck Controls &amp; Pre-Flight Walkaround Inspections'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m2card2.jpg'}" alt="${hero.title || 'Aircraft Anatomy'}" onerror="this.onerror=null;this.src='images/aas_m2card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -13522,29 +13241,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 2 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Commercial Aircraft &amp; Airlines</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Commercial Aircraft Types &amp; Fleet Strategy</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Commercial Aircraft &amp; Airlines'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Commercial Aircraft Types, Aerospace Manufacturers &amp; Airline Business Models'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m2card3.jpg'}" alt="Commercial Aircraft & Airlines" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m2card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Commercial Aircraft Types &amp; Fleet Strategy</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Commercial Aircraft &amp; Airlines'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Commercial Aircraft Types, Aerospace Manufacturers &amp; Airline Business Models'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m2card3.jpg'}" alt="Commercial Aircraft & Airlines" onerror="this.onerror=null;this.src='images/aas_m2card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -13784,29 +13494,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 2 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">Significant Aviation Accidents &amp; Aircraft Types</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Accident Investigation &amp; Safety Revolution</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Significant Aviation Accidents &amp; Aircraft Types'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Landmark Air Accidents, Technical Causal Analysis &amp; The Evolution of Flight Safety'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m2card4.jpg'}" alt="Aviation Accidents & Aircraft Types" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m2card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Accident Investigation &amp; Safety Revolution</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Significant Aviation Accidents &amp; Aircraft Types'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Landmark Air Accidents, Technical Causal Analysis &amp; The Evolution of Flight Safety'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m2card4.jpg'}" alt="Aviation Accidents & Aircraft Types" onerror="this.onerror=null;this.src='images/aas_m2card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -14240,29 +13941,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Health, Medical Emergencies & Human Factors in Aviation'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Aeronautical Physiology &amp; Operational Safety</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Health, Medical Emergencies &amp; Human Factors'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Common In-Flight Conditions, Crew Fatigue, Circadian Low, Hypoxia &amp; Medical Diversions'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card1.jpg'}" alt="${hero.title || 'Aviation Health & Human Factors'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-red-300 uppercase tracking-wider">Aeronautical Physiology &amp; Operational Safety</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Health, Medical Emergencies &amp; Human Factors'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Common In-Flight Conditions, Crew Fatigue, Circadian Low, Hypoxia &amp; Medical Diversions'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card1.jpg'}" alt="${hero.title || 'Aviation Health & Human Factors'}" onerror="this.onerror=null;this.src='images/aas_m3card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -14613,29 +14305,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Meteorology & Severe Weather Impacts on Aviation Operations'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Atmospheric Dynamics &amp; Flight Hazards</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Meteorology &amp; Severe Weather Impacts'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Convective Hazards, Microbursts, Clear Air Turbulence, Decoding METAR/TAF &amp; Case Studies'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card2.jpg'}" alt="${hero.title || 'Meteorology & Severe Weather'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Atmospheric Dynamics &amp; Flight Hazards</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Meteorology &amp; Severe Weather Impacts'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Convective Hazards, Microbursts, Clear Air Turbulence, Decoding METAR/TAF &amp; Case Studies'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card2.jpg'}" alt="${hero.title || 'Meteorology & Severe Weather'}" onerror="this.onerror=null;this.src='images/aas_m3card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -14941,29 +14624,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Aviation Safety vs. Security: Airport Protection & Aircraft Inspections'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Annex 19 Safety Management &bull; Annex 17 Security</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Aviation Safety vs. Security'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Literal &amp; Operational Distinction, Airport Screening Layers, Aircraft Walkaround &amp; Threat Management'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card3.jpg'}" alt="${hero.title || 'Safety vs Security'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Annex 19 Safety Management &bull; Annex 17 Security</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Aviation Safety vs. Security'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Literal &amp; Operational Distinction, Airport Screening Layers, Aircraft Walkaround &amp; Threat Management'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card3.jpg'}" alt="${hero.title || 'Safety vs Security'}" onerror="this.onerror=null;this.src='images/aas_m3card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -15253,29 +14927,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Global Semester Review & 3-Team Aviation Grand Prix Quiz'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Semester 1 Grand Prix Tournament &bull; 3-Team Battle</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Global Semester Review &amp; 3-Team Grand Prix'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Competitive 3-Team Grand Prix Tournament Synthesizing Modules 1, 2, and 3 &amp; FE3 Masterclass'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card4.jpg'}" alt="${hero.title || 'Aviation Grand Prix'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Semester 1 Grand Prix Tournament &bull; 3-Team Battle</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Global Semester Review &amp; 3-Team Grand Prix'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Competitive 3-Team Grand Prix Tournament Synthesizing Modules 1, 2, and 3 &amp; FE3 Masterclass'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card4.jpg'}" alt="${hero.title || 'Aviation Grand Prix'}" onerror="this.onerror=null;this.src='images/aas_m3card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">

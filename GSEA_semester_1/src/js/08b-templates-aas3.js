@@ -61,29 +61,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 1</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Health, Medical Emergencies & Human Factors in Aviation'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Aeronautical Physiology &amp; Operational Safety</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Health, Medical Emergencies &amp; Human Factors'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Common In-Flight Conditions, Crew Fatigue, Circadian Low, Hypoxia &amp; Medical Diversions'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card1.jpg'}" alt="${hero.title || 'Aviation Health & Human Factors'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card1.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-red-300 uppercase tracking-wider">Aeronautical Physiology &amp; Operational Safety</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Health, Medical Emergencies &amp; Human Factors'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Common In-Flight Conditions, Crew Fatigue, Circadian Low, Hypoxia &amp; Medical Diversions'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card1.jpg'}" alt="${hero.title || 'Aviation Health & Human Factors'}" onerror="this.onerror=null;this.src='images/aas_m3card1.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -434,29 +425,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 2</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Meteorology & Severe Weather Impacts on Aviation Operations'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Atmospheric Dynamics &amp; Flight Hazards</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Meteorology &amp; Severe Weather Impacts'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Convective Hazards, Microbursts, Clear Air Turbulence, Decoding METAR/TAF &amp; Case Studies'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card2.jpg'}" alt="${hero.title || 'Meteorology & Severe Weather'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card2.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Atmospheric Dynamics &amp; Flight Hazards</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Meteorology &amp; Severe Weather Impacts'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Convective Hazards, Microbursts, Clear Air Turbulence, Decoding METAR/TAF &amp; Case Studies'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card2.jpg'}" alt="${hero.title || 'Meteorology & Severe Weather'}" onerror="this.onerror=null;this.src='images/aas_m3card2.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -762,29 +744,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 3</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Aviation Safety vs. Security: Airport Protection & Aircraft Inspections'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Annex 19 Safety Management &bull; Annex 17 Security</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Aviation Safety vs. Security'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Literal &amp; Operational Distinction, Airport Screening Layers, Aircraft Walkaround &amp; Threat Management'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card3.jpg'}" alt="${hero.title || 'Safety vs Security'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card3.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider">Annex 19 Safety Management &bull; Annex 17 Security</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Aviation Safety vs. Security'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Literal &amp; Operational Distinction, Airport Screening Layers, Aircraft Walkaround &amp; Threat Management'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card3.jpg'}" alt="${hero.title || 'Safety vs Security'}" onerror="this.onerror=null;this.src='images/aas_m3card3.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
@@ -1074,29 +1047,20 @@
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
-          <!-- Printable Action Bar -->
-          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-none">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">DIGITAL WORKSHEET</span>
-                <span class="text-xs font-bold text-slate-700">AT Module 3 • Session 4</span>
-              </div>
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${hero.title || 'Global Semester Review & 3-Team Aviation Grand Prix Quiz'}</h3>
-            </div>
-            <button type="button" onclick="window.printLessonContent()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-none text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all cursor-pointer shrink-0">
+          <!-- Hero Banner & Context -->
+          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
+              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+                <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Semester 1 Grand Prix Tournament &bull; 3-Team Battle</span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Global Semester Review &amp; 3-Team Grand Prix'}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Competitive 3-Team Grand Prix Tournament Synthesizing Modules 1, 2, and 3 &amp; FE3 Masterclass'}</p>
+                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
               <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print / Save Lesson PDF</span>
             </button>
-          </div>
-
-          <!-- Hero Banner & Context -->
-          <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="relative bg-slate-900">
-              <img src="${hero.image || 'images/aas_m3card4.jpg'}" alt="${hero.title || 'Aviation Grand Prix'}" class="w-full h-48 sm:h-64 object-cover" onerror="this.onerror=null;this.src='images/aas_m3card4.jpg'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex flex-col justify-end p-4 sm:p-5">
-                <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">Semester 1 Grand Prix Tournament &bull; 3-Team Battle</span>
-                <h3 class="text-lg sm:text-2xl font-bold text-white mt-0.5">${hero.title || 'Global Semester Review &amp; 3-Team Grand Prix'}</h3>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">${hero.subtitle || 'Competitive 3-Team Grand Prix Tournament Synthesizing Modules 1, 2, and 3 &amp; FE3 Masterclass'}</p>
+              </div>
+              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
+                <img src="${hero.image || 'images/aas_m3card4.jpg'}" alt="${hero.title || 'Aviation Grand Prix'}" onerror="this.onerror=null;this.src='images/aas_m3card4.jpg'" class="w-full h-full object-cover block">
               </div>
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">

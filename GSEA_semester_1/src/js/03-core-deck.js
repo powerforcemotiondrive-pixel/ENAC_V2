@@ -870,6 +870,19 @@
       currentIndex = idx;
       const page = pages[currentIndex];
 
+      // Close any open inline workspace (resource or portfolio) when navigating via sidebar
+      const resModal = document.getElementById('deck-resource-modal');
+      if (resModal && !resModal.classList.contains('hidden')) {
+        resModal.classList.add('hidden');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+      const portModal = document.getElementById('deck-portfolio-modal');
+      if (portModal && !portModal.classList.contains('hidden')) {
+        portModal.classList.add('hidden');
+      }
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
+
       const noticeboardView = document.getElementById('deck-noticeboard-view');
       const cardView = document.getElementById('deck-card-view');
 
@@ -1669,27 +1682,15 @@
       modalState.toeicSelected = null;
       modalState.standaloneUrl = standaloneUrl || '#';
 
-      // Close portfolio drawer if open
+      // Hide portfolio workspace if open
       const portModal = document.getElementById('deck-portfolio-modal');
       if (portModal && !portModal.classList.contains('hidden')) {
-        closePortfolioDrawer();
+        portModal.classList.add('hidden');
       }
 
       const modalEl = document.getElementById('deck-resource-modal');
-      const backdropEl = document.getElementById('resource-modal-backdrop');
-      const drawerEl = document.getElementById('deck-modal-drawer');
-      const headerEl = document.getElementById('modal-header');
       const tagEl = document.getElementById('modal-tag');
       const ddrsTabBtn = document.getElementById('modal-tab-ddrs');
-
-      const theme = (modulesData && modulesData[modalState.modNum - 1]) || (modulesData && modulesData[0]) || { primary: '#1e293b', primaryDark: '#0f172a', accent: '#d97706' };
-      headerEl.style.backgroundColor = theme.primary;
-      headerEl.style.borderColor = theme.primaryDark;
-      if (tagEl && theme.accent) {
-        tagEl.style.borderColor = theme.accent + "55";
-        tagEl.style.backgroundColor = theme.accent + "22";
-        tagEl.style.color = "#ffffff";
-      }
 
       const progConfig = PROGRAMS_CONFIG[modalState.program] || PROGRAMS_CONFIG.ag;
       const isObjectivesSession = tabKey === 'student_guide' || tabKey.startsWith('sem_obj_') || tabKey === 'portfolio_summary' || (modalState.sessionNum === 8 && tabKey === 'fe_prep') || modalState.tab === 'student_guide' || modalState.tab.startsWith('sem_obj_') || modalState.tab === 'portfolio_summary' || (modalState.sessionNum === 8 && modalState.tab === 'fe_prep');
@@ -1885,31 +1886,39 @@
         tagEl.textContent = `${progConfig.code} Module ${modalState.modNum} • Session ${modalState.sessionNum}`;
       }
 
-      modalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      void modalEl.offsetWidth; // trigger reflow
-      backdropEl.classList.remove('opacity-0');
-      backdropEl.classList.add('opacity-100');
-      drawerEl.classList.remove('translate-x-full');
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (noticeboardView) noticeboardView.classList.add('hidden');
+      if (cardView) cardView.classList.add('hidden');
+      if (modalEl) modalEl.classList.remove('hidden');
+
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
 
       switchModalTab(modalState.tab);
     }
 
     function closeModalDrawer() {
       const modalEl = document.getElementById('deck-resource-modal');
-      const backdropEl = document.getElementById('resource-modal-backdrop');
-      const drawerEl = document.getElementById('deck-modal-drawer');
       if (!modalEl || modalEl.classList.contains('hidden')) return;
 
-      backdropEl.classList.remove('opacity-100');
-      backdropEl.classList.add('opacity-0');
-      drawerEl.classList.add('translate-x-full');
-      document.body.style.overflow = '';
+      modalEl.classList.add('hidden');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      setTimeout(() => {
-        modalEl.classList.add('hidden');
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      }, 300);
+      const mod = modulesData[currentModuleIndex];
+      const page = mod && mod.pages && mod.pages[currentIndex];
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (page && page.isNoticeboard) {
+        if (noticeboardView) noticeboardView.classList.remove('hidden');
+        if (cardView) cardView.classList.add('hidden');
+      } else {
+        if (cardView) cardView.classList.remove('hidden');
+        if (noticeboardView) noticeboardView.classList.add('hidden');
+      }
+
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     }
 
     function toggleDeckFullScreen() {
@@ -1972,46 +1981,21 @@
     window.syncPortfolioDrawerHeader = function(trackKey) {
       const activeTrack = trackKey || 'ag';
       const isAg = (activeTrack === 'ag');
-      const iconBox = document.getElementById('portfolio-drawer-icon');
-      const iconAg = document.getElementById('portfolio-drawer-icon-ag');
-      const iconAas = document.getElementById('portfolio-drawer-icon-aas');
       const titleEl = document.getElementById('portfolio-drawer-title');
       const subtitleEl = document.getElementById('portfolio-drawer-subtitle');
       const drawerBtnAg = document.getElementById('drawer-tab-btn-ag');
       const drawerBtnAas = document.getElementById('drawer-tab-btn-aas');
 
-      const drawerFooterBadge = document.getElementById('drawer-footer-track-badge');
-      const drawerFooterTitle = document.getElementById('drawer-footer-course-title');
-      const drawerFooterVersion = document.getElementById('drawer-footer-version-badge');
-
       if (isAg) {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
-        if (iconAg) iconAg.classList.remove("hidden");
-        if (iconAas) iconAas.classList.add("hidden");
-        if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AG";
-        if (subtitleEl) subtitleEl.innerText = "General English (LV101E) • Formative Learning Portfolio & Self-Evaluation Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerFooterBadge) {
-          drawerFooterBadge.innerText = "AG • LV101E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
-        }
-        if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 General English (AG)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (titleEl) titleEl.innerText = "GSEA Semester 1 AG";
+        if (subtitleEl) subtitleEl.innerText = "General English (LV101E)";
+        if (drawerBtnAg) drawerBtnAg.className = "pb-1 border-b-2 border-[#009FE3] text-xs font-mono font-semibold text-slate-900 transition-colors cursor-pointer";
+        if (drawerBtnAas) drawerBtnAas.className = "pb-1 border-b-2 border-transparent text-xs font-mono font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer";
       } else {
-        if (iconBox) iconBox.className = "w-8 h-8 rounded-none flex items-center justify-center shrink-0 text-white bg-[#009FE3]";
-        if (iconAg) iconAg.classList.add("hidden");
-        if (iconAas) iconAas.classList.remove("hidden");
-        if (titleEl) titleEl.innerText = "GSEA SEMESTER 1 AT";
-        if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E) • Formative Learning Portfolio & Technical Operations Log";
-        if (drawerBtnAg) drawerBtnAg.className = "px-2 py-1 rounded-none text-[11px] font-semibold transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10";
-        if (drawerBtnAas) drawerBtnAas.className = "px-2 py-1 rounded-none text-[11px] font-bold transition-all cursor-pointer text-white bg-[#009FE3]";
-        if (drawerFooterBadge) {
-          drawerFooterBadge.innerText = "AT • LV121E";
-          drawerFooterBadge.className = "px-2 py-0.5 rounded-none text-[10px] font-mono font-bold text-white bg-[#009FE3] shrink-0";
-        }
-        if (drawerFooterTitle) drawerFooterTitle.innerText = "GSEA Semester 1 Technical English (AT)";
-        if (drawerFooterVersion) drawerFooterVersion.className = "font-mono text-[#009FE3] font-bold bg-black/40 px-2 py-0.5 rounded-none border border-white/10 text-[10px] sm:text-xs";
+        if (titleEl) titleEl.innerText = "GSEA Semester 1 AT";
+        if (subtitleEl) subtitleEl.innerText = "Technical English (LV121E)";
+        if (drawerBtnAg) drawerBtnAg.className = "pb-1 border-b-2 border-transparent text-xs font-mono font-medium text-slate-500 hover:text-slate-900 transition-colors cursor-pointer";
+        if (drawerBtnAas) drawerBtnAas.className = "pb-1 border-b-2 border-[#009FE3] text-xs font-mono font-semibold text-slate-900 transition-colors cursor-pointer";
       }
     };
 
@@ -2020,22 +2004,21 @@
       const targetUrl = `portfolio.html?track=${activeTrack}&_v=2.0.1`;
 
       const modalEl = document.getElementById('deck-portfolio-modal');
-      const backdropEl = document.getElementById('portfolio-modal-backdrop');
-      const drawerEl = document.getElementById('deck-portfolio-drawer');
       const iframeEl = document.getElementById('portfolio-drawer-iframe');
+      if (!modalEl || !iframeEl) return;
 
-      if (!modalEl || !drawerEl || !iframeEl) return;
-
-      // Close session resource modal if open
+      // Hide resource workspace & card/noticeboard views
       const resModal = document.getElementById('deck-resource-modal');
       if (resModal && !resModal.classList.contains('hidden')) {
-        closeModalDrawer();
+        resModal.classList.add('hidden');
       }
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (noticeboardView) noticeboardView.classList.add('hidden');
+      if (cardView) cardView.classList.add('hidden');
 
-      // Update Header branding
       window.syncPortfolioDrawerHeader(activeTrack);
 
-      // Sync iframe content
       const loadedTrack = iframeEl.getAttribute('data-loaded-track');
       if (loadedTrack !== activeTrack || iframeEl.src === 'about:blank' || !iframeEl.src) {
         iframeEl.src = targetUrl;
@@ -2045,34 +2028,32 @@
           if (iframeEl.contentWindow && typeof iframeEl.contentWindow.switchTrack === 'function') {
             iframeEl.contentWindow.switchTrack(activeTrack, false);
           }
-        } catch (e) {
-          // ignore cross-frame errors
-        }
+        } catch (e) {}
       }
 
       modalEl.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      void modalEl.offsetWidth; // trigger reflow
-
-      backdropEl.classList.remove('opacity-0');
-      backdropEl.classList.add('opacity-100');
-      drawerEl.classList.remove('translate-x-full');
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     };
 
     window.closePortfolioDrawer = function() {
       const modalEl = document.getElementById('deck-portfolio-modal');
-      const backdropEl = document.getElementById('portfolio-modal-backdrop');
-      const drawerEl = document.getElementById('deck-portfolio-drawer');
       if (!modalEl || modalEl.classList.contains('hidden')) return;
 
-      backdropEl.classList.remove('opacity-100');
-      backdropEl.classList.add('opacity-0');
-      drawerEl.classList.add('translate-x-full');
-      document.body.style.overflow = '';
-
-      setTimeout(() => {
-        modalEl.classList.add('hidden');
-      }, 300);
+      modalEl.classList.add('hidden');
+      const mod = modulesData[currentModuleIndex];
+      const page = mod && mod.pages && mod.pages[currentIndex];
+      const noticeboardView = document.getElementById('deck-noticeboard-view');
+      const cardView = document.getElementById('deck-card-view');
+      if (page && page.isNoticeboard) {
+        if (noticeboardView) noticeboardView.classList.remove('hidden');
+        if (cardView) cardView.classList.add('hidden');
+      } else {
+        if (cardView) cardView.classList.remove('hidden');
+        if (noticeboardView) noticeboardView.classList.add('hidden');
+      }
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     };
 
     window.setDrawerTrack = function(trackKey) {
@@ -2100,25 +2081,28 @@
     function switchModalTab(tabKey) {
       modalState.tab = tabKey;
       const theme = modulesData[modalState.modNum - 1] || {};
-      const activeColor = theme.accent || '#d97706';
+      const activeColor = theme.accent || '#009FE3';
       const tabBtns = document.querySelectorAll('.modal-tab-btn');
       tabBtns.forEach(btn => {
         const isSelected = btn.getAttribute('data-tab') === tabKey;
+        btn.style.backgroundColor = 'transparent';
         if (isSelected) {
-          btn.style.backgroundColor = activeColor;
-          btn.classList.add('text-white', 'shadow-xs', 'font-bold');
-          btn.classList.remove('text-slate-200', 'text-white/80', 'hover:bg-white/10', 'bg-white/25');
+          btn.style.borderBottomColor = activeColor;
+          btn.classList.add('text-slate-900', 'font-semibold');
+          btn.classList.remove('text-slate-500', 'hover:text-slate-900', 'font-medium', 'border-transparent');
           if (btn.scrollIntoView) {
             btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
           }
         } else {
-          btn.style.backgroundColor = 'transparent';
-          btn.classList.remove('text-white', 'shadow-xs', 'font-bold', 'bg-white/25');
-          btn.classList.add('text-slate-200', 'hover:bg-white/10');
+          btn.style.borderBottomColor = 'transparent';
+          btn.classList.remove('text-slate-900', 'font-semibold');
+          btn.classList.add('text-slate-500', 'hover:text-slate-900', 'font-medium', 'border-transparent');
         }
       });
 
       renderModalBody();
+      const contentPanel = document.querySelector('.content-panel');
+      if (contentPanel) contentPanel.scrollTop = 0;
     }
 
     function getActiveModalCourseData() {
