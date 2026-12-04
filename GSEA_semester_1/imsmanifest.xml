@@ -98,6 +98,14 @@
       <file href="presentation.html"/>
       <!-- Compiled Tailwind CSS stylesheet -->
       <file href="output.css"/>
+      <!-- Bundled IBM Plex Webfonts -->
+      <file href="fonts/ibm-plex-sans-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-600-normal.woff2"/>
+      <file href="fonts/ibm-plex-sans-latin-700-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-400-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-500-normal.woff2"/>
+      <file href="fonts/ibm-plex-mono-latin-600-normal.woff2"/>
       
       <!-- Structured Course Data Architecture -->
       <file href="data/course-data.js"/>
