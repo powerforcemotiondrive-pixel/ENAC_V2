@@ -10,11 +10,9 @@
           <div class="bg-white border border-slate-200/90 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 30-Minute Oral Tutorial Slot • In Pairs
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fef3c7'}; border-color: ${theme.accent}30;">
-                Graded out of 20 Points • Contributes to Semester FE
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fef3c7'}; border-color: ${theme.accent}30;">Graded out of 20 Points • Contributes to Semester FE
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -219,11 +217,11 @@
             <h5 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Visual Supports Guidelines</h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-2.5 bg-emerald-50/50 border border-emerald-200 rounded-none text-slate-700">
-                <strong class="text-emerald-800 block mb-1">✅ DO:</strong>
+                <strong class="text-emerald-800 block mb-1"> DO:</strong>
                 Use 4–6 clean slides, official aerodrome charts, runway diagrams, and photos with short bullet cue points. Make eye contact!
               </div>
               <div class="p-2.5 bg-rose-50/50 border border-rose-200 rounded-none text-slate-700">
-                <strong class="text-rose-800 block mb-1">❌ DO NOT:</strong>
+                <strong class="text-rose-800 block mb-1"> DO NOT:</strong>
                 Never put full paragraphs on slides, and never read aloud from notes or screens. Reading directly is heavily penalized.
               </div>
             </div>
@@ -259,11 +257,9 @@
           <div class="bg-white border border-slate-200/90 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 30-Minute Oral Tutorial Slot • In Pairs
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fef3c7'}; border-color: ${theme.accent}30;">
-                Graded out of 20 Points • Continuous Assessment
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fef3c7'}; border-color: ${theme.accent}30;">Graded out of 20 Points • Continuous Assessment
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -482,11 +478,9 @@
           <div class="bg-gradient-to-r from-slate-50 to-teal-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 30-Minute Oral Tutorial Slot • In Pairs / Trios
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#ccfbf1'}; border-color: ${theme.accent}30;">
-                Graded out of 20 Points • Continuous Assessment (FE3)
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#ccfbf1'}; border-color: ${theme.accent}30;">Graded out of 20 Points • Continuous Assessment (FE3)
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -706,11 +700,9 @@
           <div class="bg-gradient-to-r from-slate-50 to-blue-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 30-Minute Oral Tutorial Slot • In Pairs
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#e0e7ff'}; border-color: ${theme.accent}30;">
-                Graded out of 20 Points • Continuous Assessment (FE3)
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#e0e7ff'}; border-color: ${theme.accent}30;">Graded out of 20 Points • Continuous Assessment (FE3)
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -775,7 +767,7 @@
                 <div>
                   <div class="flex items-center justify-between pb-1.5 border-b border-blue-200">
                     <span class="text-[10px] font-bold uppercase text-blue-700">Stage 4</span>
-                    <span class="px-2 py-0.5 rounded-none text-white font-mono text-[10px] font-bold bg-blue-700">20–26 min</span>
+                    <span class="px-2 py-0.5 rounded-none text-white font-mono text-[10px] font-bold bg-[#0284c7]">20–26 min</span>
                   </div>
                   <h5 class="text-xs font-bold text-slate-800 mt-2">Portfolio Check</h5>
                   <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">Show your Vocabulary Log with recorded Module 3 vocabulary and completed TOEIC error logs. Present honest self-critique.</p>
@@ -835,7 +827,7 @@
                 <div>
                   <div class="flex items-center justify-between mb-2">
                     <span class="px-2.5 py-0.5 rounded-none text-white text-[11px] font-bold tracking-wide" style="background-color: ${theme.primary};">OPTION B</span>
-                    <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-none border border-indigo-200">Non-Aviation Tech</span>
+                    <span class="text-[11px] font-bold text-[#0284c7] bg-sky-50 px-2 py-0.5 rounded-none border border-sky-200">Non-Aviation Tech</span>
                   </div>
                   <h5 class="text-sm sm:text-base font-bold text-slate-800">
                     Non-Aviation / Everyday Emerging Technology
@@ -1041,8 +1033,7 @@
           <div class="bg-gradient-to-r from-slate-50 to-blue-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Continuous Assessment Criteria</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">
-                Total: 20 Points • B2 CEFR Standard
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">Total: 20 Points • B2 CEFR Standard
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -1151,11 +1142,9 @@
           <div class="bg-gradient-to-r from-slate-50 to-emerald-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 30-Minute Oral Tutorial Slot • In Pairs
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#d1fae5'}; border-color: ${theme.accent}30;">
-                Graded out of 20 Points • Continuous Assessment (FE2)
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#d1fae5'}; border-color: ${theme.accent}30;">Graded out of 20 Points • Continuous Assessment (FE2)
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -1298,13 +1287,12 @@
             <!-- Explanatory Bridge Banner for the 4 Presentation Dimensions -->
             <div class="rounded-none border border-blue-200/90 bg-gradient-to-r from-blue-50/80 via-slate-50 to-blue-50/50 p-4">
               <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-none bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold text-sm">
-                  📐
+                <div class="w-8 h-8 rounded-none bg-[#009FE3] text-white flex items-center justify-center shrink-0 font-bold text-sm">
+                  
                 </div>
                 <div class="space-y-1">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase tracking-wider text-blue-900 bg-blue-100 border border-blue-200">
-                      Required Presentation Structure
+                    <span class="px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase tracking-wider text-blue-900 bg-blue-100 border border-blue-200">Required Presentation Structure
                     </span>
                     <h5 class="text-xs sm:text-sm font-semibold text-slate-900">
                       The 4 Pillars of Your Redesign Proposal
@@ -1426,14 +1414,12 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Executive Overview Card -->
-          <div class="bg-gradient-to-r from-slate-50 to-orange-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
+          <div class="bg-gradient-to-r from-slate-50 to-sky-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 30-Minute Oral Tutorial Slot • In Pairs
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fff7ed'}; border-color: ${theme.accent}30;">
-                Graded out of 20 Points • Contributes to Semester FE
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fff7ed'}; border-color: ${theme.accent}30;">Graded out of 20 Points • Contributes to Semester FE
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -1592,11 +1578,11 @@
             <h5 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Visual Supports Guidelines</h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-2.5 bg-emerald-50/50 border border-emerald-200 rounded-none text-slate-700">
-                <strong class="text-emerald-800 block mb-1">✅ DO:</strong>
+                <strong class="text-emerald-800 block mb-1"> DO:</strong>
                 Use 4–6 clean slides, an infographic, or itinerary map with photos and short cue bullet points. Make eye contact!
               </div>
               <div class="p-2.5 bg-rose-50/50 border border-rose-200 rounded-none text-slate-700">
-                <strong class="text-rose-800 block mb-1">❌ DO NOT:</strong>
+                <strong class="text-rose-800 block mb-1"> DO NOT:</strong>
                 Never put full paragraphs on slides, and never read aloud from notes or screens. Reading directly is penalized.
               </div>
             </div>
@@ -1932,7 +1918,7 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Overview Card -->
-          <div class="bg-gradient-to-r from-slate-50 to-orange-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
+          <div class="bg-gradient-to-r from-slate-50 to-sky-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Target Competencies • B2 CEFR Level</span>
             <h3 class="text-base sm:text-lg font-bold text-slate-800 mt-1">Formative Evaluation Objectives</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
@@ -2018,8 +2004,7 @@
           <div class="bg-white border border-slate-200/90 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Official Rubric • Technical English (AT)</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">
-                Total: 20 Points • B2 Standard
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">Total: 20 Points • B2 Standard
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -2111,8 +2096,7 @@
           <div class="bg-white border border-slate-200/90 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Official Rubric • Technical English (AT)</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">
-                Total: 20 Points • Continuous Assessment
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">Total: 20 Points • Continuous Assessment
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -2204,8 +2188,7 @@
           <div class="bg-gradient-to-r from-slate-50 to-teal-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Official Rubric • Technical English (AT)</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">
-                Total: 20 Points • Continuous Assessment
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">Total: 20 Points • Continuous Assessment
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -2297,8 +2280,7 @@
           <div class="bg-gradient-to-r from-slate-50 to-emerald-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Continuous Assessment Criteria</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">
-                Total: 20 Points • B2 CEFR Standard
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">Total: 20 Points • B2 CEFR Standard
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -2430,11 +2412,10 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Overview Card -->
-          <div class="bg-gradient-to-r from-slate-50 to-orange-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
+          <div class="bg-gradient-to-r from-slate-50 to-sky-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Official Rubric</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">
-                Total: 20 Points • B2 Standard
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none text-white font-mono" style="background-color: ${theme.primary};">Total: 20 Points • B2 Standard
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -2529,19 +2510,17 @@
         bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Executive Header Banner -->
-          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-none p-5 sm:p-6 border border-slate-700">
+          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-none p-5 sm:p-6 border border-slate-700">
             <div class="flex flex-wrap items-center justify-between gap-2.5 mb-2.5">
               <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide bg-amber-400 text-slate-900">
                   <span class="w-2 h-2 rounded-none bg-slate-900"></span>
                   FE1 Quick-Prep Cheat Sheet
                 </span>
-                <span class="px-2.5 py-0.5 rounded-none text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15">
-                  General English (AG • LV101E)
+                <span class="px-2.5 py-0.5 rounded-none text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15">General English (AG • LV101E)
                 </span>
               </div>
-              <span class="text-xs font-bold px-3 py-1 rounded-none bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                Evaluation: Friday 27 November 2026 (Week 48)
+              <span class="text-xs font-bold px-3 py-1 rounded-none bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Evaluation: Friday 27 November 2026 (Week 48)
               </span>
             </div>
             <h3 class="text-lg sm:text-xl font-bold tracking-tight text-white">
@@ -2596,7 +2575,7 @@
               <div class="p-3.5 bg-white border border-slate-200 rounded-none flex flex-col justify-between">
                 <div>
                   <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
-                    <span class="text-[10px] font-bold uppercase text-indigo-600">Rule 03</span>
+                    <span class="text-[10px] font-bold uppercase text-[#0284c7]">Rule 03</span>
                     
                   </div>
                   <h5 class="text-xs font-bold text-slate-900 mt-2">3-Minute Phone Rehearsal</h5>
@@ -2604,7 +2583,7 @@
                     Record a 3-minute mock conversation with your partner on your smartphone voice memo app. Listen back together to eliminate filler noises (<em>"euh"</em>, <em>"like"</em>) and check sentence completion.
                   </p>
                 </div>
-                <div class="mt-2.5 pt-2 border-t border-slate-100 text-[10px] text-indigo-600 font-semibold">Audio rehearsal builds fluency</div>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 text-[10px] text-[#0284c7] font-semibold">Audio rehearsal builds fluency</div>
               </div>
 
               <!-- Strategy 4 -->
@@ -2645,7 +2624,7 @@
                   When sharing personal travel glitches or delayed connections, use narrative past tenses to create vivid flow:
                 </p>
                 <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-none text-[11px] text-slate-700 space-y-1 font-mono">
-                  <div><strong class="text-indigo-600">1. Setting:</strong> "I was waiting on a tight 40-minute layover..."</div>
+                  <div><strong class="text-[#0284c7]">1. Setting:</strong> "I was waiting on a tight 40-minute layover..."</div>
                   <div><strong class="text-rose-600">2. Crisis:</strong> "Out of the blue, the boarding gate closed..."</div>
                   <div><strong class="text-emerald-600">3. Resolution:</strong> "To my relief, ground staff rebooked us on a high-speed train."</div>
                 </div>
@@ -2702,17 +2681,17 @@
               <div class="p-4 bg-white border border-slate-200 rounded-none space-y-3">
                 <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                   <div>
-                    <span class="text-[10px] font-bold uppercase text-indigo-600">Session 01 Focus</span>
+                    <span class="text-[10px] font-bold uppercase text-[#0284c7]">Session 01 Focus</span>
                     <h5 class="text-xs sm:text-sm font-bold text-slate-900">Anecdotes, Delays &amp; Transit</h5>
                   </div>
-                  <span class="px-2 py-0.5 rounded-none text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">5 High-Yield Terms</span>
+                  <span class="px-2 py-0.5 rounded-none text-[10px] font-bold bg-sky-50 text-[#0284c7] border border-sky-200">5 High-Yield Terms</span>
                 </div>
                 <div class="space-y-2 text-xs">
                   <div class="p-2.5 rounded-none border border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-all flex items-start justify-between gap-2">
                     <div>
                       <strong class="text-slate-900">Layover</strong> <span class="text-[10px] text-slate-400 font-mono">(n.)</span>
                       <p class="text-[11px] text-slate-600 mt-0.5">A scheduled stop between flights or transit legs.</p>
-                      <p class="text-[10px] text-indigo-700 mt-1 italic">"A tight 45-minute layover leaves zero margin for baggage glitches."</p>
+                      <p class="text-[10px] text-[#0284c7] mt-1 italic">"A tight 45-minute layover leaves zero margin for baggage glitches."</p>
                     </div>
                     <input type="checkbox" class="mt-1 rounded-none text-emerald-600 cursor-pointer" onclick="this.closest('div').classList.toggle('bg-emerald-50/60');">
                   </div>
@@ -2720,7 +2699,7 @@
                     <div>
                       <strong class="text-slate-900">Off the beaten track</strong> <span class="text-[10px] text-slate-400 font-mono">(idiom)</span>
                       <p class="text-[11px] text-slate-600 mt-0.5">In an isolated, authentic, or uncrowded destination.</p>
-                      <p class="text-[10px] text-indigo-700 mt-1 italic">"We preferred traveling off the beaten track to escape honey-pot crowds."</p>
+                      <p class="text-[10px] text-[#0284c7] mt-1 italic">"We preferred traveling off the beaten track to escape honey-pot crowds."</p>
                     </div>
                     <input type="checkbox" class="mt-1 rounded-none text-emerald-600 cursor-pointer" onclick="this.closest('div').classList.toggle('bg-emerald-50/60');">
                   </div>
@@ -2728,7 +2707,7 @@
                     <div>
                       <strong class="text-slate-900">Catch the travel bug</strong> <span class="text-[10px] text-slate-400 font-mono">(idiom)</span>
                       <p class="text-[11px] text-slate-600 mt-0.5">Develop an intense enthusiasm for exploring the world.</p>
-                      <p class="text-[10px] text-indigo-700 mt-1 italic">"I first caught the travel bug during an international youth exchange."</p>
+                      <p class="text-[10px] text-[#0284c7] mt-1 italic">"I first caught the travel bug during an international youth exchange."</p>
                     </div>
                     <input type="checkbox" class="mt-1 rounded-none text-emerald-600 cursor-pointer" onclick="this.closest('div').classList.toggle('bg-emerald-50/60');">
                   </div>
@@ -2736,7 +2715,7 @@
                     <div>
                       <strong class="text-slate-900">Travel glitch</strong> <span class="text-[10px] text-slate-400 font-mono">(n.)</span>
                       <p class="text-[11px] text-slate-600 mt-0.5">A minor, unexpected technical or logistical setback.</p>
-                      <p class="text-[10px] text-indigo-700 mt-1 italic">"Despite an initial baggage glitch, the rail connection ran on time."</p>
+                      <p class="text-[10px] text-[#0284c7] mt-1 italic">"Despite an initial baggage glitch, the rail connection ran on time."</p>
                     </div>
                     <input type="checkbox" class="mt-1 rounded-none text-emerald-600 cursor-pointer" onclick="this.closest('div').classList.toggle('bg-emerald-50/60');">
                   </div>
@@ -2744,7 +2723,7 @@
                     <div>
                       <strong class="text-slate-900">Out of the blue</strong> <span class="text-[10px] text-slate-400 font-mono">(idiom)</span>
                       <p class="text-[11px] text-slate-600 mt-0.5">Suddenly, unexpectedly, without any advance warning.</p>
-                      <p class="text-[10px] text-indigo-700 mt-1 italic">"Out of the blue, our gate was relocated to a distant satellite terminal."</p>
+                      <p class="text-[10px] text-[#0284c7] mt-1 italic">"Out of the blue, our gate was relocated to a distant satellite terminal."</p>
                     </div>
                     <input type="checkbox" class="mt-1 rounded-none text-emerald-600 cursor-pointer" onclick="this.closest('div').classList.toggle('bg-emerald-50/60');">
                   </div>
@@ -2925,12 +2904,10 @@
                   <span class="w-2 h-2 rounded-none bg-slate-900"></span>
                   FE1 Quick-Prep Cheat Sheet
                 </span>
-                <span class="px-2.5 py-0.5 rounded-none text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15">
-                  Technical English (AT • LV121E)
+                <span class="px-2.5 py-0.5 rounded-none text-[11px] font-bold bg-white/10 text-slate-200 border border-white/15">Technical English (AT • LV121E)
                 </span>
               </div>
-              <span class="text-xs font-bold px-3 py-1 rounded-none bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                Evaluation: Wednesday 25 November 2026 (Week 48)
+              <span class="text-xs font-bold px-3 py-1 rounded-none bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Evaluation: Wednesday 25 November 2026 (Week 48)
               </span>
             </div>
             <h3 class="text-lg sm:text-xl font-bold tracking-tight text-white">
@@ -3035,7 +3012,7 @@
                 </p>
                 <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-none text-[11px] text-slate-700 space-y-1 font-mono">
                   <div><strong class="text-sky-700">Landside:</strong> Public concourses, ticket counters, baggage drop, parking.</div>
-                  <div><strong class="text-indigo-700">Airside:</strong> Sterile zone beyond security: gates, apron, taxiways, runways. Access strictly controlled.</div>
+                  <div><strong class="text-[#0284c7]">Airside:</strong> Sterile zone beyond security: gates, apron, taxiways, runways. Access strictly controlled.</div>
                 </div>
               </div>
 
@@ -3051,7 +3028,7 @@
                 </p>
                 <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-none text-[11px] text-slate-700 space-y-1 font-mono">
                   <div><strong class="text-amber-700">1. On arrival:</strong> "Upon wheel chocking, the GPU supplies ground power."</div>
-                  <div><strong class="text-indigo-700">2. Servicing:</strong> "Simultaneously, belt loaders discharge bags while refueling proceeds."</div>
+                  <div><strong class="text-[#0284c7]">2. Servicing:</strong> "Simultaneously, belt loaders discharge bags while refueling proceeds."</div>
                   <div><strong class="text-emerald-700">3. Departure:</strong> "Prior to pushback, the TRC confirms zero FOD on the stand."</div>
                 </div>
               </div>
@@ -3307,9 +3284,8 @@
         // Module 2 or 3 roadmap state
         bodyEl.innerHTML = `
         <div class="space-y-6">
-          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-none p-6 sm:p-8 border border-slate-700 text-center">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide bg-amber-400 text-slate-900 mb-3">
-              Module ${modNum} FE Quick-Prep Milestone
+          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-none p-6 sm:p-8 border border-slate-700 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide bg-amber-400 text-slate-900 mb-3">Module ${modNum} FE Quick-Prep Milestone
             </span>
             <h3 class="text-lg sm:text-xl font-bold tracking-tight text-white">
               FE${modNum} Quick-Prep Cheat Sheet

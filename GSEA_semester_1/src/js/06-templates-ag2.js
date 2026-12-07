@@ -17,20 +17,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session 01 • Communicative General English'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Extreme Weather & Atmospheric Hazards'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Climate Change, Extreme Weather & Community Resilience'}</p>
-                <a href="docs/GSEA_S1_M2_AG_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Lesson Worksheet (PDF)</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m2card1.jpg'}" alt="${ov.title || 'Extreme Weather'}" onerror="this.onerror=null;this.src='images/ag_m2card1.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M2_AG_S1_Lesson_Worksheet.pdf')}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -51,7 +44,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Part 1: Warm-up & Personal Weather Stories -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 1</span>
@@ -91,7 +84,7 @@
           </div>
 
           <!-- Part 2: 4-Photo Visual Description & Debate Lab -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 2</span>
@@ -155,7 +148,7 @@
           </div>
 
           <!-- Part 3: Spoken Language Clinic -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 3</span>
@@ -208,7 +201,7 @@
           </div>
 
           <!-- Part 4: Small-Group Decision Task: The €50M Climate Action Plan -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 4</span>
@@ -270,13 +263,13 @@
           </div>
 
           <!-- Part 5: Interactive Spoken Game: Climate Buzzword Taboo -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 5</span>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900">${taboo.title || 'Interactive Spoken Game: Climate Buzzword Taboo'}</h4>
               </div>
-              <span class="text-[11px] font-semibold text-purple-600 font-bold uppercase tracking-wide">Lexical Agility</span>
+              <span class="text-[11px] font-semibold text-[#0284c7] font-bold uppercase tracking-wide">Lexical Agility</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${taboo.subtitle || 'Work in pairs. Describe the secret word to your partner WITHOUT saying the forbidden words. You have 45 seconds per card. Use circumlocution and synonyms!'}</p>
 
@@ -289,12 +282,12 @@
                 { word: "Resilience", ipa: "/rɪˈzɪliəns/", forbidden: ["strong", "bounce", "survive"] },
                 { word: "Microburst", ipa: "/ˈmaɪkrəʊbɜːst/", forbidden: ["wind", "storm", "aircraft"] }
               ]).map(c => `
-                <div class="p-3 bg-purple-50/60 border border-purple-200 rounded-none space-y-2 text-center hover:border-purple-300 transition-all">
+                <div class="p-3 bg-sky-50 border border-sky-200 rounded-none space-y-2 text-center hover:border-[#009FE3] transition-all">
                   <div>
-                    <h5 class="text-xs sm:text-sm font-bold text-purple-950 uppercase tracking-wide">${c.word}</h5>
-                    <span class="text-[10px] text-purple-700 font-mono">${c.ipa}</span>
+                    <h5 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">${c.word}</h5>
+                    <span class="text-[10px] text-[#0284c7] font-mono">${c.ipa}</span>
                   </div>
-                  <div class="p-2 bg-white rounded-none border border-purple-200/80 text-[11px] space-y-1">
+                  <div class="p-2 bg-white rounded-none border border-sky-200 text-[11px] space-y-1">
                     <span class="text-[9.5px] font-bold uppercase text-red-600 tracking-wider">Forbidden Words</span>
                     <div class="flex flex-wrap items-center justify-center gap-1 font-bold text-slate-700">
                       ${c.forbidden.map(f => `<span class="px-1.5 py-0.5 rounded-none bg-red-50 text-red-700 border border-red-200 text-[10px]">❌ ${f}</span>`).join('')}
@@ -306,7 +299,7 @@
           </div>
 
           <!-- Part 6: Town Hall Public Debate -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 6</span>
@@ -375,20 +368,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session 02 • Communicative General English'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Sustainable Cities & Low-Emission Mobility'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Urban Living, Green Neighborhoods, The 15-Minute City & Car-Free Center Debate'}</p>
-                <a href="docs/GSEA_S1_M2_AG_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Lesson Worksheet (PDF)</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m2card2.jpg'}" alt="${ov.title || 'Sustainable Cities'}" onerror="this.onerror=null;this.src='images/ag_m2card2.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M2_AG_S2_Lesson_Worksheet.pdf')}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -409,7 +395,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Part 1: Livable City Ranking & Diagnostic Warm-up -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 1</span>
@@ -445,7 +431,7 @@
           </div>
 
           <!-- Part 2: 4-Photo Visual Contrast & Debate Lab -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 2</span>
@@ -509,7 +495,7 @@
           </div>
 
           <!-- Part 3: Spoken Language Clinic -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 3</span>
@@ -547,7 +533,7 @@
           </div>
 
           <!-- Part 4: Vocabulary Game: Collocation Matcher & Mobility Pyramid -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 4</span>
@@ -595,7 +581,7 @@
                   <div class="p-2 rounded-none bg-amber-600 font-bold text-center">
                     3. Shared Micro-Mobility & Electric Buses • Flexible
                   </div>
-                  <div class="p-2 rounded-none bg-orange-600 font-bold text-center">
+                  <div class="p-2 rounded-none bg-[#009FE3] font-bold text-center">
                     4. Shared Electric Vehicles & Carpooling • Lower Impact
                   </div>
                   <div class="p-2 rounded-none bg-red-700 font-bold text-center">
@@ -607,7 +593,7 @@
           </div>
 
           <!-- Part 5: Pair Urban Redesign Challenge -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 5</span>
@@ -630,10 +616,10 @@
                 <p class="text-[11px] text-emerald-900">Plant a 10-meter urban forest canopy with permeable rain gardens to filter stormwater runoff and block highway noise.</p>
               </div>
 
-              <div class="p-3 bg-purple-50/70 border border-purple-200 rounded-none space-y-1">
-                <span class="text-[10px] font-bold text-purple-800 uppercase tracking-wide">Intervention 3</span>
-                <h5 class="text-xs font-bold text-purple-950">Multimodal Mobility Hub</h5>
-                <p class="text-[11px] text-purple-900">Build a park-and-ride facility on the suburb border with 500 cargo e-bikes and express airport shuttles.</p>
+              <div class="p-3 bg-sky-50 border border-sky-200 rounded-none space-y-1">
+                <span class="text-[10px] font-bold text-slate-900 uppercase tracking-wide">Intervention 3</span>
+                <h5 class="text-xs font-bold text-slate-900">Multimodal Mobility Hub</h5>
+                <p class="text-[11px] text-slate-900">Build a park-and-ride facility on the suburb border with 500 cargo e-bikes and express airport shuttles.</p>
               </div>
             </div>
 
@@ -658,7 +644,7 @@
           </div>
 
           <!-- Part 6: Public Policy Debate -->
-          <div class="p-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2.5">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">PART 6</span>
@@ -726,19 +712,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Environmental Argumentation & Policy'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Building & Defending Environmental Arguments'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Structuring Arguments, Linking Words, Polite Disagreement & Policy Debates'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m2card3.jpg'}" alt="${ov.title || 'Building Arguments'}" onerror="this.onerror=null;this.src='images/ag_m2card3.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -758,7 +738,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Environmental Policy News & Argument Diagnostic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -814,7 +794,7 @@
           </div>
 
           <!-- Activity 2: Environmental Policy Dilemmas: Speed Sparring -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -862,7 +842,7 @@
           </div>
 
           <!-- Activity 3: Language Focus: Gerunds vs. Infinitives & Connecting Words for Contrasting Ideas -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -922,7 +902,7 @@
           </div>
 
           <!-- Activity 4: Public Inquiry Hearing Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -962,7 +942,7 @@
           </div>
 
           <!-- Activity 5: Session 3 Wrap-Up & FE2 Argument Defense -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -1010,19 +990,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Biodiversity & Ecological Infrastructure'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Biodiversity in Urban Areas & Transport Hubs'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Nature-Based Solutions, Constructed Wetlands, Ecological Corridors & Wildlife Hazard Mitigation'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m2card4.jpg'}" alt="${ov.title || 'Biodiversity'}" onerror="this.onerror=null;this.src='images/ag_m2card4.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -1042,7 +1016,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Aerodrome Ecology News & Diagnostic Warm-Up -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -1098,7 +1072,7 @@
           </div>
 
           <!-- Activity 2: Biodiversity & Safety Dilemmas: Speed Survey -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -1146,7 +1120,7 @@
           </div>
 
           <!-- Activity 3: Language Focus: Pronouns & Determiners in Technical English -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -1206,7 +1180,7 @@
           </div>
 
           <!-- Activity 4: Aerodrome Wildlife Hazard & Ecological Transition Committee -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -1246,7 +1220,7 @@
           </div>
 
           <!-- Activity 5: Session 4 Wrap-Up & FE2 Launch Briefing -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>

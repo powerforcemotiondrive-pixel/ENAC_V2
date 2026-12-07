@@ -3,14 +3,12 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Overview Card -->
-          <div class="bg-gradient-to-r from-slate-50 to-orange-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
+          <div class="bg-gradient-to-r from-slate-50 to-sky-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 Promotion: GSEA26A • 19 Students
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fff7ed'}; border-color: ${theme.accent}30;">
-                Official Rosters &amp; Teacher Assignments
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fff7ed'}; border-color: ${theme.accent}30;">Official Rosters &amp; Teacher Assignments
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -85,7 +83,7 @@
 
             <!-- Pedagogical Transparency & AI Disclosure Notice -->
             <div class="p-3.5 bg-slate-50 border border-slate-200/90 rounded-none flex items-start gap-2.5 text-xs text-slate-600">
-              <svg class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <svg class="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <div class="space-y-0.5">
                 <span class="font-bold text-slate-800 text-[11px] uppercase tracking-wider block">Pedagogical Transparency Notice</span>
                 <p class="text-[11px] text-slate-600 leading-relaxed">
@@ -123,8 +121,7 @@
               <div class="border border-slate-200 rounded-none overflow-hidden bg-white">
                 <div class="p-3 text-white flex items-center justify-between" style="background-color: ${theme.primary};">
                   <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
-                    <h5 class="text-xs font-bold uppercase tracking-wider">Group A (10 Students)</h5>
+                <h5 class="text-xs font-bold uppercase tracking-wider">Group A (10 Students)</h5>
                   </div>
                   <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-none font-mono font-bold">2 Pairs + 2 Trios • 4 Slots</span>
                 </div>
@@ -319,12 +316,9 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Overview Card -->
-          <div class="bg-gradient-to-r from-slate-50 to-orange-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
+          <div class="bg-gradient-to-r from-slate-50 to-sky-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${activeCalKey === 'ag' ? theme.primary : '#ea580c'};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
-                Semester 1 Schedule • Start Week 44
-              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-none font-mono text-xs font-semibold tracking-wide text-[#0284c7] bg-sky-50 border border-sky-200">Semester 1 Schedule &bull; Start Week 44</span>
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fff7ed'}; border-color: ${theme.accent}30;">
                 ${calSched.code} (${calSched.dayTime})
               </span>
@@ -346,7 +340,7 @@
                   <button type="button" onclick="setAdminCalendarCourse('ag')" class="px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${activeCalKey ==='ag'?'bg-slate-800 text-white':'text-slate-600 hover:text-slate-900'}">
                     General English (AG • LV101E)
                   </button>
-                  <button type="button" onclick="setAdminCalendarCourse('aas')" class="px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${activeCalKey ==='aas'?'bg-orange-600 text-white':'text-slate-600 hover:text-slate-900'}">
+                  <button type="button" onclick="setAdminCalendarCourse('aas')" class="px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${activeCalKey ==='aas'?'bg-[#009FE3] text-white':'text-slate-600 hover:text-slate-900'}">
                     Technical English (AT • LV121E)
                   </button>
                 </div>
@@ -357,32 +351,31 @@
           <!-- Timeline Grid -->
           <div class="space-y-4">
             <!-- Active Track Schedule & Teaching Team Banner -->
-            <div class="bg-slate-800 text-white p-3.5 sm:p-4 rounded-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-700/60">
+            <div class="bg-white text-slate-900 p-3.5 sm:p-4 rounded-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-slate-200 border-l-2 border-l-[#009FE3]">
               <div class="flex items-center gap-3">
-                <span class="px-2.5 py-1 rounded-none font-mono font-bold text-xs ${activeCalKey ==='ag'?'bg-slate-700 text-amber-300 border border-amber-300/30':'bg-orange-700 text-amber-200 border border-amber-300/30'}">
+                <span class="px-2.5 py-1 rounded-none font-mono font-semibold text-xs bg-sky-50 text-[#0284c7] border border-sky-200">
                   ${calSched.code}
                 </span>
                 <div>
-                  <h3 class="text-sm font-bold text-white">
+                  <h3 class="text-sm font-bold text-slate-900">
                     ${calSched.name} — Weekly Schedule &amp; Milestones
                   </h3>
-                  <p class="text-xs text-slate-300 mt-0.5">
+                  <p class="text-xs text-slate-600 mt-0.5">
                     ${calSched.dayTime} • Teachers: ${calSched.teachers}
                   </p>
                 </div>
               </div>
-              <span class="self-start sm:self-auto px-2.5 py-1 rounded-none text-[11px] font-mono font-bold bg-white/10 text-slate-200 border border-white/15">
-                Weeks 44 – 08 • 3 Modules + 3 FEs
+              <span class="self-start sm:self-auto px-2.5 py-1 rounded-none text-[11px] font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200">Weeks 44 – 08 • 3 Modules + 3 FEs
               </span>
             </div>
 
             ${calSched.modules.map(mod => `
               <div class="border border-slate-200 rounded-none overflow-hidden bg-white">
-                <div class="p-3 text-white flex items-center justify-between" style="background-color: ${mod.headerBg};">
+                <div class="p-3 bg-slate-100 border-b border-slate-200 border-l-2 border-l-[#009FE3] text-slate-900 flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs uppercase tracking-wide">${mod.title}</span>
+                    <span class="font-bold text-xs uppercase tracking-wide text-slate-900">${mod.title}</span>
                   </div>
-                  <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-none font-mono font-bold">${mod.weeks}</span>
+                  <span class="text-[11px] bg-white text-slate-600 border border-slate-200 px-2 py-0.5 rounded-none font-mono font-semibold">${mod.weeks}</span>
                 </div>
                 <div class="divide-y divide-slate-100 text-xs">
                   ${mod.sessions.map(s => {
@@ -627,14 +620,12 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Overview Card -->
-          <div class="bg-gradient-to-r from-slate-50 to-orange-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
+          <div class="bg-gradient-to-r from-slate-50 to-sky-50/40 border border-slate-200 rounded-none p-4 sm:p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white" style="background-color: ${theme.primary};">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
                 Official Formative Evaluation Rota • GSEA26A
               </span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fff7ed'}; border-color: ${theme.accent}30;">
-                Dynamic Rotations • 4 Slots of 30 min (2 Hours)
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border" style="color: ${theme.accent}; background-color: ${theme.highlight || '#fff7ed'}; border-color: ${theme.accent}30;">Dynamic Rotations • 4 Slots of 30 min (2 Hours)
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-bold text-slate-800">
@@ -655,7 +646,7 @@
                   <button type="button" onclick="setAdminRotaCourse('ag')" class="px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${activeCourseKey ==='ag'?'bg-slate-800 text-white':'text-slate-600 hover:text-slate-900'}">
                     General English (AG • LV101E)
                   </button>
-                  <button type="button" onclick="setAdminRotaCourse('aas')" class="px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${activeCourseKey ==='aas'?'bg-orange-600 text-white':'text-slate-600 hover:text-slate-900'}">
+                  <button type="button" onclick="setAdminRotaCourse('aas')" class="px-3.5 py-1.5 rounded-none text-xs font-bold transition-all cursor-pointer ${activeCourseKey ==='aas'?'bg-[#009FE3] text-white':'text-slate-600 hover:text-slate-900'}">
                     Technical English (AT • LV121E)
                   </button>
                 </div>
@@ -665,7 +656,7 @@
 
           <!-- Complete Semester 1 Rotation Matrix Table (All 3 FEs At a Glance) -->
           <div class="border border-slate-200 rounded-none overflow-hidden bg-white">
-            <div class="p-3.5 bg-slate-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="p-3.5 bg-slate-100 border-b border-slate-200 border-l-2 border-l-[#009FE3] text-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="flex items-center gap-2.5">
                 <span class="px-2.5 py-1 rounded-none font-mono font-bold text-white text-[11px]" style="background-color: ${activeCourseKey === 'ag' ? theme.primary : theme.accent};">
                   ${courseSched.code}
@@ -680,8 +671,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] sm:text-[11px] font-mono text-slate-300 font-bold bg-slate-700/80 px-2.5 py-1 rounded-none border border-slate-600/50">
-                  FE1 (W48) • FE2 (W03) • FE3 (W08)
+                <span class="text-[10px] sm:text-[11px] font-mono text-slate-300 font-bold bg-slate-700/80 px-2.5 py-1 rounded-none border border-slate-600/50">FE1 (W48) • FE2 (W03) • FE3 (W08)
                 </span>
               </div>
             </div>
@@ -802,7 +792,7 @@
         airportCode: 'EICK',
         airportName: 'Cork Airport',
         badgeColor: 'bg-emerald-700',
-        flag: '🇮🇪',
+        flag: '',
         summary: 'Situated on the River Lee in Southwest Ireland, Cork is Ireland’s vibrant second-largest city. Renowned for its independent spirit, lively traditional music sessions in warm pubs, and friendly community atmosphere.',
         history: 'Founded in the 6th century by Saint Finbarr as a monastic settlement, Cork evolved through Viking raids and Anglo-Norman dominance into a fortified trading hub. The nearby port of Cobh was famously the final port of call for the Titanic in April 1912.',
         culture: 'Brimming with arts centers, live music, and Victorian architectural character. Home to University College Cork (UCC) with a rich student atmosphere and the famous Shandon Bells at St Anne’s Church.',
@@ -817,8 +807,8 @@
         tagline: 'Historic Fair City & Global Aerospace Leasing Capital',
         airportCode: 'EIDW',
         airportName: 'Dublin Airport',
-        badgeColor: 'bg-blue-700',
-        flag: '🇮🇪',
+        badgeColor: 'bg-[#0284c7]',
+        flag: '',
         summary: 'Ireland’s historic capital city, straddling the River Liffey between Dublin Bay and the Dublin Mountains. A UNESCO City of Literature brimming with history, modern tech innovation, and bustling cultural life.',
         history: 'Established by Norse Vikings in 841 AD as a trading base, Dublin evolved into the center of British administration before becoming the capital of the Republic of Ireland. Home to Trinity College (founded in 1592) and the Book of Kells.',
         culture: 'Rich literary heritage honoring James Joyce, Oscar Wilde, and Samuel Beckett. Historic Georgian townhouses with iconic brightly painted doors, street buskers on Grafton Street, and historic pubs in Temple Bar.',
@@ -834,7 +824,7 @@
         airportCode: 'EGCC',
         airportName: 'Manchester Airport & Runway Visitor Park',
         badgeColor: 'bg-rose-700',
-        flag: '🇬🇧',
+        flag: '',
         summary: 'Located in North West England, Manchester is a dynamic metropolis celebrated worldwide for its industrial past, revolutionary engineering, passionate football heritage, and ground-breaking music scene.',
         history: 'The world’s first industrialized city ("Cottonopolis"). Site of the world’s first inter-city passenger railway (1830), the splitting of the atom by Ernest Rutherford in 1917, and the creation of the world’s first stored-program computer in 1948.',
         culture: 'World-famous musical birthplace of Oasis, The Smiths, Joy Division, and The Stone Roses. Home to the Science and Industry Museum, the National Football Museum, and the fierce rivalry between Manchester City and Manchester United.',
@@ -849,8 +839,8 @@
         tagline: 'Victorian Grandeur & The Cultural Heart of Yorkshire',
         airportCode: 'EGNM',
         airportName: 'Leeds Bradford Airport',
-        badgeColor: 'bg-indigo-700',
-        flag: '🇬🇧',
+        badgeColor: 'bg-[#0284c7]',
+        flag: '',
         summary: 'The commercial and cultural engine of West Yorkshire, set along the River Aire with the rugged Yorkshire Dales national park right on its doorstep. A thriving university hub known for shopping, arts, and friendly northern character.',
         history: 'Transformed during the Industrial Revolution from a medieval market town into a global leader in wool production, flax mills, and heavy locomotive manufacturing. Historic Kirkgate Market is where Marks & Spencer was founded as a penny bazaar in 1884.',
         culture: 'Magnificent Victorian architecture with ornate glass-canopied shopping arcades (Victoria Quarter), the world-class Royal Armouries national museum collection, Leeds Art Gallery, and a lively live music and theatre scene.',
@@ -866,7 +856,7 @@
         airportCode: 'EGGP',
         airportName: 'Liverpool John Lennon Airport',
         badgeColor: 'bg-amber-700',
-        flag: '🇬🇧',
+        flag: '',
         summary: 'Situated on the eastern side of the Mersey Estuary in North West England, Liverpool is an iconic maritime city renowned for its historic waterfront, maritime trade legacy, and unrivalled musical pedigree.',
         history: 'During the 18th and 19th centuries, Liverpool was one of the world’s preeminent trading ports, handling up to 40% of global mercantile commerce. Millions of European emigrants departed through Liverpool for the Americas.',
         culture: 'The official Guinness World Records "World Capital City of Pop"—the home of The Beatles, The Cavern Club, and the Merseybeat explosion. Features more museums and galleries than any UK city outside London, including Tate Liverpool.',
@@ -882,7 +872,7 @@
         airportCode: 'EGKA',
         airportName: 'Brighton City Airport (Shoreham Airport)',
         badgeColor: 'bg-teal-700',
-        flag: '🇬🇧',
+        flag: '',
         summary: 'A charming coastal town in West Sussex nestled between the rolling chalk hills of the South Downs National Park and the English Channel, just 10 minutes west of vibrant Brighton.',
         history: 'An ancient port dating to Norman times with the 11th-century church of St Mary de Haura. Features historic houseboats lining the River Adur estuary and Victorian coastal fortifications.',
         culture: 'Relaxed coastal lifestyle with pebble beaches, windsurfing, kitesurfing, riverside cafes, and easy access to Brighton’s bohemian arts festivals, the Royal Pavilion, and pier.',
@@ -907,14 +897,12 @@
       bodyEl.innerHTML = `
         <div class="space-y-6">
           <!-- Overview Card -->
-          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-none p-5 sm:p-6 border border-slate-700/80">
+          <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-none p-5 sm:p-6 border border-slate-700/80">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white bg-indigo-600/90">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold tracking-wide text-white bg-[#009FE3]/90">
                 End of Semester 2 • 4-Week Immersion
               </span>
-              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-none bg-white/10 text-indigo-200 border border-white/15">
-                TOEIC S3 Preparation
+              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-none bg-white/10 text-sky-300 border border-white/15">TOEIC S3 Preparation
               </span>
             </div>
             <h3 class="text-base sm:text-xl font-bold tracking-tight text-white">
@@ -930,8 +918,8 @@
             <!-- Part 1: Academic Pacing -->
             <div class="bg-white border border-slate-200 rounded-none p-4 transition-all">
               <div class="flex items-center gap-2.5 mb-2.5 pb-2 border-b border-slate-100">
-                <div class="w-8 h-8 rounded-none bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 font-bold text-sm">
-                  📚
+                <div class="w-8 h-8 rounded-none bg-sky-50 border border-sky-200 flex items-center justify-center text-[#0284c7] shrink-0 font-bold text-sm">
+                  
                 </div>
                 <div>
                   <h4 class="text-xs sm:text-sm font-bold text-slate-900">Intensive Language Classes</h4>
@@ -947,7 +935,7 @@
             <div class="bg-white border border-slate-200 rounded-none p-4 transition-all">
               <div class="flex items-center gap-2.5 mb-2.5 pb-2 border-b border-slate-100">
                 <div class="w-8 h-8 rounded-none bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 shrink-0 font-bold text-sm">
-                  🏠
+                  
                 </div>
                 <div>
                   <h4 class="text-xs sm:text-sm font-bold text-slate-900">Host Family Homestay</h4>
@@ -963,7 +951,7 @@
             <div class="bg-white border border-slate-200 rounded-none p-4 transition-all">
               <div class="flex items-center gap-2.5 mb-2.5 pb-2 border-b border-slate-100">
                 <div class="w-8 h-8 rounded-none bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 font-bold text-sm">
-                  🎭
+                  
                 </div>
                 <div>
                   <h4 class="text-xs sm:text-sm font-bold text-slate-900">Cultural Immersion &amp; Visits</h4>
@@ -979,7 +967,7 @@
             <div class="bg-white border border-slate-200 rounded-none p-4 transition-all">
               <div class="flex items-center gap-2.5 mb-2.5 pb-2 border-b border-slate-100">
                 <div class="w-8 h-8 rounded-none bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0 font-bold text-sm">
-                  ✈️
+                  
                 </div>
                 <div>
                   <h4 class="text-xs sm:text-sm font-bold text-slate-900">Aviation Specific Visits</h4>
@@ -993,12 +981,12 @@
           </div>
 
           <!-- Direct CTA to Destination Guides -->
-          <div class="p-4 rounded-none border border-indigo-200 bg-indigo-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-4 rounded-none border border-sky-200 bg-sky-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h5 class="text-xs sm:text-sm font-bold text-indigo-950">Explore Your 6 Potential Host Destinations</h5>
-              <p class="text-xs text-indigo-800 mt-0.5">Discover the culture, history, food, and aviation links of Cork, Dublin, Manchester, Leeds, Liverpool, and Shoreham.</p>
+              <h5 class="text-xs sm:text-sm font-bold text-slate-900">Explore Your 6 Potential Host Destinations</h5>
+              <p class="text-xs text-slate-900 mt-0.5">Discover the culture, history, food, and aviation links of Cork, Dublin, Manchester, Leeds, Liverpool, and Shoreham.</p>
             </div>
-            <button type="button" onclick="switchModalTab('immersion_cities')" class="px-4 py-2 rounded-none text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-all cursor-pointer self-start sm:self-auto shrink-0 flex items-center gap-1.5">
+            <button type="button" onclick="switchModalTab('immersion_cities')" class="px-4 py-2 rounded-none text-xs font-bold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-all cursor-pointer self-start sm:self-auto shrink-0 flex items-center gap-1.5">
               <span>View City Guides</span>
               <span class="text-sm">→</span>
             </button>
@@ -1056,7 +1044,7 @@
               <!-- History -->
               <div class="p-4 rounded-none bg-slate-50 border border-slate-200/80 space-y-1.5">
                 <div class="flex items-center gap-2 text-slate-800 font-bold text-xs uppercase tracking-wider">
-                  <span class="text-base">🏛️</span>
+                  <span class="text-base"></span>
                   <span>History &amp; Heritage</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed">${city.history}</p>
@@ -1065,7 +1053,7 @@
               <!-- Culture -->
               <div class="p-4 rounded-none bg-slate-50 border border-slate-200/80 space-y-1.5">
                 <div class="flex items-center gap-2 text-slate-800 font-bold text-xs uppercase tracking-wider">
-                  <span class="text-base">🎭</span>
+                  <span class="text-base"></span>
                   <span>Culture &amp; Daily Life</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed">${city.culture}</p>
@@ -1074,7 +1062,7 @@
               <!-- Food -->
               <div class="p-4 rounded-none bg-slate-50 border border-slate-200/80 space-y-1.5">
                 <div class="flex items-center gap-2 text-slate-800 font-bold text-xs uppercase tracking-wider">
-                  <span class="text-base">🍲</span>
+                  <span class="text-base"></span>
                   <span>Food, Markets &amp; Traditions</span>
                 </div>
                 <p class="text-xs text-slate-600 leading-relaxed">${city.food}</p>
@@ -1083,7 +1071,7 @@
               <!-- Aviation Connection -->
               <div class="p-4 rounded-none bg-blue-50/70 border border-blue-200/80 space-y-1.5">
                 <div class="flex items-center gap-2 text-blue-950 font-bold text-xs uppercase tracking-wider">
-                  <span class="text-base">✈️</span>
+                  <span class="text-base"></span>
                   <span>Aviation &amp; Aerospace Connection</span>
                 </div>
                 <p class="text-xs text-blue-900 leading-relaxed">${city.aviation}</p>
@@ -1092,7 +1080,7 @@
 
             <!-- Host Family Homestay Callout -->
             <div class="mx-4 sm:mx-6 mb-4 sm:mb-6 p-4 rounded-none bg-amber-50 border border-amber-200/90 flex items-start gap-3">
-              <span class="text-xl shrink-0 mt-0.5">🏠</span>
+              <span class="text-xl shrink-0 mt-0.5"></span>
               <div class="text-xs">
                 <strong class="text-amber-950 block font-bold mb-0.5">Homestay &amp; Living with Your Local Host Family:</strong>
                 <p class="text-amber-900 leading-relaxed">${city.hostFamilyTip} Remember: <strong>strictly 1 ENAC student per host family</strong> to ensure genuine linguistic immersion!</p>
@@ -1134,8 +1122,8 @@
 
             <!-- In-Drawer Language Switcher Toggle -->
             <div class="inline-flex items-center bg-slate-100 p-1 rounded-none border border-slate-200 self-stretch sm:self-auto justify-center gap-1">
-              <button type="button" onclick="setStudentGuideLang('en')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${!isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}">🇬🇧 English</button>
-              <button type="button" onclick="setStudentGuideLang('fr')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}">🇫🇷 Français</button>
+              <button type="button" onclick="setStudentGuideLang('en')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${!isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}"> English</button>
+              <button type="button" onclick="setStudentGuideLang('fr')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}"> Français</button>
             </div>
           </div>
 
@@ -1148,6 +1136,12 @@
                 ${isFr 
                   ? 'Ce programme communicatif est spécialement conçu pour développer votre aisance, votre confiance à l\'oral et votre vocabulaire professionnel. Il n\'y a pas d\'examen écrit final stressant. Votre réussite repose sur un travail continu, une interaction active avec vos pairs et des progrès constants au fil des semaines.'
                   : 'This communicative programme is designed to build your spoken confidence, fluency, and professional vocabulary. There is no high-stress final written exam. Instead, your success is based on continuous effort, active peer interaction, and steady weekly improvement.'}
+              </p>
+              <p class="leading-relaxed pt-1 text-slate-700">
+                <strong>${isFr ? 'Critères d’évaluation :' : 'Assessment Criteria:'}</strong>
+                ${isFr
+                  ? 'Ouvrez l’onglet <strong>Assessment Criteria</strong> dans n’importe quelle séance pour consulter les 10 critères d’évaluation continue, leur prononciation IPA et nos conseils pratiques.'
+                  : 'Open any session’s <strong>Assessment Criteria</strong> tab to explore all 10 continuous assessment criteria, IPA pronunciation, and speaking tips.'}
               </p>
             </div>
           </div>
@@ -1198,7 +1192,7 @@
           <!-- Section 2: CRITICAL PORTFOLIO ALERT -->
           <div class="p-5 rounded-none bg-amber-50/80 border-2 border-amber-300 space-y-3">
             <div class="flex items-center gap-2 text-amber-950">
-              <span class="text-xl">⚠️</span>
+              <span class="text-xl"></span>
               <h4 class="font-bold text-sm uppercase tracking-wide">${isFr ? 'Règle Obligatoire : Rédigez des remarques détaillées (Jamais de réponses en un seul mot !)' : 'Mandatory Rule: Detailed Portfolio Reflections (No One-Word Answers!)'}</h4>
             </div>
             <p class="text-xs sm:text-[12.5px] text-amber-900 leading-relaxed">
@@ -1209,7 +1203,7 @@
             <div class="space-y-2.5 text-xs">
               <div class="p-3 rounded-none bg-white border border-rose-200/90 space-y-1">
                 <div class="text-rose-700 font-bold text-xs flex items-center gap-1.5">
-                  <span>❌</span>
+                  <span></span>
                   <span>${isFr ? 'N\'écrivez jamais de réponses en un seul mot' : 'Never write one-word answers'}</span>
                 </div>
                 <p class="text-slate-600 text-[11.5px] leading-relaxed">
@@ -1218,7 +1212,7 @@
               </div>
               <div class="p-3 rounded-none bg-white border border-emerald-200/90 space-y-1">
                 <div class="text-emerald-700 font-bold text-xs flex items-center gap-1.5">
-                  <span>✅</span>
+                  <span></span>
                   <span>${isFr ? 'Rédigez toujours des remarques détaillées' : 'Always write detailed notes'}</span>
                 </div>
                 <p class="text-slate-700 text-[11.5px] leading-relaxed">
@@ -1370,9 +1364,9 @@
               </p>
               <div class="inline-flex items-center gap-2 text-[11px] text-slate-500 pt-0.5">
                 <span>${isFr ? 'Maquette officielle :' : 'Official syllabus:'}</span>
-                <button type="button" onclick="switchModalTab('sem_obj_en')" class="text-blue-600 hover:underline font-bold cursor-pointer">🇬🇧 English</button>
+                <button type="button" onclick="switchModalTab('sem_obj_en')" class="text-blue-600 hover:underline font-bold cursor-pointer"> English</button>
                 <span>•</span>
-                <button type="button" onclick="switchModalTab('sem_obj_fr')" class="text-blue-600 hover:underline font-bold cursor-pointer">🇫🇷 Français</button>
+                <button type="button" onclick="switchModalTab('sem_obj_fr')" class="text-blue-600 hover:underline font-bold cursor-pointer"> Français</button>
               </div>
             </div>
             <div class="p-3 rounded-none bg-slate-50 border border-slate-200 text-xs shrink-0 space-y-0.5 self-stretch sm:self-auto">
@@ -1599,8 +1593,8 @@
         : (isFr ? "Niveau B2 CECRL • Utilisateur Indépendant Opérationnel" : "CEFR B2 Level • Independent Operational Proficiency");
 
       const switchBtnGuide = `<button type="button" onclick="switchModalTab('student_guide')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900">Student Guide</button>`;
-      const switchBtnEn = `<button type="button" onclick="switchModalTab('sem_obj_en')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${!isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}">🇬🇧 English</button>`;
-      const switchBtnFr = `<button type="button" onclick="switchModalTab('sem_obj_fr')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}">🇫🇷 Français</button>`;
+      const switchBtnEn = `<button type="button" onclick="switchModalTab('sem_obj_en')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${!isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}"> English</button>`;
+      const switchBtnFr = `<button type="button" onclick="switchModalTab('sem_obj_fr')" class="px-3 py-1 rounded-none text-xs font-bold transition-all cursor-pointer ${isFr ?'bg-white text-slate-900 border border-slate-300':'text-slate-500 hover:text-slate-800'}"> Français</button>`;
 
       bodyEl.innerHTML = `
         <div class="space-y-5">
@@ -1688,18 +1682,17 @@
           <!-- Hero Overview Card -->
           <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-none p-5 sm:p-6 border border-slate-700">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold text-orange-300 bg-orange-500/20 border border-orange-400/30">
-                <span class="w-2 h-2 rounded-none bg-emerald-400"></span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-none text-xs font-bold text-sky-300 bg-[#009FE3]/15 border border-sky-300/30">
                 <span class="lang-en">Teaching Team &amp; Colleague Executive Brief • Phil PARRIS (LH/LAN)</span>
                 <span class="lang-fr">Synthèse Pédagogique &amp; Présentation Collègues • Phil PARRIS (LH/LAN)</span>
               </span>
               <div class="flex items-center gap-2">
                 <!-- Language Switcher Pill -->
                 <div class="flex items-center gap-1 bg-slate-800/90 p-0.5 rounded-none border border-slate-600 select-none text-[11px] font-bold">
-                  <button id="btn-drawer-lang-en" onclick="setDrawerPresentationLang('en')" class="px-2 py-0.5 rounded-none transition-all cursor-pointer ${initialLang ==='fr'?'text-slate-300 hover:text-white':'bg-orange-600 text-white font-bold'}">EN</button>
-                  <button id="btn-drawer-lang-fr" onclick="setDrawerPresentationLang('fr')" class="px-2 py-0.5 rounded-none transition-all cursor-pointer ${initialLang ==='fr'?'bg-orange-600 text-white font-bold':'text-slate-300 hover:text-white'}">FR</button>
+                  <button id="btn-drawer-lang-en" onclick="setDrawerPresentationLang('en')" class="px-2 py-0.5 rounded-none transition-all cursor-pointer ${initialLang ==='fr'?'text-slate-300 hover:text-white':'bg-[#009FE3] text-white font-bold'}">EN</button>
+                  <button id="btn-drawer-lang-fr" onclick="setDrawerPresentationLang('fr')" class="px-2 py-0.5 rounded-none transition-all cursor-pointer ${initialLang ==='fr'?'bg-[#009FE3] text-white font-bold':'text-slate-300 hover:text-white'}">FR</button>
                 </div>
-                <a href="presentation.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none text-xs font-bold bg-orange-600 hover:bg-orange-700 text-white transition-all cursor-pointer">
+                <a href="presentation.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none text-xs font-bold bg-[#009FE3] hover:bg-[#0284c7] text-white transition-all cursor-pointer">
                   <span class="lang-en">Open Fullscreen Presentation Deck</span>
                   <span class="lang-fr">Diaporama Plein Écran</span>
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -1718,7 +1711,7 @@
             <!-- Metrics Strip -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-700/80 text-center">
               <div class="p-2.5 rounded-none bg-white/5 border border-white/10">
-                <span class="block text-base sm:text-lg font-bold text-orange-400">
+                <span class="block text-base sm:text-lg font-bold text-[#0284c7]">
                   <span class="lang-en">68 hrs</span>
                   <span class="lang-fr">68 h</span>
                 </span>
@@ -1748,7 +1741,7 @@
                 </span>
               </div>
               <div class="p-2.5 rounded-none bg-white/5 border border-white/10">
-                <span class="block text-base sm:text-lg font-bold text-purple-400">4</span>
+                <span class="block text-base sm:text-lg font-bold text-[#0284c7]">4</span>
                 <span class="text-[10px] text-slate-300 font-medium">
                   <span class="lang-en">Formative Evaluations</span>
                   <span class="lang-fr">Évaluations Formatives</span>
@@ -1856,24 +1849,24 @@
           </div>
 
           <!-- Downtime Contingency Strategy Box -->
-          <div class="bg-orange-50/70 border-2 border-orange-200 rounded-none p-4 sm:p-5 space-y-3">
+          <div class="bg-sky-50/70 border-2 border-sky-200 rounded-none p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-none bg-orange-600"></span>
-                <h4 class="text-xs sm:text-sm font-bold text-orange-950 uppercase tracking-wide">
+                <span class="w-2.5 h-2.5 rounded-none bg-[#009FE3]"></span>
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">
                   <span class="lang-en">Moodle Downtime Contingency Plan (3-Tier Fallback Strategy)</span>
                   <span class="lang-fr">Plan de Secours en Cas d'Indisponibilité Réseau (3 Niveaux de Repli)</span>
                 </h4>
               </div>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-none bg-orange-200/70 text-orange-900">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-none bg-sky-100 text-slate-900">
                 <span class="lang-en">Zero Lost Teaching Hours</span>
                 <span class="lang-fr">Zéro Heure de Cours Perdue</span>
               </span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div class="p-3 bg-white border border-orange-200 rounded-none">
+              <div class="p-3 bg-white border border-sky-200 rounded-none">
                 <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
-                  <span class="bg-orange-600 text-white text-[10px] px-1.5 py-0.5 rounded-none font-bold">
+                  <span class="bg-[#009FE3] text-white text-[10px] px-1.5 py-0.5 rounded-none font-bold">
                     <span class="lang-en">TIER 1</span>
                     <span class="lang-fr">NIVEAU 1</span>
                   </span>
@@ -1887,7 +1880,7 @@
                   <span class="lang-fr">Lancement direct de <code class="font-mono text-[10px] bg-slate-100 px-1 py-0.5 rounded-none">index.html</code> depuis une clé USB ou le bureau d'un poste en salle. Fonctionne 100 % hors-ligne sans connexion internet.</span>
                 </p>
               </div>
-              <div class="p-3 bg-white border border-orange-200 rounded-none">
+              <div class="p-3 bg-white border border-sky-200 rounded-none">
                 <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
                   <span class="bg-slate-800 text-white text-[10px] px-1.5 py-0.5 rounded-none font-bold">
                     <span class="lang-en">TIER 2</span>
@@ -1903,7 +1896,7 @@
                   <span class="lang-fr">Miroir en ligne anonyme accessible en quelques secondes sur <span class="font-mono text-[10px] text-blue-700 font-bold break-all">powerforcemotiondrive-pixel.github.io/GSEA_semester_1/</span> depuis les téléphones ou tablettes des étudiants.</span>
                 </p>
               </div>
-              <div class="p-3 bg-white border border-orange-200 rounded-none">
+              <div class="p-3 bg-white border border-sky-200 rounded-none">
                 <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
                   <span class="bg-slate-600 text-white text-[10px] px-1.5 py-0.5 rounded-none font-bold">
                     <span class="lang-en">TIER 3</span>
@@ -1925,7 +1918,7 @@
           <!-- Full Presentation Link Banner -->
           <div class="p-4 bg-slate-100 border border-slate-200 rounded-none flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
             <div class="flex items-center gap-2.5">
-              <svg class="w-5 h-5 text-orange-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <svg class="w-5 h-5 text-[#0284c7] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>
                 <span class="lang-en">Looking for the complete teaching presentation deck with detailed slide points and print view?</span>
                 <span class="lang-fr">Vous souhaitez consulter le diaporama complet pour les collègues avec les points détaillés et le mode document ?</span>
@@ -1947,11 +1940,11 @@
       if (!container) return;
       if (lang === 'fr') {
         container.classList.add('lang-fr');
-        if (btnFr) btnFr.className = "px-2 py-0.5 rounded-none transition-all cursor-pointer bg-orange-600 text-white font-bold";
+        if (btnFr) btnFr.className = "px-2 py-0.5 rounded-none transition-all cursor-pointer bg-[#009FE3] text-white font-bold";
         if (btnEn) btnEn.className = "px-2 py-0.5 rounded-none transition-all cursor-pointer text-slate-300 hover:text-white";
       } else {
         container.classList.remove('lang-fr');
-        if (btnEn) btnEn.className = "px-2 py-0.5 rounded-none transition-all cursor-pointer bg-orange-600 text-white font-bold";
+        if (btnEn) btnEn.className = "px-2 py-0.5 rounded-none transition-all cursor-pointer bg-[#009FE3] text-white font-bold";
         if (btnFr) btnFr.className = "px-2 py-0.5 rounded-none transition-all cursor-pointer text-slate-300 hover:text-white";
       }
       try { localStorage.setItem('gsea_presentation_lang', lang); } catch (e) {}
@@ -1981,7 +1974,7 @@
         <div class="flex items-center gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase tracking-wider text-white bg-blue-600">SYLLABUS</span>
+              <span class="px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase tracking-wider text-white bg-[#009FE3]">SYLLABUS</span>
               <h3 class="text-base sm:text-lg font-semibold text-slate-900">
                 <span class="lang-en">Course Syllabus &amp; Curriculum Guide</span>
                 <span class="lang-fr">Référentiel de Compétences &amp; Programme Détaillé</span>
@@ -2008,7 +2001,7 @@
 
           <!-- Language Switcher -->
           <div class="flex items-center gap-0.5 bg-slate-100 p-1 rounded-none border border-slate-200 text-xs font-bold">
-            <button id="btn-drawer-syl-en" onclick="setDrawerSyllabusLang('en')" class="px-2.5 py-1 rounded-none transition-all cursor-pointer bg-blue-600 text-white">EN</button>
+            <button id="btn-drawer-syl-en" onclick="setDrawerSyllabusLang('en')" class="px-2.5 py-1 rounded-none transition-all cursor-pointer bg-[#009FE3] text-white">EN</button>
             <button id="btn-drawer-syl-fr" onclick="setDrawerSyllabusLang('fr')" class="px-2.5 py-1 rounded-none transition-all cursor-pointer text-slate-600 hover:text-slate-900">FR</button>
           </div>
 
@@ -2022,34 +2015,32 @@
       </div>
 
       <!-- Framework & Go / No-Go Overview Card -->
-      <div class="p-5 rounded-none bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border border-slate-700 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3">
-          <span class="px-2.5 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300 bg-amber-500/20 border border-amber-400/30">
+      <div class="p-5 rounded-none bg-white text-slate-900 border border-slate-200 border-t-2 border-t-[#009FE3] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <span class="px-2.5 py-0.5 rounded-none text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284c7] bg-sky-50 border border-sky-200">
             <span class="lang-en">SEMESTER 1 INSTRUCTIONAL FRAMEWORK</span>
             <span class="lang-fr">CADRE PÉDAGOGIQUE DU SEMESTRE 1</span>
           </span>
-          <span class="text-xs font-bold text-slate-300">
+          <span class="text-xs font-semibold text-slate-600">
             <span class="lang-en">Continuous Assessment (50%) + Formative Evaluations (50%) • Go / No-Go Decision</span>
             <span class="lang-fr">Contrôle Continu (50%) + Évaluations Formatives (50%) • Décision Go / No-Go</span>
           </span>
         </div>
 
-        <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">
-          <span class="lang-en">
-            Semester 1 focuses on developing practical, professional, and operational linguistic competencies to prepare students for their future responsibilities in civil aviation engineering, aerodrome management, and air transport operations. Rather than passive theoretical instruction, this course is communicative, interactive, and task-based. Students build active spoken fluency, listening precision, professional presentation skills, and grammatical accuracy through weekly spoken discussions, collaborative simulations, and self-evaluation logs in their digital Learning Portfolio. Progress is assessed through continuous assessment and three modular Formative Evaluations (FE1, FE2, FE3). At the end of the semester, students' overall performance, portfolio completion, and oral competence culminate in a formal <strong>Go / No-Go</strong> validation decision for progression.
+        <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+          <span class="lang-en">Semester 1 focuses on developing practical, professional, and operational linguistic competencies to prepare students for their future responsibilities in civil aviation engineering, aerodrome management, and air transport operations. Rather than passive theoretical instruction, this course is communicative, interactive, and task-based. Students build active spoken fluency, listening precision, professional presentation skills, and grammatical accuracy through weekly spoken discussions, collaborative simulations, and self-evaluation logs in their digital Learning Portfolio. Progress is assessed through continuous assessment and three modular Formative Evaluations (FE1, FE2, FE3). At the end of the semester, students' overall performance, portfolio completion, and oral competence culminate in a formal <strong>Go / No-Go</strong> validation decision for progression.
           </span>
-          <span class="lang-fr">
-            Le semestre 1 a pour objectif de développer et de consolider les compétences linguistiques, professionnelles et opérationnelles indispensables aux futurs cadres, ingénieurs et techniciens de l'aviation civile (GSEA / ENAC). Privilégiant une approche communicative et actionnelle, les cours mettent l'accent sur la fluidité orale, l'aisance interactive, la précision technique et la justesse grammaticale à travers des études de cas hebdomadaires, des simulations professionnelles et la tenue d'un portfolio numérique d'apprentissage. L'évaluation repose sur un contrôle continu régulier et trois évaluations formatives orales (EF1, EF2, EF3). À l'issue du semestre, l'ensemble du travail de l'étudiant, son implication en classe et la validation de son portfolio déterminent la décision officielle <strong>GO / NO GO</strong> validant le passage au semestre suivant.
+          <span class="lang-fr">Le semestre 1 a pour objectif de développer et de consolider les compétences linguistiques, professionnelles et opérationnelles indispensables aux futurs cadres, ingénieurs et techniciens de l'aviation civile (GSEA / ENAC). Privilégiant une approche communicative et actionnelle, les cours mettent l'accent sur la fluidité orale, l'aisance interactive, la précision technique et la justesse grammaticale à travers des études de cas hebdomadaires, des simulations professionnelles et la tenue d'un portfolio numérique d'apprentissage. L'évaluation repose sur un contrôle continu régulier et trois évaluations formatives orales (EF1, EF2, EF3). À l'issue du semestre, l'ensemble du travail de l'étudiant, son implication en classe et la validation de son portfolio déterminent la décision officielle <strong>GO / NO GO</strong> validant le passage au semestre suivant.
           </span>
         </p>
 
         <!-- Track Badge Banner -->
-        <div class="pt-2 flex flex-wrap items-center gap-2 text-xs">
-          <span class="track-ag-only px-2.5 py-1 rounded-none bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 font-bold">
+        <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
+          <span class="track-ag-only px-2.5 py-1 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200 font-mono font-semibold">
             <span class="lang-en">LV101E • General English • CEFR B2 Level Benchmark</span>
             <span class="lang-fr">LV101E • Anglais Général • Standard Niveau B2 CECRL</span>
           </span>
-          <span class="track-at-only px-2.5 py-1 rounded-none bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-bold">
+          <span class="track-at-only px-2.5 py-1 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200 font-mono font-semibold">
             <span class="lang-en">LV121E • Technical English • ICAO Operational Level 4/5 Benchmark</span>
             <span class="lang-fr">LV121E • Anglais Technique • Standard OACI Niveau 4/5</span>
           </span>
@@ -2070,7 +2061,7 @@
         <!-- Module 1 -->
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-none bg-blue-600"></span>
+            <span class="w-2.5 h-2.5 rounded-none bg-[#009FE3]"></span>
             <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
               <span class="lang-en">Module 1: Travel, Transport &amp; Society (Sessions 01–05)</span>
               <span class="lang-fr">Module 1 : Voyages, Transports &amp; Société (Séances 01–05)</span>
@@ -2081,16 +2072,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            01
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">01
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Introduction & Travel Anecdotes</span>
             <span class="lang-fr">Introduction & Récits de Voyages</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2104,7 +2093,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Paired speed-networking interview, "Two Truths and a Travel Mishap" storytelling circle, passenger rights de-escalation role-play.</span>
@@ -2123,7 +2112,7 @@
           <span class="leading-relaxed">Narrative past tenses contrast (Past Simple, Past Continuous, Past Perfect). Uncountable nouns check (luggage, accommodation).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Regular verb past tense endings (-ed /t/, /d/, /ɪd/), word stress in travel compounds.</span>
         </div>
       </div>
@@ -2132,16 +2121,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            02
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">02
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Evolution of Transport & Sustainable Mobility</span>
             <span class="lang-fr">Évolution des Transports & Mobilités Durables</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2155,7 +2142,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Multi-modal route optimization debate, business travel carbon-budgeting challenge, timed TOEIC reading practice (Part 7 transport schedules).</span>
@@ -2174,7 +2161,7 @@
           <span class="leading-relaxed">Expressing cause and effect (owing to, as a result of, lead to), double comparatives (the faster the train, the lower the emissions).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Stress shifts in word families ('transport [noun] vs. trans'port [verb]; 'mobility / 'infrastructure).</span>
         </div>
       </div>
@@ -2183,16 +2170,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            03
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">03
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Overtourism & Destination Management</span>
             <span class="lang-fr">Surtourisme & Gestion des Destinations</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2206,7 +2191,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Stakeholder role-play debate (local residents, municipal authorities, cruise ship operators, hoteliers), drafting city regulation bylaws.</span>
@@ -2225,7 +2210,7 @@
           <span class="leading-relaxed">Causative verbs of authority (have/make/get something done), concessive linkers (despite, in spite of, whereas).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Syllable stress and vowel reductions in long abstract nouns (de-stur-i-za-'tion, re-gu-'la-tion).</span>
         </div>
       </div>
@@ -2234,16 +2219,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            04
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">04
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Ecotourism, Greenwashing & Destination Pitch</span>
             <span class="lang-fr">Écotourisme, Greenwashing & Pitch de Destination</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session • Prep FE1
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session • Prep FE1
         </span>
       </div>
 
@@ -2257,7 +2240,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">"Green or Greenwashed?" corporate audit, collaborative micro-project design sprint, mock peer evaluations with timing constraints.</span>
@@ -2276,7 +2259,7 @@
           <span class="leading-relaxed">Mixed conditionals (If the reserve had invested in solar shuttles earlier, it would attract...), clauses of purpose (so that, in order to).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Intonation in persuasive pitches, emphatic stress on quantitative benefits.</span>
         </div>
       </div>
@@ -2285,16 +2268,14 @@
     <div class="p-4 rounded-none border border-amber-300 bg-amber-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            05
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">05
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FORMATIVE EVALUATION 1 (FE1) — Oral Tutorials</span>
             <span class="lang-fr">ÉVALUATION FORMATIVE 1 (EF1) — Tutorats Oraux</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">
-          Oral Evaluation • FE1
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">Oral Evaluation • FE1
         </span>
       </div>
 
@@ -2308,7 +2289,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">5-stage oral tutorial roadmap: Setup (2m), Paired Presentation (12m), Teacher Q&A (8m), Portfolio review (4m), Immediate feedback (4m).</span>
@@ -2327,7 +2308,7 @@
           <span class="leading-relaxed">Controlled use of narrative past tenses, causatives, mixed conditionals, and formal signpost linkers.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Intelligible pronunciation, natural pacing without reading verbatim notes.</span>
         </div>
       </div>
@@ -2350,16 +2331,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            06
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">06
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Extreme Weather & Atmospheric Hazards</span>
             <span class="lang-fr">Météo Extrême & Phénomènes Atmosphériques</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2373,7 +2352,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Emergency weather response simulation, interpreting climate trend infographics, TOEIC Listening practice (Part 4 weather bulletins).</span>
@@ -2392,7 +2371,7 @@
           <span class="leading-relaxed">Passive voice in technical crisis reporting (Power lines were severed; transport links have been suspended), modals of deduction.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Consonant clusters in meteorological terms (draughts, bursts, depths, precipitation).</span>
         </div>
       </div>
@@ -2401,16 +2380,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            07
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">07
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Sustainable Cities & Low-Emission Urban Mobility</span>
             <span class="lang-fr">Villes Durables & Mobilités Urbaines Propres</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2424,7 +2401,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Redesigning an urban transport corridor, comparing European transit models, TOEIC Reading practice (Part 7 urban proposals).</span>
@@ -2443,7 +2420,7 @@
           <span class="leading-relaxed">Quantifiers and determiners (a great deal of, fewer vehicles vs. less pollution), complex noun phrases.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Contrastive sentence stress when comparing comparative urban statistics.</span>
         </div>
       </div>
@@ -2452,16 +2429,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            08
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">08
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Building & Supporting Environmental Arguments</span>
             <span class="lang-fr">Construction & Défense d'Arguments Écologiques</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2475,7 +2450,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">The Great Carbon Tax Debate, rapid-fire argument rebuttal pairs, analyzing argumentative rhetorical strategies in TED-style talks.</span>
@@ -2494,7 +2469,7 @@
           <span class="leading-relaxed">Verbs followed by gerunds vs. infinitives (advocate implementing, fail to address), diplomatic concession markers (While I concede that...).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Diplomatic vs. aggressive intonation patterns during intellectual disagreement.</span>
         </div>
       </div>
@@ -2503,16 +2478,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            09
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">09
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Biodiversity in Urban Areas & Transport Hubs</span>
             <span class="lang-fr">Biodiversité Urbaine & Pôles de Transport</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session • Prep FE2
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session • Prep FE2
         </span>
       </div>
 
@@ -2526,7 +2499,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Airport eco-corridor feasibility study, group rehearsal of the FE2 Climate Resilience Redesign, peer feedback rubric check.</span>
@@ -2545,7 +2518,7 @@
           <span class="leading-relaxed">Complex relative clauses (defining vs. non-defining), dependent prepositions following nouns and adjectives.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Word stress in biological and environmental terminology.</span>
         </div>
       </div>
@@ -2554,16 +2527,14 @@
     <div class="p-4 rounded-none border border-amber-300 bg-amber-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            10
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">10
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FORMATIVE EVALUATION 2 (FE2) — Climate Resilience Redesign</span>
             <span class="lang-fr">ÉVALUATION FORMATIVE 2 (EF2) — Résilience Climatique</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">
-          Oral Evaluation • FE2
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">Oral Evaluation • FE2
         </span>
       </div>
 
@@ -2577,7 +2548,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">5-stage oral tutorial: Welcome (2m), Resilience Pitch (12m), Cross-Examination & Q&A (8m), Portfolio review (4m), Feedback & marks (4m).</span>
@@ -2596,7 +2567,7 @@
           <span class="leading-relaxed">Deployment of complex relative clauses, passive voice in crisis contexts, and gerund/infinitive precision.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Fluency, professional tempo, clear thought groups, and confident audience contact.</span>
         </div>
       </div>
@@ -2608,7 +2579,7 @@
         <!-- Module 3 -->
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-none bg-indigo-600"></span>
+            <span class="w-2.5 h-2.5 rounded-none bg-[#009FE3]"></span>
             <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
               <span class="lang-en">Module 3: Innovation, Society &amp; Emerging Technologies (Sessions 11–15)</span>
               <span class="lang-fr">Module 3 : Innovation, Société &amp; Technologies Émergentes (Séances 11–15)</span>
@@ -2619,16 +2590,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            11
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">11
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Everyday AI & Workplace Automation</span>
             <span class="lang-fr">IA Quotidienne & Automatisation Professionnelle</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2642,7 +2611,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">AI workplace impact audit, evaluating algorithm bias case studies, TOEIC Part 5 & 6 sentence completion practice on tech vocabulary.</span>
@@ -2661,7 +2630,7 @@
           <span class="leading-relaxed">Passive voice in process descriptions (Data is ingested, processed, and validated), verbs of speculation (tend to, be bound to).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Syllable reduction in tech terms ('algorithm, tech'nology, au'tomaton, au'tonomous).</span>
         </div>
       </div>
@@ -2670,16 +2639,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            12
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">12
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Future Mobility & Clean Energy Transport</span>
             <span class="lang-fr">Mobilités du Futur & Énergies Propres</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2693,7 +2660,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Technology lifecycle analysis, investment pitch simulation for regional clean transport networks, TOEIC listening practice (Part 3).</span>
@@ -2712,7 +2679,7 @@
           <span class="leading-relaxed">Expressing future probability (is projected to become viable by 2035), modifiers of degree (substantially higher, marginal improvement).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Linking sounds in compound technical terms (clean-energy, fuel-cell-powered).</span>
         </div>
       </div>
@@ -2721,16 +2688,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            13
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">13
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Technology Ethics & Algorithmic Governance</span>
             <span class="lang-fr">Éthique Technologique & Gouvernance Numérique</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -2744,7 +2709,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Oxford-style debate on AI regulation, drafting an Ethical Charter for emerging technologies, case study on passenger profiling.</span>
@@ -2763,7 +2728,7 @@
           <span class="leading-relaxed">Inversion for formal emphasis (Not only does the algorithm introduce bias, but it also...), concession markers (whereas, albeit).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Pitch variation and sentence stress for rhetorical debate impact.</span>
         </div>
       </div>
@@ -2772,16 +2737,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            14
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">14
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Biometrics, Digital Passports & Passenger Journey</span>
             <span class="lang-fr">Biométrie, Passeports Numériques & Parcours Passager</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session • Prep FE3
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session • Prep FE3
         </span>
       </div>
 
@@ -2795,7 +2758,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Designing a seamless airport terminal checkpoint, dry run of the FE3 Emerging Technology Presentation, peer rubric evaluation.</span>
@@ -2814,7 +2777,7 @@
           <span class="leading-relaxed">Dependent prepositions and collocations (comply with regulations, susceptible to cyberattacks, prioritize security over convenience).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Natural rhythm and thought groups in formal presentation delivery.</span>
         </div>
       </div>
@@ -2823,16 +2786,14 @@
     <div class="p-4 rounded-none border border-amber-300 bg-amber-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            15
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">15
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FORMATIVE EVALUATION 3 (FE3) — Emerging Technology Presentation</span>
             <span class="lang-fr">ÉVALUATION FORMATIVE 3 (EF3) — Technologies Émergentes</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">
-          Oral Evaluation • FE3
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">Oral Evaluation • FE3
         </span>
       </div>
 
@@ -2846,7 +2807,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">5-stage oral tutorial: Welcome (2m), Technology Pitch (12m), Critical Q&A (8m), Portfolio review (4m), Semester feedback (4m).</span>
@@ -2865,7 +2826,7 @@
           <span class="leading-relaxed">Use of emphatic inversion, complex modal verbs of probability, and technical passive descriptions.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">High intelligibility, persuasive intonation, and spontaneous responses to teacher challenges.</span>
         </div>
       </div>
@@ -2877,7 +2838,7 @@
         <!-- Consolidation & Final FE -->
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-none bg-purple-600"></span>
+            <span class="w-2.5 h-2.5 rounded-none bg-[#009FE3]"></span>
             <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
               <span class="lang-en">Semester Consolidation &amp; Final Evaluation (Sessions 16–17)</span>
               <span class="lang-fr">Consolidation du Semestre &amp; Évaluation Finale (Séances 16–17)</span>
@@ -2888,16 +2849,14 @@
     <div class="p-4 rounded-none border border-blue-300 bg-blue-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            16
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">16
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Global Semester Revision, Portfolio Clinic & Oral Workshop</span>
             <span class="lang-fr">Révision Générale, Atelier Portfolio & Préparation Finale</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-blue-600 text-white">
-          Consolidation Workshop
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-[#009FE3] text-white">Consolidation Workshop
         </span>
       </div>
 
@@ -2911,7 +2870,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">3-Team Grand Prix Language Quiz, portfolio peer sign-off clinic, rapid-fire oral simulations of professional meetings.</span>
@@ -2930,25 +2889,23 @@
           <span class="leading-relaxed">Eradication of common spoken errors (uncountable nouns, false friends, mixed conditionals, causative structures).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Focus on syllable stress, rhythm, and international intelligibility under timed examination pressure.</span>
         </div>
       </div>
     </div>
   
-    <div class="p-4 rounded-none border border-purple-300 bg-purple-50/25 space-y-3 transition-all hover:border-slate-300">
+    <div class="p-4 rounded-none border border-sky-300 bg-sky-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            17
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">17
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FINAL SUMMATIVE EVALUATION & GO / NO-GO PROFILE VALIDATION</span>
             <span class="lang-fr">ÉVALUATION SOMMATIVE TERMINALE & VALIDATION GO / NO GO</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-purple-600 text-white">
-          Final Validation • Go / No-Go
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-[#009FE3] text-white">Final Validation • Go / No-Go
         </span>
       </div>
 
@@ -2962,7 +2919,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Final individual/paired oral interview with jury, comprehensive portfolio assessment, teaching team deliberation, and progression sign-off.</span>
@@ -2981,7 +2938,7 @@
           <span class="leading-relaxed">Consolidated mastery of basic and complex structural patterns with consistent self-correction.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Clear, intelligible pronunciation aligned with CEFR B2 independent operational proficiency.</span>
         </div>
       </div>
@@ -2995,7 +2952,7 @@
       <div class="track-at-only space-y-6">
         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
           <h3 class="text-sm font-semibold text-slate-900 uppercase tracking-wide flex items-center gap-2">
-            <span>✈️</span>
+            <span></span>
             <span class="lang-en">Technical English (AT • LV121E) — Full 17-Session Programme</span>
             <span class="lang-fr">Anglais Technique (AT • LV121E) — Programme Intégral en 17 Séances</span>
           </h3>
@@ -3005,7 +2962,7 @@
         <!-- Module 1 -->
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-none bg-blue-600"></span>
+            <span class="w-2.5 h-2.5 rounded-none bg-[#009FE3]"></span>
             <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
               <span class="lang-en">Module 1: Aerodromes, Air Traffic &amp; Surface Operations (Sessions 01–05)</span>
               <span class="lang-fr">Module 1 : Aérodromes, Circulation Aérienne &amp; Opérations de Piste (Séances 01–05)</span>
@@ -3016,16 +2973,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            01
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">01
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Introduction, Aviation Survey & Regulatory Modals</span>
             <span class="lang-fr">Introduction, Panorama Aéronautique & Modaux Réglementaires</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3039,7 +2994,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Aviation current events warm-up, unruly passenger policy debate, customer-service disruption role-play under EU261 regulations, 60-second spoken policy briefing.</span>
@@ -3058,7 +3013,7 @@
           <span class="leading-relaxed">Regulatory modals of authority (must, must not, is required to, is authorized to, may not, shall).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Syllable stress in aeronautical terms ('apron, 'runway, 'turboprop, 'diverted).</span>
         </div>
       </div>
@@ -3067,16 +3022,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            02
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">02
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Passenger Journey & Airfield Surface Movement</span>
             <span class="lang-fr">Parcours Passager & Circulation en Aire de Manœuvre</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3090,7 +3043,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Passenger concourse flow diagramming, airfield surface map navigation, unauthorized airside access de-escalation role-play, 60-second magnetic heading briefing.</span>
@@ -3109,7 +3062,7 @@
           <span class="leading-relaxed">Spatial prepositions of point, surface, and movement (at the holding point, on the apron, taxiing via Charlie, lining up on Runway 26).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">NATO phonetic alphabet pronunciation and precision in numerical runway headings (tree, fife, niner).</span>
         </div>
       </div>
@@ -3118,16 +3071,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            03
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">03
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Ground Handling, Apron Operations & Turnaround</span>
             <span class="lang-fr">Assistance en Escale & Chronologie du Demi-Tour Avion</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3141,7 +3092,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Identifying airside vehicles from functional diagrams, sequencing turnaround milestones on a Gantt chart, ramp delay negotiation role-play, 60-second shift handover briefing.</span>
@@ -3160,7 +3111,7 @@
           <span class="leading-relaxed">Time linkers and sequential markers (simultaneously, prior to, upon completion of), expressing cause and effect in ramp delays.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Clear distinction between operational acronyms (GPU vs. APU, AODB, GSE).</span>
         </div>
       </div>
@@ -3169,16 +3120,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            04
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">04
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Jobs in Aviation & Institutional Jurisdiction</span>
             <span class="lang-fr">Métiers de l'Aérien & Juridictions Institutionnelles</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session • Prep FE1
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session • Prep FE1
         </span>
       </div>
 
@@ -3192,7 +3141,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Aviation career matrix classification, inter-role operational shift handover simulation, preparing the FE1 Airport Technical Profile in pairs.</span>
@@ -3211,7 +3160,7 @@
           <span class="leading-relaxed">Formulaic formulas of responsibility ("be responsible for + -ing", "be tasked with + noun", "fall under the jurisdiction of").</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Syllable stress in multi-syllabic professional titles (ad-min-is-'tra-tion, in-'spec-tor, co-'or-di-na-tor).</span>
         </div>
       </div>
@@ -3220,16 +3169,14 @@
     <div class="p-4 rounded-none border border-amber-300 bg-amber-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            05
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">05
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FORMATIVE EVALUATION 1 (FE1) — Technical Airport Profile</span>
             <span class="lang-fr">ÉVALUATION FORMATIVE 1 (EF1) — Profil Technique d'Aéroport</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">
-          Oral Evaluation • FE1
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">Oral Evaluation • FE1
         </span>
       </div>
 
@@ -3243,7 +3190,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">5-stage oral tutorial roadmap: Welcome & setup (2m), Airport Technical Analysis (12m), Technical Q&A (8m), Portfolio review (4m), Immediate feedback (4m).</span>
@@ -3262,7 +3209,7 @@
           <span class="leading-relaxed">Controlled deployment of spatial prepositions, regulatory modals, and formal cause-and-effect links.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Compliance with ICAO Level 4/5 pronunciation descriptors, avoiding ambiguities in numbers and headings.</span>
         </div>
       </div>
@@ -3285,16 +3232,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            06
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">06
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Aerodynamics & Fundamental Flight Principles</span>
             <span class="lang-fr">Aérodynamique & Principes Fondamentaux du Vol</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3308,7 +3253,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Airflow vector diagramming, pilot-to-engineer aerodynamic flight control briefing, analyzing stall dynamics and aerodynamic recovery procedures.</span>
@@ -3327,7 +3272,7 @@
           <span class="leading-relaxed">Zero and first conditionals in flight physics (If the angle of attack exceeds critical AoA, the wing stalls), cause-and-effect connectors.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Accurate pronunciation of flight physics nouns ('chord, ae-ro-'dy-na-mics, 'drag, e-qui-'li-bri-um).</span>
         </div>
       </div>
@@ -3336,16 +3281,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            07
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">07
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Aircraft Anatomy: Structure & Systems</span>
             <span class="lang-fr">Anatomie de l'Aéronef : Structures & Systèmes</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3359,7 +3302,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Cockpit and fuselage exterior diagram labelling, walkaround inspection simulation reporting airframe damage, Minimum Equipment List (MEL) dispatch check.</span>
@@ -3378,7 +3321,7 @@
           <span class="leading-relaxed">Spatial and functional descriptors (located along the trailing edge of the wing, designed to increase camber during low-speed approach).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Stress in aircraft components ('aileron, 'rudder, 'fuselage, em-pen-'nage).</span>
         </div>
       </div>
@@ -3387,16 +3330,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            08
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">08
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Commercial Aircraft Families & Airline Fleet Economics</span>
             <span class="lang-fr">Familles d'Avions Commerciaux & Flottes des Compagnies</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3410,7 +3351,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Aircraft specification comparison challenge, simulated Airline Fleet Selection Committee pitch, evaluating fuel-burn and seat-mile costs.</span>
@@ -3429,7 +3370,7 @@
           <span class="leading-relaxed">Comparative and superlative structures with modifiers (substantially lower operating cost, marginally longer range, significantly quieter engines).</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Numerical aircraft designations (A-three-fifty, Boeing seven-eight-seven).</span>
         </div>
       </div>
@@ -3438,16 +3379,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            09
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">09
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Landmark Aviation Accidents & Technical Causal Analysis</span>
             <span class="lang-fr">Accidents Aéronautiques Majeurs & Analyse Causale</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session • Prep FE2
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session • Prep FE2
         </span>
       </div>
 
@@ -3461,7 +3400,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">15-minute collaborative group research sprint on an assigned accident, delivering a 5-minute technical safety debrief to peers, rehearsal for FE2.</span>
@@ -3480,7 +3419,7 @@
           <span class="leading-relaxed">Narrative past tenses in chronological investigations (Past Simple, Past Continuous, Past Perfect), modal verbs of past deduction.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Syllable stress in investigative terminology (in-ves-ti-'ga-tion, ca-tas-'tro-phic, 'cri-ti-cal).</span>
         </div>
       </div>
@@ -3489,16 +3428,14 @@
     <div class="p-4 rounded-none border border-amber-300 bg-amber-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            10
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">10
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FORMATIVE EVALUATION 2 (FE2) — Aircraft & Airlines Profile</span>
             <span class="lang-fr">ÉVALUATION FORMATIVE 2 (EF2) — Profil d'Aéronef & Compagnie</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">
-          Oral Evaluation • FE2
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">Oral Evaluation • FE2
         </span>
       </div>
 
@@ -3512,7 +3449,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">5-stage oral tutorial: Welcome (2m), Technical Aircraft Presentation (12m), Technical Cross-Examination (8m), Portfolio review (4m), Marking & feedback (4m).</span>
@@ -3531,7 +3468,7 @@
           <span class="leading-relaxed">Controlled deployment of comparative metrics, flight physics conditionals, and narrative past tenses.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Intelligible technical delivery matching ICAO Level 4/5 operational standards.</span>
         </div>
       </div>
@@ -3543,7 +3480,7 @@
         <!-- Module 3 -->
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-none bg-indigo-600"></span>
+            <span class="w-2.5 h-2.5 rounded-none bg-[#009FE3]"></span>
             <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
               <span class="lang-en">Module 3: Health, Meteorology, Safety &amp; Security (Sessions 11–15)</span>
               <span class="lang-fr">Module 3 : Santé, Météo, Sécurité &amp; Sûreté (Séances 11–15)</span>
@@ -3554,16 +3491,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            11
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">11
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Health & Human Factors in Aviation</span>
             <span class="lang-fr">Santé & Facteurs Humains en Aéronautique</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3577,7 +3512,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Pilot fatigue case study analysis, simulated in-flight medical diversion decision challenge under fuel/runway constraints, applying the IMSAFE framework.</span>
@@ -3596,7 +3531,7 @@
           <span class="leading-relaxed">Conditionals of operational urgency (In the event that the captain becomes incapacitated, the first officer shall...), reporting verbs.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Stress in aeromedical terms ('hypothermia, hy'poxia, car-dio-pul-mo-'na-ry).</span>
         </div>
       </div>
@@ -3605,16 +3540,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            12
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">12
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Meteorology & Severe Weather in Commercial Aviation</span>
             <span class="lang-fr">Météorologie & Aléas Climatiques Sévères</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3628,7 +3561,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Live METAR/TAF decoding workshop, weather diversion and holding pattern simulation under fuel constraints, historical weather accident debrief.</span>
@@ -3647,7 +3580,7 @@
           <span class="leading-relaxed">Passive voice in weather briefings (Runway 09R was closed owing to standing water; departures were suspended), conditional routing formulas.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Standard ICAO meteorological terminology pronunciation (visibility, ceiling, gusts, knots).</span>
         </div>
       </div>
@@ -3656,16 +3589,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            13
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">13
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Aviation Safety vs. Security: Airport Checks & Aircraft Protection</span>
             <span class="lang-fr">Sécurité des Vols vs. Sûreté Aéroportuaire</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session
         </span>
       </div>
 
@@ -3679,7 +3610,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Comparing safety vs. security incident case studies, pre-flight cockpit security search walkthrough, crisis coordination role-play between security teams and airport ops.</span>
@@ -3698,7 +3629,7 @@
           <span class="leading-relaxed">Connecting words for contrast (whereas safety encompasses mechanical reliability, security addresses criminal intent), passive modal constructions.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Differentiating /s/ and /ʃ/ sounds in safety and security terminology.</span>
         </div>
       </div>
@@ -3707,16 +3638,14 @@
     <div class="p-4 rounded-none border border-slate-200 bg-white space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            14
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">14
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Global Semester Review & 3-Team Aviation Quiz</span>
             <span class="lang-fr">Révision Globale & Grand Quiz Aéronautique à 3 Équipes</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">
-          Teaching Session • Prep FE3
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-100 text-slate-700 border border-slate-300">Teaching Session • Prep FE3
         </span>
       </div>
 
@@ -3730,7 +3659,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Competitive 3-team Aviation Grand Prix Quiz, media briefing role-play rehearsal, mock aggressive journalist cross-examinations.</span>
@@ -3749,7 +3678,7 @@
           <span class="leading-relaxed">Diplomatic response formulas (At this stage of the investigation, we cannot confirm that hypothesis), hypothetical conditionals.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Confident, measured delivery pacing under simulated high-pressure media scrutiny.</span>
         </div>
       </div>
@@ -3758,16 +3687,14 @@
     <div class="p-4 rounded-none border border-amber-300 bg-amber-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            15
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">15
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FORMATIVE EVALUATION 3 (FE3) — Aviation Current Events Press Briefing</span>
             <span class="lang-fr">ÉVALUATION FORMATIVE 3 (EF3) — Conférence de Presse Aéronautique</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">
-          Oral Evaluation • FE3
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-amber-600 text-white">Oral Evaluation • FE3
         </span>
       </div>
 
@@ -3781,7 +3708,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">5-stage oral tutorial: Welcome (2m), Press Briefing (12m), Press Q&A & De-escalation (8m), Portfolio review (4m), Semester final feedback (4m).</span>
@@ -3800,7 +3727,7 @@
           <span class="leading-relaxed">Controlled deployment of diplomatic passive constructions, cause-and-effect links, and condition markers.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Exemplary operational intelligibility and calm, assertive vocal delivery complying with ICAO Level 4/5.</span>
         </div>
       </div>
@@ -3812,7 +3739,7 @@
         <!-- Consolidation & Final FE -->
         <div class="space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-none bg-purple-600"></span>
+            <span class="w-2.5 h-2.5 rounded-none bg-[#009FE3]"></span>
             <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
               <span class="lang-en">Semester Consolidation &amp; Final Evaluation (Sessions 16–17)</span>
               <span class="lang-fr">Consolidation du Semestre &amp; Évaluation Finale (Séances 16–17)</span>
@@ -3823,16 +3750,14 @@
     <div class="p-4 rounded-none border border-blue-300 bg-blue-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">
-            16
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-slate-800 text-white">16
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">Comprehensive Technical English Revision & ICAO Descriptors Clinic</span>
             <span class="lang-fr">Révision Technique Approfondie & Atelier Critères OACI</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-blue-600 text-white">
-          Consolidation Workshop
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-[#009FE3] text-white">Consolidation Workshop
         </span>
       </div>
 
@@ -3846,7 +3771,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Paired ICAO diagnostic simulations, non-routine emergency scenario role-plays (engine flameout, medical diversion, gear malfunction), portfolio validation check.</span>
@@ -3865,25 +3790,23 @@
           <span class="leading-relaxed">Operational clarity, eradication of ambiguous phrasing, standardized phraseology compliance.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">Readily intelligible international pronunciation under high-workload simulated conditions.</span>
         </div>
       </div>
     </div>
   
-    <div class="p-4 rounded-none border border-purple-300 bg-purple-50/25 space-y-3 transition-all hover:border-slate-300">
+    <div class="p-4 rounded-none border border-sky-300 bg-sky-50/25 space-y-3 transition-all hover:border-slate-300">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">
-            17
+          <span class="w-7 h-7 rounded-none font-mono font-bold text-xs flex items-center justify-center bg-amber-600 text-white">17
           </span>
           <h4 class="text-xs sm:text-sm font-bold text-slate-900">
             <span class="lang-en">FINAL SUMMATIVE EVALUATION & GO / NO-GO SEMESTER VALIDATION</span>
             <span class="lang-fr">ÉVALUATION SOMMATIVE TERMINALE & VALIDATION GO / NO GO</span>
           </h4>
         </div>
-        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-purple-600 text-white">
-          Final Validation • Go / No-Go
+        <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-[#009FE3] text-white">Final Validation • Go / No-Go
         </span>
       </div>
 
@@ -3897,7 +3820,7 @@
       <div class="p-2.5 rounded-none bg-slate-50 border border-slate-100 text-[11.5px] text-slate-700 leading-relaxed flex items-start gap-2">
         <span class="font-bold text-slate-900 shrink-0">
           <span class="lang-en">Activities:</span>
-          <span class="lang-fr">🎯 Activités :</span>
+          <span class="lang-fr">Activités :</span>
         </span>
         <span>
           <span class="lang-en">Final technical oral interview with jury, comprehensive portfolio check, teaching team deliberation, and progression sign-off.</span>
@@ -3916,7 +3839,7 @@
           <span class="leading-relaxed">Consistent structural control of both simple and complex patterns under operational pressure.</span>
         </div>
         <div class="p-2 rounded-none bg-amber-50/70 border border-amber-100/90 text-amber-950">
-          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">🎙️ Pronunciation &amp; Standards</span>
+          <span class="font-bold block text-[10px] uppercase text-amber-800 mb-0.5">Pronunciation &amp; Standards</span>
           <span class="leading-relaxed">International ICAO operational intelligibility (Level 4/5 benchmark).</span>
         </div>
       </div>
@@ -3940,11 +3863,11 @@
       if (!container) return;
       if (lang === 'fr') {
         container.classList.add('lang-fr');
-        if (btnFr) btnFr.className = "px-2.5 py-1 rounded-none transition-all cursor-pointer bg-blue-600 text-white font-bold";
+        if (btnFr) btnFr.className = "px-2.5 py-1 rounded-none transition-all cursor-pointer bg-[#009FE3] text-white font-bold";
         if (btnEn) btnEn.className = "px-2.5 py-1 rounded-none transition-all cursor-pointer text-slate-600 hover:text-slate-900";
       } else {
         container.classList.remove('lang-fr');
-        if (btnEn) btnEn.className = "px-2.5 py-1 rounded-none transition-all cursor-pointer bg-blue-600 text-white font-bold";
+        if (btnEn) btnEn.className = "px-2.5 py-1 rounded-none transition-all cursor-pointer bg-[#009FE3] text-white font-bold";
         if (btnFr) btnFr.className = "px-2.5 py-1 rounded-none transition-all cursor-pointer text-slate-600 hover:text-slate-900";
       }
       try { localStorage.setItem('gsea_presentation_lang', lang); } catch (e) {}
@@ -4124,52 +4047,52 @@ const PORTFOLIO_SUMMARY_DATA = {
   ],
   "grammarTrapsCaught": [
     {
-      "title": "🛡️ Safety vs. Security in English",
+      "title": " Safety vs. Security in English",
       "track": "at",
       "rule": "French 'Sécurité' splits into two distinct operational English terms. Never confuse them: 'Safety' prevents unintentional accidents and hazards; 'Security' protects against intentional human threats and attacks.",
-      "correctExample": "✅ \"Aviation safety deals with bird strikes and de-icing; aviation security handles passenger screening, CT scanners, and hijackings.\""
+      "correctExample": " \"Aviation safety deals with bird strikes and de-icing; aviation security handles passenger screening, CT scanners, and hijackings.\""
     },
     {
-      "title": "❌ 'Luggages' and 'Trainings' do NOT exist!",
+      "title": " 'Luggages' and 'Trainings' do NOT exist!",
       "track": "ag",
       "rule": "Both 'luggage' and 'training' are uncountable nouns in English. Never add an 's'. Use 'pieces of luggage' or 'training courses'.",
-      "correctExample": "✅ \"We checked three pieces of luggage and completed our training course on ramp safety.\""
+      "correctExample": " \"We checked three pieces of luggage and completed our training course on ramp safety.\""
     },
     {
-      "title": "📍 Spatial Prepositions: At vs. In vs. On vs. Through",
+      "title": " Spatial Prepositions: At vs. In vs. On vs. Through",
       "track": "all",
       "rule": "Use 'at' for specific nodes and facilities (at the gate, at the checkpoint), 'in' for enclosed spaces (in the concourse, in the cabin), 'on' for pavement surfaces (on the apron, on Runway 14L), and 'through/along' for movement.",
-      "correctExample": "✅ \"Passengers wait in the concourse, board at gate 12, walk along the jet bridge, while the aircraft holds on taxiway Bravo.\""
+      "correctExample": " \"Passengers wait in the concourse, board at gate 12, walk along the jet bridge, while the aircraft holds on taxiway Bravo.\""
     },
     {
-      "title": "🗣️ Pronunciation Trap: Alternate (Verb vs. Noun)",
+      "title": " Pronunciation Trap: Alternate (Verb vs. Noun)",
       "track": "at",
       "rule": "Word stress changes with grammatical function: the verb 'to alternate' is stressed /ˈɔːl.tər.neɪt/, but the noun/adjective 'an alternate airport' is pronounced /ɔːlˈtɜː.nət/.",
-      "correctExample": "✅ \"If weather drops below minimums at Toulouse, the captain will divert to an alternate airport.\""
+      "correctExample": " \"If weather drops below minimums at Toulouse, the captain will divert to an alternate airport.\""
     },
     {
-      "title": "🗣️ Pronunciation Trap: Itinerary",
+      "title": " Pronunciation Trap: Itinerary",
       "track": "ag",
       "rule": "Multiple students flagged pronunciation difficulty with 'itinerary'. Stress is on the second syllable: /aɪˈtɪn.ər.ər.i/ (eye-TIN-er-uh-ree).",
-      "correctExample": "✅ \"Could you please confirm our flight itinerary before we head to the boarding gate?\""
+      "correctExample": " \"Could you please confirm our flight itinerary before we head to the boarding gate?\""
     },
     {
-      "title": "⏱️ Reported Speech Backshift & Time References",
+      "title": " Reported Speech Backshift & Time References",
       "track": "ag",
       "rule": "When reporting past dialogue, tenses shift back (present -> past, past -> past perfect; will -> would), and time adverbs shift ('today' -> 'that day', 'yesterday' -> 'the day before', 'tomorrow' -> 'the following day').",
-      "correctExample": "✅ \"He said he was running on empty that day and would take the train the following morning.\""
+      "correctExample": " \"He said he was running on empty that day and would take the train the following morning.\""
     },
     {
-      "title": "⚙️ Causative Verbs: Make vs. Have vs. Get vs. Require",
+      "title": " Causative Verbs: Make vs. Have vs. Get vs. Require",
       "track": "ag",
       "rule": "When causing or assigning an action: 'make + person + bare infinitive' (compulsory requirement), 'have + person + bare infinitive' (standard task assignment), 'get + person + TO infinitive' (persuasion), and 'require + person + TO infinitive' (official policy).",
-      "correctExample": "✅ \"The port authority made cruise lines cap passenger numbers, and got local operators to stagger their excursions.\""
+      "correctExample": " \"The port authority made cruise lines cap passenger numbers, and got local operators to stagger their excursions.\""
     },
     {
-      "title": "⏱️ Past Simple vs. Present Perfect in Operational Reports",
+      "title": " Past Simple vs. Present Perfect in Operational Reports",
       "track": "at",
       "rule": "Use Past Simple for completed past events at a specific time ('the flight landed at 14:15'); use Present Perfect when the completed event has a direct operational result on current apron status ('the aircraft has landed, so the pushback tug can connect').",
-      "correctExample": "✅ \"The refueler has finished servicing the aircraft, so the ground crew can remove the chocks.\""
+      "correctExample": " \"The refueler has finished servicing the aircraft, so the ground crew can remove the chocks.\""
     }
   ],
   "cohortReflections": {
@@ -4262,7 +4185,7 @@ const PORTFOLIO_SUMMARY_DATA = {
       if (!data) {
         bodyEl.innerHTML = `
           <div class="p-8 text-center text-slate-500 bg-white rounded-none border border-slate-200">
-            <span class="text-3xl block mb-2">📊</span>
+            <span class="text-3xl block mb-2"></span>
             <h4 class="font-bold text-slate-800 text-sm">Portfolio Summary Pending</h4>
             <p class="text-xs text-slate-500 mt-1">Student submissions are being collected. The cohort summary will appear here shortly.</p>
           </div>
@@ -4312,19 +4235,19 @@ const PORTFOLIO_SUMMARY_DATA = {
           <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5 p-2 bg-slate-100 rounded-none border border-slate-200">
             <div class="flex items-center gap-2 self-start sm:self-auto px-1">
               <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Viewing:</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border ${activeFilter ==='at'?'bg-emerald-50 text-emerald-800 border-emerald-300': (activeFilter ==='ag'?'bg-indigo-50 text-indigo-800 border-indigo-300':'bg-white text-slate-800 border-slate-300')}">
-                ${activeFilter === 'all' ? '🌐 All Tracks Combined' : (activeFilter === 'at' ? 'LV121E Technical English (AT)' : 'LV101E General English (AG)')}
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-none border ${activeFilter ==='at'?'bg-emerald-50 text-emerald-800 border-emerald-300': (activeFilter ==='ag'?'bg-sky-50 text-slate-900 border-sky-300':'bg-white text-slate-800 border-slate-300')}">
+                ${activeFilter === 'all' ? ' All Tracks Combined' : (activeFilter === 'at' ? 'LV121E Technical English (AT)' : 'LV101E General English (AG)')}
               </span>
             </div>
             <div class="w-full sm:w-auto grid grid-cols-3 gap-1 bg-slate-200/90 p-1 rounded-none text-xs font-bold">
               <button onclick="window.setPortfolioTrackFilter('all')" class="py-1.5 px-3 rounded-none transition-all cursor-pointer text-center ${activeFilter ==='all'?'bg-white text-slate-900 font-bold':'text-slate-600 hover:text-slate-900 hover:bg-white/40'}">
-                🌐 All Tracks
+                 All Tracks
               </button>
               <button onclick="window.setPortfolioTrackFilter('at')" class="py-1.5 px-3 rounded-none transition-all cursor-pointer text-center ${activeFilter ==='at'?'bg-emerald-600 text-white font-bold':'text-slate-600 hover:text-emerald-800 hover:bg-white/40'}">
-                ✈️ AT Technical
+                 AT Technical
               </button>
-              <button onclick="window.setPortfolioTrackFilter('ag')" class="py-1.5 px-3 rounded-none transition-all cursor-pointer text-center ${activeFilter ==='ag'?'bg-indigo-600 text-white font-bold':'text-slate-600 hover:text-indigo-800 hover:bg-white/40'}">
-                🗣️ AG General
+              <button onclick="window.setPortfolioTrackFilter('ag')" class="py-1.5 px-3 rounded-none transition-all cursor-pointer text-center ${activeFilter ==='ag'?'bg-[#009FE3] text-white font-bold':'text-slate-600 hover:text-slate-900 hover:bg-white/40'}">
+                 AG General
               </button>
             </div>
           </div>
@@ -4333,7 +4256,7 @@ const PORTFOLIO_SUMMARY_DATA = {
           <div class="p-5 rounded-none bg-white border border-slate-200 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-none bg-blue-600 text-white flex items-center justify-center font-bold text-xs">1</span>
+                <span class="w-6 h-6 rounded-none bg-[#009FE3] text-white flex items-center justify-center font-bold text-xs">1</span>
                 <h4 class="font-bold text-slate-900 text-sm">Top Emerging Keywords &amp; Technical Distinctions (${filteredBuzzwords.length})</h4>
               </div>
               <span class="text-[10px] font-mono uppercase bg-blue-50 text-blue-700 px-2 py-0.5 rounded-none font-bold">Curated Summary</span>
@@ -4350,10 +4273,10 @@ const PORTFOLIO_SUMMARY_DATA = {
                         <div class="flex items-center gap-1.5 flex-wrap">
                           <span class="font-bold text-xs text-slate-900">${b.term}</span>
                           ${b.track === 'at'
-                            ? '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">✈️ AT</span>'
-                            : '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 shrink-0">🗣️ AG</span>'}
+                            ? '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">AT</span>'
+                            : '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-sky-100 text-slate-900 border border-sky-200 shrink-0">AG</span>'}
                         </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-white text-indigo-700 border border-indigo-200 shrink-0">${b.frequency}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-white text-[#0284c7] border border-sky-200 shrink-0">${b.frequency}</span>
                       </div>
                       <span class="text-[10px] uppercase font-bold text-slate-400 block mt-1">${b.category}</span>
                       <p class="text-[11.5px] text-slate-700 leading-relaxed mt-1">${b.definition}</p>
@@ -4384,8 +4307,8 @@ const PORTFOLIO_SUMMARY_DATA = {
                       <div class="flex items-center justify-between gap-2 mb-1">
                         <h5 class="text-xs font-bold text-rose-950">${gt.title}</h5>
                         ${gt.track === 'at'
-                          ? '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">✈️ AT</span>'
-                          : '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 shrink-0">🗣️ AG</span>'}
+                          ? '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">AT</span>'
+                          : '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-sky-100 text-slate-900 border border-sky-200 shrink-0">AG</span>'}
                       </div>
                       <p class="text-[11px] text-slate-700 mt-1 leading-relaxed">${gt.rule}</p>
                     </div>
@@ -4421,7 +4344,7 @@ const PORTFOLIO_SUMMARY_DATA = {
 
               <div class="p-4 rounded-none bg-amber-50/60 border border-amber-200 space-y-2">
                 <h5 class="font-bold text-amber-950 flex items-center gap-1.5">
-                  <span>🎯</span>
+                  <span></span>
                   <span>Direct Link to the FE1 Oral Presentation</span>
                 </h5>
                 <p class="text-[11.5px] text-amber-900 leading-relaxed">
@@ -4435,10 +4358,10 @@ const PORTFOLIO_SUMMARY_DATA = {
           <div class="p-5 rounded-none bg-white border border-slate-200 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-none bg-purple-600 text-white flex items-center justify-center font-bold text-xs">4</span>
+                <span class="w-6 h-6 rounded-none bg-[#009FE3] text-white flex items-center justify-center font-bold text-xs">4</span>
                 <h4 class="font-bold text-slate-900 text-sm">Authentic Cohort Voices — What Your Peers Are Really Saying (${filteredQuotes.length})</h4>
               </div>
-              <span class="text-[10px] font-mono uppercase bg-purple-50 text-purple-700 px-2 py-0.5 rounded-none font-bold">Verbatim Feedback</span>
+              <span class="text-[10px] font-mono uppercase bg-sky-50 text-[#0284c7] px-2 py-0.5 rounded-none font-bold">Verbatim Feedback</span>
             </div>
 
             ${filteredQuotes.length === 0 ? `
@@ -4446,14 +4369,14 @@ const PORTFOLIO_SUMMARY_DATA = {
             ` : `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 ${filteredQuotes.map(q => `
-                  <div class="p-4 rounded-none bg-purple-50/40 border border-purple-200/80 space-y-2.5 flex flex-col justify-between hover:bg-purple-50/70 transition-all">
+                  <div class="p-4 rounded-none bg-sky-50/40 border border-sky-200/80 space-y-2.5 flex flex-col justify-between hover:bg-sky-50/70 transition-all">
                     <div class="space-y-2">
-                      <div class="flex items-center justify-between gap-2 border-b border-purple-200/60 pb-1.5">
+                      <div class="flex items-center justify-between gap-2 border-b border-sky-200/60 pb-1.5">
                         <div class="flex items-center gap-1.5 flex-wrap">
-                          <span class="text-[10.5px] font-bold text-purple-950 uppercase tracking-wide">${q.topic || 'Reflection'}</span>
+                          <span class="text-[10.5px] font-bold text-slate-900 uppercase tracking-wide">${q.topic || 'Reflection'}</span>
                           ${q.track === 'at'
-                            ? '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">✈️ AT</span>'
-                            : '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 shrink-0">🗣️ AG</span>'}
+                            ? '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">AT</span>'
+                            : '<span class="px-1.5 py-0.5 rounded-none text-[9px] font-mono font-bold bg-sky-100 text-slate-900 border border-sky-200 shrink-0">AG</span>'}
                         </div>
                         <span class="text-[10px] font-mono text-slate-400 font-bold">${q.session || 'Module 1'}</span>
                       </div>
@@ -4461,9 +4384,9 @@ const PORTFOLIO_SUMMARY_DATA = {
                         "${q.quote}"
                       </p>
                     </div>
-                    <div class="flex items-center justify-between pt-1 border-t border-purple-100 text-[10px] text-slate-500 font-medium">
-                      <span class="text-purple-900 font-semibold truncate pr-2">💡 ${q.takeaway || 'Key Takeaway'}</span>
-                      <span class="font-mono text-purple-700 font-bold shrink-0">Anonymous Peer Log</span>
+                    <div class="flex items-center justify-between pt-1 border-t border-sky-200 text-[10px] text-slate-500 font-medium">
+                      <span class="text-slate-900 font-semibold truncate pr-2"> ${q.takeaway || 'Key Takeaway'}</span>
+                      <span class="font-mono text-[#0284c7] font-bold shrink-0">Anonymous Peer Log</span>
                     </div>
                   </div>
                 `).join('')}

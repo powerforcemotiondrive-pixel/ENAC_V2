@@ -63,27 +63,21 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Aeronautical Physiology &amp; Operational Safety</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Health, Medical Emergencies &amp; Human Factors'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Common In-Flight Conditions, Crew Fatigue, Circadian Low, Hypoxia &amp; Medical Diversions'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m3card1.jpg'}" alt="${hero.title || 'Aviation Health & Human Factors'}" onerror="this.onerror=null;this.src='images/aas_m3card1.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">Flight Crew / Cabin Crew / En-Route ATCO &amp; Medical Teleconsultation</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -95,7 +89,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Aviation Health News & Quick Check -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -151,7 +145,7 @@
           </div>
 
           <!-- Activity 2: In-Flight Medical Emergencies & Triage Vocabulary -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -183,7 +177,7 @@
           </div>
 
           <!-- Activity 3: Crew & Controller Fatigue, Circadian Rhythms & FTL -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -201,7 +195,7 @@
               ${ftlRules.map(r => `
                 <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-2">
                   <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-none bg-indigo-500"></span>
+                    <span class="w-2 h-2 rounded-none bg-[#009FE3]"></span>
                     <h5 class="text-xs font-bold text-slate-900">${r.concept}</h5>
                   </div>
                   <p class="text-xs text-slate-600 leading-relaxed">${r.definition}</p>
@@ -210,42 +204,42 @@
             </div>
 
             <!-- IMSAFE Self-Assessment Interactive Matrix -->
-            <div class="p-4 bg-indigo-50/60 border border-indigo-200 rounded-none space-y-2">
+            <div class="p-4 bg-sky-50 border border-sky-200 rounded-none space-y-2">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold text-indigo-950 uppercase tracking-wide">The IMSAFE Pre-Flight Fitness Model</span>
-                  <span class="text-[10px] font-bold bg-indigo-200 text-indigo-900 px-2 py-0.5 rounded-none">ICAO Human Performance</span>
+                  <span class="text-xs font-bold text-slate-900 uppercase tracking-wide">The IMSAFE Pre-Flight Fitness Model</span>
+                  <span class="text-[10px] font-bold bg-sky-50 border border-sky-200 text-[#0284c7] px-2 py-0.5 rounded-none">ICAO Human Performance</span>
                 </div>
-                <span class="text-[11px] text-indigo-800 font-semibold">Self-Assessment Standard</span>
+                <span class="text-[11px] text-slate-900 font-semibold">Self-Assessment Standard</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 pt-1 text-xs text-center">
-                <div class="p-2 bg-white rounded-none border border-indigo-100">
-                  <span class="font-bold text-indigo-900 block text-sm">I</span>
+                <div class="p-2 bg-white rounded-none border border-sky-200">
+                  <span class="font-bold text-slate-900 block text-sm">I</span>
                   <span class="font-bold text-slate-800 block text-[11px]">Illness</span>
                   <span class="text-[10px] text-slate-500 block">Symptoms?</span>
                 </div>
-                <div class="p-2 bg-white rounded-none border border-indigo-100">
-                  <span class="font-bold text-indigo-900 block text-sm">M</span>
+                <div class="p-2 bg-white rounded-none border border-sky-200">
+                  <span class="font-bold text-slate-900 block text-sm">M</span>
                   <span class="font-bold text-slate-800 block text-[11px]">Medication</span>
                   <span class="text-[10px] text-slate-500 block">Drowsiness?</span>
                 </div>
-                <div class="p-2 bg-white rounded-none border border-indigo-100">
-                  <span class="font-bold text-indigo-900 block text-sm">S</span>
+                <div class="p-2 bg-white rounded-none border border-sky-200">
+                  <span class="font-bold text-slate-900 block text-sm">S</span>
                   <span class="font-bold text-slate-800 block text-[11px]">Stress</span>
                   <span class="text-[10px] text-slate-500 block">Psychological?</span>
                 </div>
-                <div class="p-2 bg-white rounded-none border border-indigo-100">
-                  <span class="font-bold text-indigo-900 block text-sm">A</span>
+                <div class="p-2 bg-white rounded-none border border-sky-200">
+                  <span class="font-bold text-slate-900 block text-sm">A</span>
                   <span class="font-bold text-slate-800 block text-[11px]">Alcohol</span>
                   <span class="text-[10px] text-slate-500 block">8h bottle-throttle</span>
                 </div>
-                <div class="p-2 bg-white rounded-none border border-indigo-100">
-                  <span class="font-bold text-indigo-900 block text-sm">F</span>
+                <div class="p-2 bg-white rounded-none border border-sky-200">
+                  <span class="font-bold text-slate-900 block text-sm">F</span>
                   <span class="font-bold text-slate-800 block text-[11px]">Fatigue</span>
                   <span class="text-[10px] text-slate-500 block">Cumulative rest?</span>
                 </div>
-                <div class="p-2 bg-white rounded-none border border-indigo-100">
-                  <span class="font-bold text-indigo-900 block text-sm">E</span>
+                <div class="p-2 bg-white rounded-none border border-sky-200">
+                  <span class="font-bold text-slate-900 block text-sm">E</span>
                   <span class="font-bold text-slate-800 block text-[11px]">Eating</span>
                   <span class="text-[10px] text-slate-500 block">Hydration &amp; fuel</span>
                 </div>
@@ -254,7 +248,7 @@
           </div>
 
           <!-- Activity 4: Airborne Medical Diversion Simulation & Decision Guide -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -294,7 +288,7 @@
           </div>
 
           <!-- Activity 5: Aeromedical Physics: Spatial Disorientation, Hypoxia & Emergency Descent -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -321,34 +315,34 @@
             </div>
 
             <!-- Time of Useful Consciousness (TUC) Operational Scale -->
-            <div class="p-3.5 bg-slate-900 text-white rounded-none space-y-2 text-xs">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                <span class="font-bold text-amber-400 uppercase tracking-wider text-[11px]">Time of Useful Consciousness (TUC) Reference Scale</span>
-                <span class="text-slate-400 text-[10px]">ICAO Doc 8984 Manual of Civil Aviation Medicine</span>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 border-t-2 border-t-[#009FE3] text-slate-900 rounded-none space-y-2 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span class="font-mono font-bold text-[#0284c7] uppercase tracking-wider text-[11px]">Time of Useful Consciousness (TUC) Reference Scale</span>
+                <span class="text-slate-500 text-[10px]">ICAO Doc 8984 Manual of Civil Aviation Medicine</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-center">
-                <div class="p-2 bg-slate-800/80 rounded-none border border-slate-700">
-                  <span class="text-slate-400 block text-[10px]">FL 180 (18,000 ft)</span>
-                  <span class="font-bold text-emerald-400 text-xs">20 to 30 mins</span>
+                <div class="p-2 bg-white rounded-none border border-slate-200">
+                  <span class="text-slate-500 block text-[10px]">FL 180 (18,000 ft)</span>
+                  <span class="font-bold text-emerald-700 text-xs">20 to 30 mins</span>
                 </div>
-                <div class="p-2 bg-slate-800/80 rounded-none border border-slate-700">
-                  <span class="text-slate-400 block text-[10px]">FL 250 (25,000 ft)</span>
-                  <span class="font-bold text-amber-400 text-xs">3 to 5 mins</span>
+                <div class="p-2 bg-white rounded-none border border-slate-200">
+                  <span class="text-slate-500 block text-[10px]">FL 250 (25,000 ft)</span>
+                  <span class="font-bold text-amber-800 text-xs">3 to 5 mins</span>
                 </div>
-                <div class="p-2 bg-slate-800/80 rounded-none border border-slate-700">
-                  <span class="text-slate-400 block text-[10px]">FL 350 (35,000 ft)</span>
-                  <span class="font-bold text-orange-400 text-xs">30 to 60 secs</span>
+                <div class="p-2 bg-white rounded-none border border-slate-200">
+                  <span class="text-slate-500 block text-[10px]">FL 350 (35,000 ft)</span>
+                  <span class="font-bold text-[#0284c7] text-xs">30 to 60 secs</span>
                 </div>
-                <div class="p-2 bg-slate-800/80 rounded-none border border-slate-700">
-                  <span class="text-slate-400 block text-[10px]">FL 400 (40,000 ft)</span>
-                  <span class="font-bold text-red-400 text-xs">15 to 20 secs</span>
+                <div class="p-2 bg-white rounded-none border border-slate-200">
+                  <span class="text-slate-500 block text-[10px]">FL 400 (40,000 ft)</span>
+                  <span class="font-bold text-rose-700 text-xs">15 to 20 secs</span>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Activity 6: Medical & Human Factors Consolidation & Syllable Stress -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -365,14 +359,14 @@
             ${pronunciationFocus.length > 0 ? `
               <div class="p-4 bg-slate-50 border border-slate-200 rounded-none space-y-2">
                 <div class="flex items-center gap-2 text-slate-800">
-                  <svg width="15" height="15" class="text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                  <svg width="15" height="15" class="text-[#0284c7] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
                   <h5 class="text-xs sm:text-sm font-bold">Pronunciation Practice: Aeromedical Syllable Stress</h5>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs pt-1">
                   ${pronunciationFocus.map(p => `
                     <div class="p-2.5 bg-white border border-slate-200 rounded-none flex items-center justify-between">
                       <span class="font-bold text-slate-800">${typeof p === 'object' && p !== null ? (p.word || '') : p.replace(/-/g, '')}</span>
-                      <span class="text-indigo-600 font-mono font-bold text-[11px]">${typeof p === 'object' && p !== null ? (p.stress || '') : p}</span>
+                      <span class="text-[#0284c7] font-mono font-bold text-[11px]">${typeof p === 'object' && p !== null ? (p.stress || '') : p}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -427,27 +421,21 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Atmospheric Dynamics &amp; Flight Hazards</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Meteorology &amp; Severe Weather Impacts'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Convective Hazards, Microbursts, Clear Air Turbulence, Decoding METAR/TAF &amp; Case Studies'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m3card2.jpg'}" alt="${hero.title || 'Meteorology & Severe Weather'}" onerror="this.onerror=null;this.src='images/aas_m3card2.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">Flight Crew / Dispatcher / Approach &amp; En-Route ATCO</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -459,7 +447,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Aviation Weather Briefing & Meteorological Quick Check -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -515,7 +503,7 @@
           </div>
 
           <!-- Activity 2: Severe Atmospheric Phenomena & Flight Impacts -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -545,7 +533,7 @@
           </div>
 
           <!-- Activity 3: Language Focus: Decoding METAR, TAF & SIGMET Advisories -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -561,18 +549,18 @@
 
             <div class="space-y-3">
               ${weatherReports.map((wr, idx) => `
-                <div class="p-4 bg-slate-900 text-white rounded-none space-y-2.5">
-                  <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">${wr.type}</span>
-                    <span class="text-[10px] text-slate-400 font-mono">ICAO Annex 3 Standard</span>
+                <div class="p-4 bg-slate-50 border border-slate-200 border-t-2 border-t-[#009FE3] text-slate-900 rounded-none space-y-2.5">
+                  <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <span class="text-xs font-mono font-bold text-[#0284c7] uppercase tracking-wider">${wr.type}</span>
+                    <span class="text-[10px] text-slate-500 font-mono">ICAO Annex 3 Standard</span>
                   </div>
-                  <div class="p-2.5 bg-black/60 border border-slate-800 rounded-none">
-                    <span class="text-[10px] uppercase font-bold text-amber-400 block mb-1">Raw Telecommunication String:</span>
-                    <code class="text-xs font-mono text-emerald-400 break-all">${wr.raw}</code>
+                  <div class="p-2.5 bg-white border border-slate-200 rounded-none">
+                    <span class="text-[10px] uppercase font-mono font-bold text-[#0284c7] block mb-1">Raw Telecommunication String:</span>
+                    <code class="text-xs font-mono text-slate-900 break-all">${wr.raw}</code>
                   </div>
-                  <div class="p-2.5 bg-slate-800/80 border border-slate-700 rounded-none">
-                    <span class="text-[10px] uppercase font-bold text-slate-300 block mb-1">Decoded Spoken Operational English:</span>
-                    <p class="text-xs text-slate-200 leading-relaxed">${wr.decoded}</p>
+                  <div class="p-2.5 bg-white border border-slate-200 rounded-none">
+                    <span class="text-[10px] uppercase font-bold text-slate-600 block mb-1">Decoded Spoken Operational English:</span>
+                    <p class="text-xs text-slate-800 leading-relaxed">${wr.decoded}</p>
                   </div>
                 </div>
               `).join('')}
@@ -580,7 +568,7 @@
           </div>
 
           <!-- Activity 4: group research sprint: Landmark Weather Case Studies -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -621,7 +609,7 @@
           </div>
 
           <!-- Activity 5: Severe Weather En-Route & Terminal Diversion Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -635,31 +623,31 @@
 
             ${renderActivityInstructions(simAct, theme)}
 
-            <div class="p-4 bg-slate-900 text-white rounded-none space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <div class="p-4 bg-slate-50 border border-slate-200 border-t-2 border-t-[#009FE3] text-slate-900 rounded-none space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
                 <div>
-                  <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Flight Dispatch Console: ${simParams.flight || 'AF7842 (A320)'}</span>
-                  <span class="text-slate-300 text-xs block">${simParams.route || 'Toulouse (LFBO) to Brussels (EBBR)'} &bull; Fuel on Board: ${simParams.fuelOnBoard || '4,200 kg'}</span>
+                  <span class="text-xs font-mono font-bold text-[#0284c7] uppercase tracking-wider">Flight Dispatch Console: ${simParams.flight || 'AF7842 (A320)'}</span>
+                  <span class="text-slate-600 text-xs block">${simParams.route || 'Toulouse (LFBO) to Brussels (EBBR)'} &bull; Fuel on Board: ${simParams.fuelOnBoard || '4,200 kg'}</span>
                 </div>
-                <span class="text-[11px] font-bold bg-red-950 text-red-300 border border-red-800 px-2.5 py-1 rounded-none">DESTINATION AIRPORT CLOSED</span>
+                <span class="text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-none">DESTINATION AIRPORT CLOSED</span>
               </div>
-              <div class="p-3 bg-red-900/30 border border-red-700/60 rounded-none text-xs space-y-1">
-                <span class="font-bold text-red-300 uppercase text-[10px]">Destination Status:</span>
-                <p class="text-slate-200">${simParams.destinationStatus || 'EBBR Closed - Wind 320/28G45KT, Standing Water on Runway, LLWS Alert'}</p>
+              <div class="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs space-y-1">
+                <span class="font-bold text-rose-700 uppercase text-[10px]">Destination Status:</span>
+                <p class="text-slate-800">${simParams.destinationStatus || 'EBBR Closed - Wind 320/28G45KT, Standing Water on Runway, LLWS Alert'}</p>
               </div>
 
               <!-- Alternates Comparison Matrix -->
               <div class="space-y-2 pt-1">
-                <span class="text-xs font-bold text-slate-300 uppercase tracking-wide">Available Alternates Evaluation:</span>
+                <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">Available Alternates Evaluation:</span>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   ${alternates.map(alt => `
-                    <div class="p-3 bg-slate-800 border border-slate-700 rounded-none space-y-1.5 text-xs">
-                      <div class="flex items-center justify-between border-b border-slate-700 pb-1">
-                        <span class="font-bold text-sky-400">${alt.airport}</span>
-                        <span class="text-[10px] text-slate-400 font-mono">${alt.dist}</span>
+                    <div class="p-3 bg-white border border-slate-200 rounded-none space-y-1.5 text-xs">
+                      <div class="flex items-center justify-between border-b border-slate-200 pb-1">
+                        <span class="font-bold text-[#0284c7]">${alt.airport}</span>
+                        <span class="text-[10px] text-slate-500 font-mono">${alt.dist}</span>
                       </div>
-                      <p class="text-slate-300 text-[11px]"><span class="text-slate-400">Weather:</span> ${alt.weather}</p>
-                      <p class="text-emerald-400 text-[11px] font-bold"><span class="text-slate-400">Fuel Burn:</span> ${alt.fuelReq}</p>
+                      <p class="text-slate-700 text-[11px]"><span class="text-slate-500">Weather:</span> ${alt.weather}</p>
+                      <p class="text-emerald-700 text-[11px] font-bold"><span class="text-slate-500">Fuel Burn:</span> ${alt.fuelReq}</p>
                     </div>
                   `).join('')}
                 </div>
@@ -668,7 +656,7 @@
           </div>
 
           <!-- Activity 6: Meteorology Consolidation & Pronunciation Wrap-Up -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -685,14 +673,14 @@
             ${pronunciationFocus.length > 0 ? `
               <div class="p-4 bg-slate-50 border border-slate-200 rounded-none space-y-2">
                 <div class="flex items-center gap-2 text-slate-800">
-                  <svg width="15" height="15" class="text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                  <svg width="15" height="15" class="text-[#0284c7] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
                   <h5 class="text-xs sm:text-sm font-bold">Pronunciation Practice: Meteorological Syllable Stress</h5>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs pt-1">
                   ${pronunciationFocus.map(p => `
                     <div class="p-2.5 bg-white border border-slate-200 rounded-none flex items-center justify-between">
                       <span class="font-bold text-slate-800">${typeof p === 'object' && p !== null ? (p.word || '') : p.replace(/-/g, '')}</span>
-                      <span class="text-indigo-600 font-mono font-bold text-[11px]">${typeof p === 'object' && p !== null ? (p.stress || '') : p}</span>
+                      <span class="text-[#0284c7] font-mono font-bold text-[11px]">${typeof p === 'object' && p !== null ? (p.stress || '') : p}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -746,27 +734,21 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Annex 19 Safety Management &bull; Annex 17 Security</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Aviation Safety vs. Security'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Literal &amp; Operational Distinction, Airport Screening Layers, Aircraft Walkaround &amp; Threat Management'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m3card3.jpg'}" alt="${hero.title || 'Safety vs Security'}" onerror="this.onerror=null;this.src='images/aas_m3card3.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">Airport Security / Maintenance Engineer / Ramp Officer &amp; ATCO</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -778,7 +760,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Safety & Security News & Quick Check -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -834,7 +816,7 @@
           </div>
 
           <!-- Activity 2: The Literal & Operational Distinction: Safety vs. Security -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -853,7 +835,7 @@
                 <div class="p-4 bg-slate-50 border border-slate-200 rounded-none space-y-3">
                   <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                     <h5 class="text-xs sm:text-sm font-bold text-slate-900">${m.domain}</h5>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-indigo-100 text-indigo-900">${m.legalBasis}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-sky-50 text-slate-900">${m.legalBasis}</span>
                   </div>
                   <div class="space-y-2 text-xs">
                     <div class="p-2.5 bg-white border border-slate-200 rounded-none">
@@ -879,7 +861,7 @@
           </div>
 
           <!-- Activity 3: Airport Security Architecture: Landside to Airside -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -907,7 +889,7 @@
           </div>
 
           <!-- Activity 4: Aircraft Safety Checks & Pre-Flight Walkaround Inspection -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -934,7 +916,7 @@
           </div>
 
           <!-- Activity 5: Dual-Track Safety & Security Crisis Scenario -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -948,30 +930,30 @@
 
             ${renderActivityInstructions(crisisAct, theme)}
 
-            <div class="p-4 bg-slate-900 text-white rounded-none space-y-3 text-xs">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                <span class="font-bold text-red-400 uppercase tracking-wider text-xs">Simultaneous Dual Emergency Scenario</span>
-                <span class="text-[10px] text-slate-400">Tactical Command Guide</span>
+            <div class="p-4 bg-slate-50 border border-slate-200 border-t-2 border-t-rose-600 text-slate-900 rounded-none space-y-3 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span class="font-mono font-bold text-rose-700 uppercase tracking-wider text-xs">Simultaneous Dual Emergency Scenario</span>
+                <span class="text-[10px] text-slate-500">Tactical Command Guide</span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                <div class="p-3 bg-red-950/50 border border-red-800 rounded-none space-y-1">
-                  <span class="text-[10px] font-bold uppercase text-red-400">Track 1: Security Breach (Annex 17)</span>
-                  <p class="text-slate-200">${crisisParams.securityIncident || 'Stolen SUV breached gate Juliet 4, driver on foot near stand Echo 12.'}</p>
+                <div class="p-3 bg-rose-50 border border-rose-200 rounded-none space-y-1">
+                  <span class="text-[10px] font-bold uppercase text-rose-700">Track 1: Security Breach (Annex 17)</span>
+                  <p class="text-slate-800">${crisisParams.securityIncident || 'Stolen SUV breached gate Juliet 4, driver on foot near stand Echo 12.'}</p>
                 </div>
-                <div class="p-3 bg-amber-950/50 border border-amber-800 rounded-none space-y-1">
-                  <span class="text-[10px] font-bold uppercase text-amber-400">Track 2: Safety Emergency (Annex 19)</span>
-                  <p class="text-slate-200">${crisisParams.safetyIncident || 'Airbus A350 stopped on runway 26L with smoke pouring from left main landing gear brakes.'}</p>
+                <div class="p-3 bg-amber-50 border border-amber-200 rounded-none space-y-1">
+                  <span class="text-[10px] font-bold uppercase text-amber-800">Track 2: Safety Emergency (Annex 19)</span>
+                  <p class="text-slate-800">${crisisParams.safetyIncident || 'Airbus A350 stopped on runway 26L with smoke pouring from left main landing gear brakes.'}</p>
                 </div>
               </div>
-              <div class="p-3 bg-slate-800 border border-slate-700 rounded-none space-y-1">
-                <span class="text-[10px] font-bold uppercase text-sky-400">Critical Command Dilemma:</span>
-                <p class="text-slate-300">${crisisParams.challenge || 'Prevent police vehicles chasing the intruder from crossing runway 26L while fire rescue vehicles are rushing to cool the overheated aircraft brakes.'}</p>
+              <div class="p-3 bg-white border border-slate-200 rounded-none space-y-1">
+                <span class="text-[10px] font-bold uppercase text-[#0284c7]">Critical Command Dilemma:</span>
+                <p class="text-slate-700">${crisisParams.challenge || 'Prevent police vehicles chasing the intruder from crossing runway 26L while fire rescue vehicles are rushing to cool the overheated aircraft brakes.'}</p>
               </div>
             </div>
           </div>
 
           <!-- Activity 6: Safety vs. Security Wrap-Up & FE3 Preview -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -988,14 +970,14 @@
             ${pronunciationFocus.length > 0 ? `
               <div class="p-4 bg-slate-50 border border-slate-200 rounded-none space-y-2">
                 <div class="flex items-center gap-2 text-slate-800">
-                  <svg width="15" height="15" class="text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                  <svg width="15" height="15" class="text-[#0284c7] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
                   <h5 class="text-xs sm:text-sm font-bold">Pronunciation Practice: Safety vs. Security Vocabulary</h5>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs pt-1">
                   ${pronunciationFocus.map(p => `
                     <div class="p-2.5 bg-white border border-slate-200 rounded-none flex items-center justify-between">
                       <span class="font-bold text-slate-800">${typeof p === 'object' && p !== null ? (p.word || '') : p.replace(/-/g, '')}</span>
-                      <span class="text-indigo-600 font-mono font-bold text-[11px]">${typeof p === 'object' && p !== null ? (p.stress || '') : p}</span>
+                      <span class="text-[#0284c7] font-mono font-bold text-[11px]">${typeof p === 'object' && p !== null ? (p.stress || '') : p}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -1049,24 +1031,18 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Semester 1 Grand Prix Tournament &bull; 3-Team Battle</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Global Semester Review &amp; 3-Team Grand Prix'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Competitive 3-Team Grand Prix Tournament Synthesizing Modules 1, 2, and 3 &amp; FE3 Masterclass'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m3card4.jpg'}" alt="${hero.title || 'Aviation Grand Prix'}" onerror="this.onerror=null;this.src='images/aas_m3card4.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Tournament Format:</span>
                 <span class="text-slate-600">3 Squads: Team Alpha &bull; Team Bravo &bull; Team Charlie</span>
@@ -1081,7 +1057,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Semester 1 Retrospective & Competition Rules -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -1098,9 +1074,9 @@
             <!-- 3-Squad Rosters -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               ${squadRosters.map((sq, idx) => `
-                <div class="p-4 rounded-none border ${idx === 0 ?'bg-blue-50/70 border-blue-200': idx === 1 ?'bg-purple-50/70 border-purple-200':'bg-emerald-50/70 border-emerald-200'} space-y-2">
+                <div class="p-4 rounded-none border ${idx === 0 ?'bg-blue-50/70 border-blue-200': idx === 1 ?'bg-sky-50 border-sky-200':'bg-emerald-50/70 border-emerald-200'} space-y-2">
                   <div class="flex items-center justify-between">
-                    <span class="font-bold text-sm ${idx === 0 ?'text-blue-950': idx === 1 ?'text-purple-950':'text-emerald-950'}">${sq.team}</span>
+                    <span class="font-bold text-sm ${idx === 0 ?'text-blue-950': idx === 1 ?'text-slate-900':'text-emerald-950'}">${sq.team}</span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-none bg-white border">Squad 0${idx + 1}</span>
                   </div>
                   <div class="p-2.5 bg-white rounded-none border border-slate-200/80 space-y-1 text-xs">
@@ -1112,34 +1088,34 @@
             </div>
 
             <!-- Tournament Live Scoreboard UI -->
-            <div class="p-4 bg-slate-900 text-white rounded-none space-y-3">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Tournament Live Scoreboard Tracker</span>
-                <span class="text-[10px] text-slate-400">Classroom Projection Console</span>
+            <div class="p-4 bg-slate-50 border border-slate-200 border-t-2 border-t-[#009FE3] text-slate-900 rounded-none space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span class="text-xs font-mono font-bold text-[#0284c7] uppercase tracking-wider">Tournament Live Scoreboard Tracker</span>
+                <span class="text-[10px] text-slate-500">Classroom Projection Console</span>
               </div>
               <div class="grid grid-cols-3 gap-3 text-center">
-                <div class="p-3 bg-slate-800 rounded-none border border-blue-500/50">
-                  <span class="text-xs font-bold text-blue-400 block">Team Alpha</span>
-                  <span class="text-2xl font-bold text-white mt-1 block font-mono" id="score-alpha">0</span>
+                <div class="p-3 bg-white rounded-none border border-slate-200">
+                  <span class="text-xs font-bold text-[#0284c7] block">Team Alpha</span>
+                  <span class="text-2xl font-bold text-slate-900 mt-1 block font-mono" id="score-alpha">0</span>
                   <div class="no-print flex items-center justify-center gap-1.5 mt-2">
-                    <button type="button" onclick="const el=document.getElementById('score-alpha'); el.innerText=Math.max(0, parseInt(el.innerText)-50);" class="px-2 py-0.5 rounded-none bg-slate-700 text-[10px] font-bold hover:bg-slate-600">-50</button>
-                    <button type="button" onclick="const el=document.getElementById('score-alpha'); el.innerText=parseInt(el.innerText)+100;" class="px-2 py-0.5 rounded-none bg-blue-600 text-[10px] font-bold hover:bg-blue-500">+100</button>
+                    <button type="button" onclick="const el=document.getElementById('score-alpha'); el.innerText=Math.max(0, parseInt(el.innerText)-50);" class="px-2 py-0.5 rounded-none bg-slate-100 border border-slate-300 text-slate-700 text-[10px] font-bold hover:bg-slate-200 cursor-pointer">-50</button>
+                    <button type="button" onclick="const el=document.getElementById('score-alpha'); el.innerText=parseInt(el.innerText)+100;" class="px-2 py-0.5 rounded-none bg-[#009FE3] text-white text-[10px] font-bold hover:bg-[#0284c7] cursor-pointer">+100</button>
                   </div>
                 </div>
-                <div class="p-3 bg-slate-800 rounded-none border border-purple-500/50">
-                  <span class="text-xs font-bold text-purple-400 block">Team Bravo</span>
-                  <span class="text-2xl font-bold text-white mt-1 block font-mono" id="score-bravo">0</span>
+                <div class="p-3 bg-white rounded-none border border-slate-200">
+                  <span class="text-xs font-bold text-[#0284c7] block">Team Bravo</span>
+                  <span class="text-2xl font-bold text-slate-900 mt-1 block font-mono" id="score-bravo">0</span>
                   <div class="no-print flex items-center justify-center gap-1.5 mt-2">
-                    <button type="button" onclick="const el=document.getElementById('score-bravo'); el.innerText=Math.max(0, parseInt(el.innerText)-50);" class="px-2 py-0.5 rounded-none bg-slate-700 text-[10px] font-bold hover:bg-slate-600">-50</button>
-                    <button type="button" onclick="const el=document.getElementById('score-bravo'); el.innerText=parseInt(el.innerText)+100;" class="px-2 py-0.5 rounded-none bg-purple-600 text-[10px] font-bold hover:bg-purple-500">+100</button>
+                    <button type="button" onclick="const el=document.getElementById('score-bravo'); el.innerText=Math.max(0, parseInt(el.innerText)-50);" class="px-2 py-0.5 rounded-none bg-slate-100 border border-slate-300 text-slate-700 text-[10px] font-bold hover:bg-slate-200 cursor-pointer">-50</button>
+                    <button type="button" onclick="const el=document.getElementById('score-bravo'); el.innerText=parseInt(el.innerText)+100;" class="px-2 py-0.5 rounded-none bg-[#009FE3] text-white text-[10px] font-bold hover:bg-[#0284c7] cursor-pointer">+100</button>
                   </div>
                 </div>
-                <div class="p-3 bg-slate-800 rounded-none border border-emerald-500/50">
-                  <span class="text-xs font-bold text-emerald-400 block">Team Charlie</span>
-                  <span class="text-2xl font-bold text-white mt-1 block font-mono" id="score-charlie">0</span>
+                <div class="p-3 bg-white rounded-none border border-slate-200">
+                  <span class="text-xs font-bold text-emerald-700 block">Team Charlie</span>
+                  <span class="text-2xl font-bold text-slate-900 mt-1 block font-mono" id="score-charlie">0</span>
                   <div class="no-print flex items-center justify-center gap-1.5 mt-2">
-                    <button type="button" onclick="const el=document.getElementById('score-charlie'); el.innerText=Math.max(0, parseInt(el.innerText)-50);" class="px-2 py-0.5 rounded-none bg-slate-700 text-[10px] font-bold hover:bg-slate-600">-50</button>
-                    <button type="button" onclick="const el=document.getElementById('score-charlie'); el.innerText=parseInt(el.innerText)+100;" class="px-2 py-0.5 rounded-none bg-emerald-600 text-[10px] font-bold hover:bg-emerald-500">+100</button>
+                    <button type="button" onclick="const el=document.getElementById('score-charlie'); el.innerText=Math.max(0, parseInt(el.innerText)-50);" class="px-2 py-0.5 rounded-none bg-slate-100 border border-slate-300 text-slate-700 text-[10px] font-bold hover:bg-slate-200 cursor-pointer">-50</button>
+                    <button type="button" onclick="const el=document.getElementById('score-charlie'); el.innerText=parseInt(el.innerText)+100;" class="px-2 py-0.5 rounded-none bg-emerald-700 text-white text-[10px] font-bold hover:bg-emerald-800 cursor-pointer">+100</button>
                   </div>
                 </div>
               </div>
@@ -1147,7 +1123,7 @@
           </div>
 
           <!-- Activity 2: Grand Prix Round 1: Aerodromes, Aircraft Anatomy & Systems -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -1185,7 +1161,7 @@
           </div>
 
           <!-- Activity 3: Grand Prix Round 2: Human Factors, Health & Severe Meteorology -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -1223,7 +1199,7 @@
           </div>
 
           <!-- Activity 4: Grand Prix Round 3: Safety vs. Security & Landmark Case Studies -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -1261,7 +1237,7 @@
           </div>
 
           <!-- Activity 5: FE3 Current Events Press Briefing Masterclass -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -1279,7 +1255,7 @@
               ${briefingFramework.map((bf, idx) => `
                 <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-none space-y-2">
                   <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-none bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <span class="w-6 h-6 rounded-none bg-[#009FE3] text-white font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
                     <h5 class="text-xs font-bold text-slate-900">${bf.stage}</h5>
                   </div>
                   <p class="text-xs text-slate-700 leading-relaxed bg-white p-2.5 border border-slate-200 rounded-none">${bf.content}</p>
@@ -1288,18 +1264,18 @@
             </div>
 
             <!-- Press Q&A Defense Strategy Callout -->
-            <div class="p-3.5 bg-indigo-50/70 border border-indigo-200 rounded-none space-y-1.5 text-xs">
-              <span class="font-bold text-indigo-950 uppercase text-[10px]">Teacher-Journalist Q&amp;A Defense Survival Rules:</span>
-              <ul class="space-y-1 text-indigo-900 pl-4 list-disc">
-                <li><strong class="text-indigo-950">Never speculate:</strong> If a fact is unverified, state: <em>&ldquo;That is currently under investigation by the BEA, and we will not speculate prematurely.&rdquo;</em></li>
-                <li><strong class="text-indigo-950">Bridge back to safety:</strong> Acknowledge the journalist's concern, then pivot to standard operating procedures and verified facts.</li>
-                <li><strong class="text-indigo-950">Divide peer speaking time:</strong> In pairs and trios, balance technical engineering details and passenger management seamlessly.</li>
+            <div class="p-3.5 bg-sky-50 border border-sky-200 rounded-none space-y-1.5 text-xs">
+              <span class="font-bold text-slate-900 uppercase text-[10px]">Teacher-Journalist Q&amp;A Defense Survival Rules:</span>
+              <ul class="space-y-1 text-slate-900 pl-4 list-disc">
+                <li><strong class="text-slate-900">Never speculate:</strong> If a fact is unverified, state: <em>&ldquo;That is currently under investigation by the BEA, and we will not speculate prematurely.&rdquo;</em></li>
+                <li><strong class="text-slate-900">Bridge back to safety:</strong> Acknowledge the journalist's concern, then pivot to standard operating procedures and verified facts.</li>
+                <li><strong class="text-slate-900">Divide peer speaking time:</strong> In pairs and trios, balance technical engineering details and passenger management seamlessly.</li>
               </ul>
             </div>
           </div>
 
           <!-- Activity 6: Semester 1 Grand Finale & FE3 Action Plan -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>

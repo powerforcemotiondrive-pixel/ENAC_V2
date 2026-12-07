@@ -13,19 +13,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Artificial Intelligence & Machine Learning'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Everyday AI & Workplace Automation'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Machine Learning, Predictive Analytics, Autonomous Systems & Human-in-the-Loop'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m3card1.jpg'}" alt="${ov.title || 'Everyday AI & Workplace Automation'}" onerror="this.onerror=null;this.src='images/ag_m3card1.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -45,7 +39,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: News Prompts & Quick Warm-Up Checks -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -103,7 +97,7 @@
           </div>
 
           <!-- Activity 2: Speed Survey / Dilemmas -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -157,7 +151,7 @@
           </div>
 
           <!-- Activity 3: Language Focus -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -214,7 +208,7 @@
           </div>
 
           <!-- Activity 4: Pair Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -260,7 +254,7 @@
           </div>
 
           <!-- Activity 5: Session Wrap-Up & FE3 Preparation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -307,19 +301,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Clean Propulsion & Future Mobility'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Future Mobility & Clean Energy Transport'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Hydrogen Propulsion, Battery-Electric Aviation, Urban Air Mobility & Multi-Modal Corridors'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m3card2.jpg'}" alt="${ov.title || 'Future Mobility & Clean Energy Transport'}" onerror="this.onerror=null;this.src='images/ag_m3card2.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -339,7 +327,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: News Prompts & Quick Warm-Up Checks -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -397,7 +385,7 @@
           </div>
 
           <!-- Activity 2: Speed Survey / Dilemmas -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -451,7 +439,7 @@
           </div>
 
           <!-- Activity 3: Language Focus -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -508,7 +496,7 @@
           </div>
 
           <!-- Activity 4: Pair Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -554,7 +542,7 @@
           </div>
 
           <!-- Activity 5: Session Wrap-Up & FE3 Preparation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -601,19 +589,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Technology Ethics & Algorithmic Accountability'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Technology Ethics & Automated Decisions in AI'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Algorithmic Fairness, Explainable AI (XAI), Digital Surveillance & Tech Governance'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m3card3.jpg'}" alt="${ov.title || 'Technology Ethics & Automated Decisions in AI'}" onerror="this.onerror=null;this.src='images/ag_m3card3.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -633,7 +615,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: News Prompts & Quick Warm-Up Checks -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -691,7 +673,7 @@
           </div>
 
           <!-- Activity 2: Speed Survey / Dilemmas -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -745,7 +727,7 @@
           </div>
 
           <!-- Activity 3: Language Focus -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -802,7 +784,7 @@
           </div>
 
           <!-- Activity 4: Pair Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -848,7 +830,7 @@
           </div>
 
           <!-- Activity 5: Session Wrap-Up & FE3 Preparation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -895,19 +877,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Session Overview Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">${ov.badge || 'Session Overview • Biometrics & Digital Identity'}</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${ov.subtitle || 'Contactless E-Gates, IATA One ID, Cybersecurity & Biometric Data Sovereignty'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${ov.image || 'images/ag_m3card4.jpg'}" alt="${ov.title || 'Biometrics, Digital IDs & Passenger Journey'}" onerror="this.onerror=null;this.src='images/ag_m3card4.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -927,7 +903,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: News Prompts & Quick Warm-Up Checks -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -985,7 +961,7 @@
           </div>
 
           <!-- Activity 2: Speed Survey / Dilemmas -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -1039,7 +1015,7 @@
           </div>
 
           <!-- Activity 3: Language Focus -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -1096,7 +1072,7 @@
           </div>
 
           <!-- Activity 4: Pair Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -1142,7 +1118,7 @@
           </div>
 
           <!-- Activity 5: Session Wrap-Up & FE3 Preparation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>

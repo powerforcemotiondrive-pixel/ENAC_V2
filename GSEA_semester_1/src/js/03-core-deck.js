@@ -584,52 +584,11 @@
         nextBtn.onmouseleave = () => { if (!nextBtn.disabled) nextBtn.style.backgroundColor = mod.accent; };
       }
 
-      // Skills Footer Area with module color harmony & Audio Pronunciation
-      const skillsEl = document.getElementById('card-skills');
-      if (skillsEl) {
-        skillsEl.style.setProperty('--skills-color', mod.primaryDark);
-        skillsEl.style.setProperty('--skills-accent', mod.accent);
-        skillsEl.innerHTML = `
-          <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-200/70 select-none">
-            <div class="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
-              <svg width="13" height="13" class="shrink-0 transition-colors" style="color: var(--skills-accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              <span class="transition-colors font-semibold" style="color: var(--skills-color);">Continuous Assessment Criteria</span>
-            </div>
-            <span class="text-[9.5px] font-mono text-slate-400 font-medium hidden sm:inline">Click to explore criteria</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-y-2 gap-x-2.5">
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Fluency')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Fluency</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˈfluː.ən.si/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Grammar')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Grammar</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˈɡræm.ər/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Vocabulary')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Vocabulary</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/vəˈkæb.jʊ.lər.i/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Pronunciation')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Pronunciation</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/prəˌnʌn.siˈeɪ.shən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Comprehension')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Comprehension</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˌkɒm.prɪˈhen.ʃən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Discussion')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Discussion</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/dɪˈskʌʃ.ən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Correction')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Correction</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/kəˈrek.ʃən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Interaction')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Interaction</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/ˌɪn.təˈræk.ʃən/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Assessment')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Assessment</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/əˈses.mənt/</span></div>
-            <div class="skill-tile flex flex-col p-1.5 rounded-none border border-transparent transition-colors cursor-pointer select-none group hover:bg-white hover:border-slate-300" role="button" tabindex="0" onclick="showCriteriaModal('Portfolio')" title="Click to view criteria guide"><span class="skill-word text-[11.5px] font-semibold uppercase tracking-wide">Portfolio</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600 transition-colors">/pɔːtˈfəʊ.li.əʊ/</span></div>
-          </div>
-        `;
-      }
-
       // Flight deck ribbon matching theme
       const ribbon = document.getElementById('flight-deck-ribbon');
       if (ribbon) {
         ribbon.style.backgroundColor = mod.primaryDark;
         ribbon.style.borderColor = mod.primaryDarker;
-      }
-
-      // Clean GSEA 26A Flight Deck HUD Callsign Badge Theme
-      const promoBadge = document.getElementById('promo-callsign-badge');
-      const promoDot = document.getElementById('promo-badge-dot');
-      if (promoBadge && promoDot) {
-        promoDot.style.backgroundColor = mod.accent;
-        promoDot.style.boxShadow = 'none';
-        promoBadge.style.borderColor = '';
-        promoBadge.style.backgroundColor = '';
-        promoBadge.style.boxShadow = 'none';
-        promoBadge.onmouseenter = null;
-        promoBadge.onmouseleave = null;
       }
 
       // Clean Neutral Canvas Backdrop
@@ -998,21 +957,6 @@
           // Sessions 1 to 4: In-deck modal workspace hub (single themed CTA to open resources drawer)
           actionContainer.appendChild(createThemedCTA("Open Resources", "content", ""));
 
-          // Secondary CTA: Session Overview & Speaking Task Pop-Up (matching module theme color)
-          const overviewBtn = document.createElement('button');
-          overviewBtn.type = 'button';
-          overviewBtn.className = "inline-flex items-center gap-2 text-white px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-none text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer select-none border border-black/10";
-          const ctaBg = mod.accent || mod.primary;
-          const ctaHover = mod.accentDark || mod.primaryDark;
-          overviewBtn.style.backgroundColor = ctaBg;
-          overviewBtn.onmouseenter = () => overviewBtn.style.backgroundColor = ctaHover;
-          overviewBtn.onmouseleave = () => overviewBtn.style.backgroundColor = ctaBg;
-          overviewBtn.innerHTML = `<span>Overview &amp; Speaking Task</span> <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>`;
-          overviewBtn.title = "Open Session Overview, 10 Useful Words & Group Speaking Task";
-          overviewBtn.addEventListener('click', () => {
-            openSessionOverviewModal(mod.id, sNumber);
-          });
-          actionContainer.appendChild(overviewBtn);
         }
       }
 
@@ -1712,7 +1656,6 @@
       const adminRotaTab = document.getElementById('modal-tab-admin-rota');
       const adminPresentationTab = document.getElementById('modal-tab-admin-presentation');
       const adminSyllabusTab = document.getElementById('modal-tab-admin-syllabus');
-      const adminRefonteTab = document.getElementById('modal-tab-admin-refonte');
       const adminFeedbackTab = document.getElementById('modal-tab-admin-feedback');
       const immersionOverviewTab = document.getElementById('modal-tab-immersion-overview');
       const immersionCitiesTab = document.getElementById('modal-tab-immersion-cities');
@@ -1729,8 +1672,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         if (ddrsTabBtn) ddrsTabBtn.classList.add('hidden');
         if (feGuidelinesTab) feGuidelinesTab.classList.add('hidden');
@@ -1764,8 +1705,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         standardTabs.forEach(t => t.classList.add('hidden'));
 
@@ -1792,7 +1731,6 @@
         if (adminRotaTab) adminRotaTab.classList.remove('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden'); // Replaced by GSEA 2027 Refonte
         if (adminSyllabusTab) adminSyllabusTab.classList.remove('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.remove('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
 
         tagEl.textContent = "GSEA26A • Course Admin";
@@ -1808,8 +1746,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         if (ddrsTabBtn) ddrsTabBtn.classList.add('hidden');
         standardTabs.forEach(t => t.classList.add('hidden'));
@@ -1855,8 +1791,6 @@
         if (adminRotaTab) adminRotaTab.classList.add('hidden');
         if (adminPresentationTab) adminPresentationTab.classList.add('hidden');
         if (adminSyllabusTab) adminSyllabusTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
-        if (adminRefonteTab) adminRefonteTab.classList.add('hidden');
         if (adminFeedbackTab) adminFeedbackTab.classList.add('hidden');
         if (ddrsTabBtn) ddrsTabBtn.classList.add('hidden');
         if (feGuidelinesTab) feGuidelinesTab.classList.add('hidden');
@@ -1868,15 +1802,6 @@
         const hasLessonContent = Boolean(activeSessionData.lessonContent);
 
         standardTabs.forEach(t => t.classList.remove('hidden'));
-
-        const toeicGuideTab = document.getElementById('modal-tab-toeic-guide');
-        if (toeicGuideTab) {
-          if (modalState.program === 'ag') {
-            toeicGuideTab.classList.remove('hidden');
-          } else {
-            toeicGuideTab.classList.add('hidden');
-          }
-        }
 
         if (tabContent) tabContent.classList.remove('hidden');
         if (modalState.tab === 'objectives' || modalState.tab === 'plan' || modalState.tab === 'plan_obj') {
@@ -2200,6 +2125,8 @@
         renderRevisionTab(sessionData, theme);
       } else if (modalState.tab === 'materials') {
         renderMaterialsTab(sessionData, theme);
+      } else if (modalState.tab === 'criteria') {
+        renderAssessmentCriteriaTab(theme);
       } else if (modalState.tab === 'toeic_guide') {
         renderToeicGuideTab(theme);
       } else if (modalState.tab === 'toeic') {
@@ -2219,6 +2146,58 @@
           });
         } catch (e) {}
       }, 20);
+    }
+
+    function renderAssessmentCriteriaTab(theme) {
+      const bodyEl = document.getElementById('modal-body');
+      if (!bodyEl) return;
+      const items = Object.values(CRITERIA_DATA || {});
+      bodyEl.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-white border border-slate-200 border-t-2 border-t-[#009FE3] rounded-none px-3 py-4 sm:p-5 space-y-1">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">Continuous Assessment Criteria &bull; 10 Core Dimensions</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">How Your Spoken English Is Assessed</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Click any criterion below to expand its plain-English definition, aviation context, and practical speaking strategy, or listen to the pronunciation.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${items.map((c, idx) => `
+              <details class="group bg-white border border-slate-200 rounded-none overflow-hidden">
+                <summary class="p-3.5 sm:p-4 cursor-pointer select-none flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors list-none">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-[11px] font-semibold text-[#009FE3] tabular-nums">${String(idx + 1).padStart(2, '0')}</span>
+                      <span class="text-sm font-bold uppercase tracking-wide text-slate-900">${c.word}</span>
+                      <span class="font-mono text-xs text-slate-500">${c.ipa}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-0.5 truncate">${c.category}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); speakWord('${c.word}')" class="px-2 py-1 rounded-none text-[11px] font-mono font-semibold text-[#0284c7] bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors cursor-pointer" title="Listen to pronunciation">
+                      Listen
+                    </button>
+                    <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
+                </summary>
+                <div class="px-3.5 sm:px-4 pb-4 pt-3 border-t border-slate-100 bg-slate-50/50 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                  <div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 block mb-0.5">What It Means</span>
+                    <p>${c.definition}</p>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 block mb-0.5">Aviation Context</span>
+                    <p>${c.aviation}</p>
+                  </div>
+                  <div class="p-2.5 bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] rounded-none text-slate-800">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0284c7] block mb-0.5">Speaking Tip</span>
+                    <p>${c.strategy}</p>
+                  </div>
+                </div>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function renderLessonPlanObjectivesTab(sessionData, theme) {
@@ -2752,7 +2731,7 @@
         </div>
 
         <!-- 1b. Semester 1 Overview & Student Success Strategy -->
-        <div class="rounded-none border border-slate-200 border-t-2 border-t-[#009FE3] bg-white p-4 sm:p-5 space-y-3.5">
+        <div class="rounded-none border border-slate-200 bg-white p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
             <div class="flex items-start sm:items-center">
               <div>
@@ -3465,6 +3444,137 @@
       const artModal = document.getElementById('gsea-article-reader-modal');
       const isArtOpen = artModal && !artModal.classList.contains('hidden');
       if (!isResOpen && !isFilmOpen && !isArtOpen) {
+        document.body.style.overflow = '';
+      }
+    };
+
+    const VOCAB_CLASSROOM_ACTIVITIES = [
+      {
+        num: '01',
+        title: "Time’s Up! (3 Fast Rounds)",
+        format: 'Groups of 4–6 · 10–15 min',
+        howToPlay: 'Put 10–12 session words or phrasal verbs on slips of paper. Round 1: describe the word freely. Round 2: give a one-word clue only. Round 3: act it out with mime and no speaking.',
+        prep: 'Students write 2–3 session words on small paper slips before starting.'
+      },
+      {
+        num: '02',
+        title: 'Taboo',
+        format: 'Pairs or Teams · 10 min',
+        howToPlay: 'Explain a target word in plain English so your partner guesses it, without saying the word itself or the 3 most obvious related words.',
+        prep: 'Pairs pick 5 words from the Vocabulary tab and list 3 forbidden clue words for each.'
+      },
+      {
+        num: '03',
+        title: 'Aviation Hangman',
+        format: 'Whole Class or Groups · 5–10 min',
+        howToPlay: 'Draw letter blanks on the board for a session term or phrasal verb. Players guess letters to solve it, then score a bonus point by using the solved word in a spoken sentence.',
+        prep: 'One student picks a phrase from the Vocabulary list and leads the round at the board.'
+      },
+      {
+        num: '04',
+        title: 'Student-Made Mini-Crossword',
+        format: 'Pairs · 15 min',
+        howToPlay: 'Pairs build a simple 6–8 word crossword on squared or plain paper and write clear, plain-English clues. Swap sheets with another pair and race to solve each other’s puzzle.',
+        prep: 'Each pair chooses 6–8 session words and writes informal spoken-style clues.'
+      },
+      {
+        num: '05',
+        title: 'Hot Seat (Back to the Board)',
+        format: '2 Teams · 10 min',
+        howToPlay: 'One volunteer from each team sits facing away from the whiteboard. The teacher or a classmate writes a session word behind them; teammates shout plain-English clues (no spelling, no French).',
+        prep: 'Rotate the person in the hot seat every 60 seconds.'
+      },
+      {
+        num: '06',
+        title: '20 Questions (Yes / No Only)',
+        format: 'Small Groups · 10 min',
+        howToPlay: 'One student secretly picks an airport role, zone, or session term. The group asks up to 20 Yes/No questions ("Is it airside?", "Can passengers go there?") to figure it out.',
+        prep: 'Great warm-up using the Vocabulary tab word list.'
+      },
+      {
+        num: '07',
+        title: '60-Second Story Chain',
+        format: 'Groups of 4–5 · 10 min',
+        howToPlay: 'Sit in a circle and build a spontaneous airport story one sentence at a time. Each speaker must drop in at least 1 session word or phrasal verb naturally.',
+        prep: 'Keep the Vocabulary tab open and tick off words as the group uses them.'
+      },
+      {
+        num: '08',
+        title: 'Call My Bluff',
+        format: 'Pairs or Teams · 15 min',
+        howToPlay: 'Pairs pick a tricky aviation term and write 1 true plain-English definition plus 2 believable invented definitions. Read all three aloud; other groups vote on which one is real.',
+        prep: 'Each pair prepares 2 terms before presenting to the room.'
+      },
+      {
+        num: '09',
+        title: 'Just a Minute',
+        format: 'Pairs or Groups · 10 min',
+        howToPlay: 'Talk non-stop for 60 seconds about today’s airport scenario using at least 4 target words — no long pauses, no repeating key words, and no French.',
+        prep: 'Partner counts target words used and listens for smooth spoken flow.'
+      },
+      {
+        num: '10',
+        title: 'Quick-Sketch Pictionary',
+        format: '2 Teams · 10 min',
+        howToPlay: 'Draw a session word or phrasal verb (e.g., hold up, hi-vis vest, call off, boarding gate) on the board in 30 seconds with zero words or letters while teammates guess.',
+        prep: 'Works fast at the end of class with 8–10 mixed words from the session.'
+      }
+    ];
+
+    window.openVocabActivitiesModal = function() {
+      let modal = document.querySelector('#vocab-activities-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'vocab-activities-modal';
+        modal.className = 'fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 sm:p-6 hidden';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'vocab-activities-title');
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) window.closeVocabActivitiesModal();
+        });
+
+        const cardsHtml = VOCAB_CLASSROOM_ACTIVITIES.map(act => `
+          <div class="bg-white border border-slate-200 rounded-none p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-semibold text-[#009FE3] tabular-nums">${act.num}</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-none">${act.format}</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">${act.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${act.howToPlay}</p>
+            <p class="text-[11px] text-[#0284c7] pt-1 border-t border-slate-100"><strong>Prep:</strong> ${act.prep}</p>
+          </div>
+        `).join('');
+
+        modal.innerHTML = `
+          <div class="bg-white border border-slate-300 border-t-2 border-t-[#009FE3] rounded-none w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-4 sm:px-6 py-4 bg-white border-b border-slate-200 flex items-start justify-between gap-4 shrink-0">
+              <div class="min-w-0">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#009FE3]">Classroom Vocabulary Toolkit</span>
+                <h3 id="vocab-activities-title" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-0.5">10 Vocabulary Games &amp; Student Activities</h3>
+                <p class="text-xs text-slate-600 mt-0.5">Quick games and student-led activities to practise session vocabulary and phrasal verbs in class.</p>
+              </div>
+              <button type="button" onclick="window.closeVocabActivitiesModal()" class="px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer shrink-0">
+                Close &times;
+              </button>
+            </div>
+            <div class="p-4 sm:p-5 bg-slate-50/70 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeVocabActivitiesModal = function() {
+      const modal = document.querySelector('#vocab-activities-modal');
+      if (modal) modal.classList.add('hidden');
+      const resModal = document.querySelector('#deck-resource-modal');
+      const isResOpen = resModal && !resModal.classList.contains('hidden');
+      if (!isResOpen) {
         document.body.style.overflow = '';
       }
     };

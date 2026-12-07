@@ -19,20 +19,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">FLIGHT PHYSICS &amp; AERODYNAMIC CONTROLS</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Aerodynamics &amp; Flight Principles'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'The Four Forces of Flight, The Three Axes &amp; Aerodynamic Control Surfaces'}</p>
-                <a href="docs/GSEA_S1_M2_AT_S1_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Lesson Worksheet (PDF)</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m2card1.jpg'}" alt="${hero.title || 'Aerodynamics & Flight Principles'}" onerror="this.onerror=null;this.src='images/aas_m2card1.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M2_AT_S1_Lesson_Worksheet.pdf')}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -40,7 +33,7 @@
                 <span class="bg-slate-200 text-slate-800 font-bold px-2 py-0.5 rounded-none font-mono text-[10px]">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">Flight Crew / Flight Test Engineer &amp; ATCO</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -57,11 +50,11 @@
               <span class="text-xs font-bold text-slate-800 uppercase tracking-wide font-mono">Personal Lesson Notes &amp; Spoken Reflections</span>
               <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">Auto-Saved Locally</span>
             </div>
-            <textarea id="lesson-note-s1-m2-at-s1" oninput="window.saveLessonNote && window.saveLessonNote('s1_m2_at_s1_notes', this.value)" placeholder="Type your personal observations, newly mastered aerodynamic terms, and speaking self-reflection here..." class="w-full h-20 p-2.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-none focus:bg-white focus:border-amber-400 focus:outline-none transition-all leading-relaxed">${savedNote}</textarea>
+            <textarea id="lesson-note-s1-m2-at-s1" oninput="window.saveLessonNote && window.saveLessonNote('s1_m2_at_s1_notes', this.value)" placeholder="Type your personal observations, newly mastered aerodynamic terms, and speaking self-reflection here..." class="w-full h-20 p-2.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-none focus:bg-white focus:border-[#009FE3] focus:outline-none transition-all leading-relaxed">${savedNote}</textarea>
           </div>
 
           <!-- Part 1: Aviation News & Entry Diagnostic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 1</span>
@@ -117,7 +110,7 @@
           </div>
 
           <!-- Part 2: Video Analysis: The Physics of Flight -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 2</span>
@@ -190,7 +183,7 @@
           </div>
 
           <!-- Part 3: Technical Reading & Gap-Fill Clinic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 3</span>
@@ -243,7 +236,7 @@
           </div>
 
           <!-- Part 4: Kinesthetic Blackboard Lab: 3-Person "Draw, Label & Pitch" Challenge -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 4</span>
@@ -305,7 +298,7 @@
           </div>
 
           <!-- Part 5: The Lift Masterclass & Stall Recovery Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 5</span>
@@ -358,7 +351,7 @@
           </div>
 
           <!-- Part 6: Aerodynamics Taboo & 10-Question Mastery Challenge -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 6</span>
@@ -486,20 +479,13 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">AIRFRAME STRUCTURES &amp; SYSTEMS ANATOMY</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Aircraft Anatomy: Structure &amp; Systems'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'External Airframe Components, Flight Deck Controls &amp; Pre-Flight Walkaround Inspections'}</p>
-                <a href="docs/GSEA_S1_M2_AT_S2_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Lesson Worksheet (PDF)</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m2card2.jpg'}" alt="${hero.title || 'Aircraft Anatomy'}" onerror="this.onerror=null;this.src='images/aas_m2card2.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M2_AT_S2_Lesson_Worksheet.pdf')}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
@@ -507,7 +493,7 @@
                 <span class="bg-slate-200 text-slate-800 font-bold px-2 py-0.5 rounded-none font-mono text-[10px]">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">Flight Crew / Line Maintenance Engineer</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -524,11 +510,11 @@
               <span class="text-xs font-bold text-slate-800 uppercase tracking-wide font-mono">Personal Lesson Notes &amp; Spoken Reflections</span>
               <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">Auto-Saved Locally</span>
             </div>
-            <textarea id="lesson-note-s1-m2-at-s2" oninput="window.saveLessonNote && window.saveLessonNote('s1_m2_at_s2_notes', this.value)" placeholder="Type your personal observations, newly mastered anatomical terms, and speaking self-reflection here..." class="w-full h-20 p-2.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-none focus:bg-white focus:border-amber-400 focus:outline-none transition-all leading-relaxed">${savedNote}</textarea>
+            <textarea id="lesson-note-s1-m2-at-s2" oninput="window.saveLessonNote && window.saveLessonNote('s1_m2_at_s2_notes', this.value)" placeholder="Type your personal observations, newly mastered anatomical terms, and speaking self-reflection here..." class="w-full h-20 p-2.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-none focus:bg-white focus:border-[#009FE3] focus:outline-none transition-all leading-relaxed">${savedNote}</textarea>
           </div>
 
           <!-- Part 1: Aviation News & Entry Diagnostic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 1</span>
@@ -567,7 +553,7 @@
                         <span class="w-2 h-2 rounded-none" style="background-color: ${theme.primary};"></span>
                       </div>
                       <p class="text-xs font-bold text-slate-800 mt-1 leading-snug">${q.q}</p>
-                      ${q.stem ? `<p class="text-[11px] font-mono text-amber-800 bg-amber-50/80 p-1.5 rounded-none border border-amber-200/60 mt-1.5">${q.stem}</p>` : ''}
+                      ${q.stem ? `<p class="text-[11px] font-mono text-[#0284c7] bg-sky-50 p-1.5 rounded-none border border-sky-200 mt-1.5">${q.stem}</p>` : ''}
                     </div>
                     <div>
                       <div id="diag-ans-s2-${q.id}" class="hidden p-2.5 bg-white border border-slate-200/90 rounded-none text-[11px] text-slate-700 leading-relaxed mb-2">
@@ -585,7 +571,7 @@
           </div>
 
           <!-- Part 2: Interactive Video Lab (Noticeboard Half-Width Style) -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 2</span>
@@ -604,7 +590,7 @@
               <!-- Left Column: Video Player (Half Width) -->
               <div class="lg:col-span-7 flex flex-col space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-slate-900 text-amber-300 border border-slate-800 font-mono">
+                  <span class="inline-flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-none bg-sky-50 text-[#0284c7] border border-sky-200 font-mono">
                     AIRFRAME SYSTEMS • FLIGHT CONTROLS
                   </span>
                   <span class="text-[10.5px] text-slate-500 font-mono">Triple Hydraulic Redundancy</span>
@@ -678,7 +664,7 @@
                     ]).map(vq => `
                       <div class="p-2.5 bg-white border border-slate-200 rounded-none space-y-1.5 text-xs">
                         <p class="font-bold text-slate-800">${vq.id}. ${vq.q}</p>
-                        <div id="video-ans-${vq.id}" class="hidden p-2 bg-amber-50/80 border border-amber-200/80 rounded-none text-[11px] text-amber-950 leading-relaxed mt-1">
+                        <div id="video-ans-${vq.id}" class="hidden p-2 bg-sky-50 border border-sky-200 rounded-none text-[11px] text-slate-800 leading-relaxed mt-1">
                           ${vq.answer}
                         </div>
                         <button type="button" onclick="document.getElementById('video-ans-${vq.id}').classList.toggle('hidden')" class="no-print inline-flex items-center gap-1 text-[10.5px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer">
@@ -693,7 +679,7 @@
           </div>
 
           <!-- Part 3: Aircraft Blueprint Labeling & 3-Person Blackboard Challenge -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 3</span>
@@ -708,129 +694,104 @@
             ${renderActivityInstructions(diagramLabeling, theme)}
 
             <!-- Interactive Blueprint Container -->
-            <div class="rounded-none border border-slate-700 bg-slate-900 p-3 sm:p-5 space-y-4 text-white overflow-hidden">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+            <div class="rounded-none border border-slate-200 bg-white p-3 sm:p-5 space-y-4 text-slate-900 overflow-hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-indigo-500 text-white font-mono">Interactive Blueprint</span>
-                  <span class="text-xs font-bold text-slate-200">Twin-Engine Commercial Jetliner (In-Flight Dorsal Planform)</span>
+                  <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-sky-50 border border-sky-200 text-[#0284c7] font-mono">Interactive Blueprint</span>
+                  <span class="text-xs font-bold text-slate-900">Twin-Engine Commercial Jetliner (In-Flight Dorsal Planform)</span>
                 </div>
                 <div class="no-print flex flex-wrap items-center gap-2">
-                  <button type="button" id="airframe-mode-study-btn" onclick="window.setAirframeDiagramMode('study')" class="px-2.5 py-1 rounded-none text-xs font-bold transition-all bg-indigo-600 text-white cursor-pointer">
+                  <button type="button" id="airframe-mode-study-btn" onclick="window.setAirframeDiagramMode('study')" class="px-2.5 py-1 rounded-none text-xs font-bold transition-colors bg-[#009FE3] text-white cursor-pointer">
                     Study Mode (All Labeled)
                   </button>
-                  <button type="button" id="airframe-mode-quiz-btn" onclick="window.setAirframeDiagramMode('quiz')" class="px-2.5 py-1 rounded-none text-xs font-bold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+                  <button type="button" id="airframe-mode-quiz-btn" onclick="window.setAirframeDiagramMode('quiz')" class="px-2.5 py-1 rounded-none text-xs font-bold transition-colors bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 cursor-pointer">
                     Labeling Challenge (Test Yourself)
                   </button>
-                  <button type="button" onclick="window.resetAirframeChallenge()" id="airframe-reset-btn" class="hidden px-2.5 py-1 rounded-none text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">
+                  <button type="button" onclick="window.resetAirframeChallenge()" id="airframe-reset-btn" class="hidden px-2.5 py-1 rounded-none text-xs font-bold bg-sky-50 hover:bg-sky-100 text-[#0284c7] border border-sky-200 cursor-pointer">
                     Reset Challenge
                   </button>
                 </div>
               </div>
 
               <!-- SVG Viewport -->
-              <div class="relative overflow-x-auto flex justify-center py-2">
+              <div class="relative overflow-x-auto flex justify-center py-2 bg-white border border-slate-200">
                 <svg viewBox="0 0 920 545" class="w-full h-auto max-w-4xl select-none" xmlns="http://www.w3.org/2000/svg" style="min-width: 650px;">
                   <!-- Background Blueprint Guide Lines -->
-                  <g opacity="0.18">
-                    <circle cx="460" cy="275" r="140" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
-                    <circle cx="460" cy="275" r="230" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
-                    <line x1="460" y1="20" x2="460" y2="525" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
-                    <line x1="70" y1="275" x2="850" y2="275" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+                  <g>
+                    <circle cx="460" cy="275" r="140" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+                    <circle cx="460" cy="275" r="230" fill="none" stroke="#f1f5f9" stroke-width="1"/>
+                    <line x1="460" y1="20" x2="460" y2="525" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+                    <line x1="70" y1="275" x2="850" y2="275" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
                   </g>
 
                   <!-- Horizontal Stabilizers (Tailplane) -->
                   <g id="svg-horizontal-stabilizers">
-                    <!-- Port Tailplane -->
-                    <polygon points="446,438 290,472 292,488 450,482" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-                    <polygon points="350,478 292,488 350,487 450,482" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-                    <!-- Starboard Tailplane -->
-                    <polygon points="474,438 630,472 628,488 470,482" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
-                    <polygon points="570,478 628,488 570,487 470,482" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
+                    <polygon points="446,438 290,472 292,488 450,482" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+                    <polygon points="350,478 292,488 350,487 450,482" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
+                    <polygon points="474,438 630,472 628,488 470,482" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+                    <polygon points="570,478 628,488 570,487 470,482" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
                   </g>
 
                   <!-- Main Wings -->
                   <g id="svg-wings">
-                    <!-- Port Wing Body -->
-                    <polygon points="440,215 105,308 105,328 330,322 440,318" fill="#334155" stroke="#475569" stroke-width="2"/>
-                    <!-- Port Leading Edge Slat -->
-                    <polygon points="440,215 105,308 107,314 440,224" fill="#64748b" stroke="#38bdf8" stroke-width="1"/>
-                    <!-- Port Inboard Trailing Flap -->
-                    <polygon points="440,318 330,322 328,310 440,305" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-                    <!-- Port Outboard Aileron -->
-                    <polygon points="225,324 105,328 108,319 225,316" fill="#64748b" stroke="#94a3b8" stroke-width="1"/>
-                    <!-- Port Roll Spoilers -->
-                    <rect x="250" y="296" width="60" height="15" transform="rotate(7 280 300)" fill="#1e293b" stroke="#94a3b8" stroke-width="1" rx="2"/>
-                    <!-- Port Winglet -->
-                    <path d="M 105,300 L 98,285 L 105,328 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+                    <polygon points="440,215 105,308 105,328 330,322 440,318" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                    <polygon points="440,215 105,308 107,314 440,224" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+                    <polygon points="440,318 330,322 328,310 440,305" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
+                    <polygon points="225,324 105,328 108,319 225,316" fill="#e0f2fe" stroke="#475569" stroke-width="1"/>
+                    <rect x="250" y="296" width="60" height="15" transform="rotate(7 280 300)" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+                    <path d="M 105,300 L 98,285 L 105,328 Z" fill="#009FE3" stroke="#0f172a" stroke-width="1.2"/>
 
-                    <!-- Starboard Wing Body -->
-                    <polygon points="480,215 815,308 815,328 590,322 480,318" fill="#334155" stroke="#475569" stroke-width="2"/>
-                    <!-- Starboard Leading Edge Slat -->
-                    <polygon points="480,215 815,308 813,314 480,224" fill="#64748b" stroke="#38bdf8" stroke-width="1"/>
-                    <!-- Starboard Inboard Trailing Flap -->
-                    <polygon points="480,318 590,322 592,310 480,305" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-                    <!-- Starboard Outboard Aileron -->
-                    <polygon points="695,324 815,328 812,319 695,316" fill="#64748b" stroke="#94a3b8" stroke-width="1"/>
-                    <!-- Starboard Roll Spoilers -->
-                    <rect x="610" y="296" width="60" height="15" transform="rotate(-7 640 300)" fill="#1e293b" stroke="#94a3b8" stroke-width="1" rx="2"/>
-                    <!-- Starboard Winglet -->
-                    <path d="M 815,300 L 822,285 L 815,328 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+                    <polygon points="480,215 815,308 815,328 590,322 480,318" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+                    <polygon points="480,215 815,308 813,314 480,224" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+                    <polygon points="480,318 590,322 592,310 480,305" fill="#f0f9ff" stroke="#475569" stroke-width="1"/>
+                    <polygon points="695,324 815,328 812,319 695,316" fill="#e0f2fe" stroke="#475569" stroke-width="1"/>
+                    <rect x="610" y="296" width="60" height="15" transform="rotate(-7 640 300)" fill="#ffffff" stroke="#475569" stroke-width="1"/>
+                    <path d="M 815,300 L 822,285 L 815,328 Z" fill="#009FE3" stroke="#0f172a" stroke-width="1.2"/>
                   </g>
 
                   <!-- Turbofan Engines & Pylons -->
                   <g id="svg-engines">
-                    <!-- Port Engine -->
-                    <rect x="325" y="215" width="8" height="30" fill="#475569" rx="2"/>
-                    <rect x="312" y="235" width="34" height="62" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-                    <ellipse cx="329" cy="235" rx="14" ry="5" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
-                    <polygon points="320,297 338,297 329,308" fill="#f59e0b"/>
+                    <rect x="325" y="215" width="8" height="30" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+                    <rect x="312" y="235" width="34" height="62" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                    <ellipse cx="329" cy="235" rx="14" ry="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                    <polygon points="320,297 338,297 329,308" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
                     
-                    <!-- Starboard Engine -->
-                    <rect x="587" y="215" width="8" height="30" fill="#475569" rx="2"/>
-                    <rect x="574" y="235" width="34" height="62" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-                    <ellipse cx="591" cy="235" rx="14" ry="5" fill="#0f172a" stroke="#60a5fa" stroke-width="1.5"/>
-                    <polygon points="582,297 600,297 591,308" fill="#f59e0b"/>
+                    <rect x="587" y="215" width="8" height="30" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+                    <rect x="574" y="235" width="34" height="62" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                    <ellipse cx="591" cy="235" rx="14" ry="5" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                    <polygon points="582,297 600,297 591,308" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
                   </g>
 
                   <!-- Fuselage Main Body & Empennage -->
                   <g id="svg-fuselage">
-                    <!-- Fuselage Shell -->
-                    <path d="M 440,95 Q 460,45 480,95 L 480,435 Q 460,488 440,435 Z" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-                    <!-- Radome Boundary Curve -->
-                    <path d="M 442,95 Q 460,102 478,95" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2 2"/>
-                    <!-- Cockpit Windscreen -->
-                    <polygon points="447,102 453,99 460,100 467,99 473,102 471,108 460,106 449,108" fill="#38bdf8"/>
-                    <!-- Centerline Keel -->
-                    <line x1="460" y1="95" x2="460" y2="440" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
-                    <!-- Vertical Fin Dorsal Spine -->
-                    <polygon points="457,400 463,400 462,485 458,485" fill="#475569" stroke="#94a3b8" stroke-width="1"/>
-                    <!-- Rudder Trailing Edge -->
-                    <polygon points="458,445 462,445 461,485 459,485" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5"/>
-                    <!-- APU Exhaust Nozzle -->
-                    <circle cx="460" cy="488" r="3.5" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
+                    <path d="M 440,95 Q 460,45 480,95 L 480,435 Q 460,488 440,435 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                    <path d="M 442,95 Q 460,102 478,95" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="2 2"/>
+                    <polygon points="447,102 453,99 460,100 467,99 473,102 471,108 460,106 449,108" fill="#0f172a"/>
+                    <line x1="460" y1="95" x2="460" y2="440" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+                    <polygon points="457,400 463,400 462,485 458,485" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+                    <polygon points="458,445 462,445 461,485 459,485" fill="#009FE3" stroke="#0f172a" stroke-width="1"/>
+                    <circle cx="460" cy="488" r="3.5" fill="#0f172a"/>
                   </g>
 
                   <!-- Leader Lines to Callouts -->
-                  <g stroke="#94a3b8" stroke-width="1.2" fill="none" opacity="0.85">
-                    <!-- Left Leaders -->
-                    <path d="M 460,68 L 300,47 L 220,47"/>
-                    <path d="M 440,115 L 290,107 L 220,107"/>
-                    <path d="M 460,165 L 300,167 L 220,167"/>
-                    <path d="M 329,255 L 260,227 L 220,227"/>
-                    <path d="M 260,260 L 250,287 L 220,287"/>
-                    <path d="M 280,305 L 260,347 L 220,347"/>
+                  <g stroke="#475569" stroke-width="1.2" fill="none">
+                    <path d="M 460,68 L 300,47 L 215,47"/>
+                    <path d="M 440,115 L 290,107 L 215,107"/>
+                    <path d="M 460,165 L 300,167 L 215,167"/>
+                    <path d="M 329,255 L 260,227 L 215,227"/>
+                    <path d="M 260,260 L 250,287 L 215,287"/>
+                    <path d="M 280,305 L 260,347 L 215,347"/>
                     
-                    <!-- Right Leaders -->
-                    <path d="M 460,310 L 630,227 L 700,227"/>
-                    <path d="M 818,298 L 780,287 L 700,287"/>
-                    <path d="M 750,324 L 740,347 L 700,347"/>
-                    <path d="M 535,320 L 640,407 L 700,407"/>
-                    <path d="M 555,465 L 640,467 L 700,467"/>
-                    <path d="M 460,465 L 630,522 L 700,522"/>
+                    <path d="M 460,310 L 630,227 L 705,227"/>
+                    <path d="M 818,298 L 780,287 L 705,287"/>
+                    <path d="M 750,324 L 740,347 L 705,347"/>
+                    <path d="M 535,320 L 640,407 L 705,407"/>
+                    <path d="M 555,465 L 640,467 L 705,467"/>
+                    <path d="M 460,465 L 630,522 L 705,522"/>
                   </g>
 
                   <!-- Target Pin Dots on Aircraft Surface -->
-                  <g fill="#38bdf8" stroke="#ffffff" stroke-width="1.5">
+                  <g fill="#009FE3" stroke="#ffffff" stroke-width="1.5">
                     <circle cx="460" cy="68" r="4.5"/>
                     <circle cx="440" cy="115" r="4.5"/>
                     <circle cx="460" cy="165" r="4.5"/>
@@ -845,166 +806,167 @@
                     <circle cx="460" cy="465" r="4.5"/>
                   </g>
 
-                  <!-- 12 Interactive Callout Badges -->
+                  <!-- 12 Interactive Callout Badges (Sharp V2 White Canvas) -->
                   <!-- LEFT BADGES -->
-                  <!-- 01: Radome -->
                   <g id="svg-callout-01" onclick="window.selectAirframePart('01', 'Radome (Nose Cone)')" class="cursor-pointer transition-all">
-                    <rect x="20" y="25" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="26" y="32" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="39" y="50" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">01</text>
-                    <text id="svg-part-text-01" data-real-name="Radome (Nose Cone)" x="58" y="44" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Radome (Nose Cone)</text>
-                    <text x="58" y="58" font-family="sans-serif" font-size="9" fill="#94a3b8">Weather Radar Housing</text>
+                    <rect x="20" y="25" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="26" y="32" width="26" height="28" fill="#0f172a"/>
+                    <text x="39" y="50" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">01</text>
+                    <text id="svg-part-text-01" data-real-name="Radome (Nose Cone)" x="58" y="44" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Radome (Nose Cone)</text>
+                    <text x="58" y="58" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Weather Radar Housing</text>
                   </g>
 
-                  <!-- 02: Pitot-Static Probes -->
                   <g id="svg-callout-02" onclick="window.selectAirframePart('02', 'Pitot-Static Probes')" class="cursor-pointer transition-all">
-                    <rect x="20" y="85" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="26" y="92" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="39" y="110" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">02</text>
-                    <text id="svg-part-text-02" data-real-name="Pitot-Static Probes" x="58" y="104" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Pitot-Static Probes</text>
-                    <text x="58" y="118" font-family="sans-serif" font-size="9" fill="#94a3b8">Dynamic &amp; Static Pressure</text>
+                    <rect x="20" y="85" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="26" y="92" width="26" height="28" fill="#0f172a"/>
+                    <text x="39" y="110" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">02</text>
+                    <text id="svg-part-text-02" data-real-name="Pitot-Static Probes" x="58" y="104" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Pitot-Static Probes</text>
+                    <text x="58" y="118" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Dynamic &amp; Static Pressure</text>
                   </g>
 
-                  <!-- 03: Fuselage -->
                   <g id="svg-callout-03" onclick="window.selectAirframePart('03', 'Fuselage')" class="cursor-pointer transition-all">
-                    <rect x="20" y="145" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="26" y="152" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="39" y="170" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">03</text>
-                    <text id="svg-part-text-03" data-real-name="Fuselage" x="58" y="164" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Fuselage</text>
-                    <text x="58" y="178" font-family="sans-serif" font-size="9" fill="#94a3b8">Pressurized Cabin &amp; Hold</text>
+                    <rect x="20" y="145" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="26" y="152" width="26" height="28" fill="#0f172a"/>
+                    <text x="39" y="170" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">03</text>
+                    <text id="svg-part-text-03" data-real-name="Fuselage" x="58" y="164" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Fuselage</text>
+                    <text x="58" y="178" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Pressurized Cabin &amp; Hold</text>
                   </g>
 
-                  <!-- 08: Engine Nacelle & Pylon -->
                   <g id="svg-callout-08" onclick="window.selectAirframePart('08', 'Engine Nacelle & Pylon')" class="cursor-pointer transition-all">
-                    <rect x="20" y="205" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="26" y="212" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="39" y="230" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">08</text>
-                    <text id="svg-part-text-08" data-real-name="Engine Nacelle & Pylon" x="58" y="224" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f8fafc">Engine Nacelle &amp; Pylon</text>
-                    <text x="58" y="238" font-family="sans-serif" font-size="9" fill="#94a3b8">Turbofan Housing &amp; Mount</text>
+                    <rect x="20" y="205" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="26" y="212" width="26" height="28" fill="#0f172a"/>
+                    <text x="39" y="230" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">08</text>
+                    <text id="svg-part-text-08" data-real-name="Engine Nacelle & Pylon" x="58" y="224" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">Engine Nacelle &amp; Pylon</text>
+                    <text x="58" y="238" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Turbofan Housing &amp; Mount</text>
                   </g>
 
-                  <!-- 04: Leading-Edge Slats -->
                   <g id="svg-callout-04" onclick="window.selectAirframePart('04', 'Leading-Edge Slats')" class="cursor-pointer transition-all">
-                    <rect x="20" y="265" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="26" y="272" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="39" y="290" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">04</text>
-                    <text id="svg-part-text-04" data-real-name="Leading-Edge Slats" x="58" y="284" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Leading-Edge Slats</text>
-                    <text x="58" y="298" font-family="sans-serif" font-size="9" fill="#94a3b8">Wing Camber &amp; Stall Delay</text>
+                    <rect x="20" y="265" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="26" y="272" width="26" height="28" fill="#0f172a"/>
+                    <text x="39" y="290" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">04</text>
+                    <text id="svg-part-text-04" data-real-name="Leading-Edge Slats" x="58" y="284" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Leading-Edge Slats</text>
+                    <text x="58" y="298" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Wing Camber &amp; Stall Delay</text>
                   </g>
 
-                  <!-- 07: Roll Spoilers & Speed Brakes -->
                   <g id="svg-callout-07" onclick="window.selectAirframePart('07', 'Roll Spoilers & Speed Brakes')" class="cursor-pointer transition-all">
-                    <rect x="20" y="325" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="26" y="332" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="39" y="350" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">07</text>
-                    <text id="svg-part-text-07" data-real-name="Roll Spoilers & Speed Brakes" x="58" y="344" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Roll Spoilers &amp; Brakes</text>
-                    <text x="58" y="358" font-family="sans-serif" font-size="9" fill="#94a3b8">Lift Dumper &amp; Roll Assist</text>
+                    <rect x="20" y="325" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="26" y="332" width="26" height="28" fill="#0f172a"/>
+                    <text x="39" y="350" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">07</text>
+                    <text id="svg-part-text-07" data-real-name="Roll Spoilers & Speed Brakes" x="58" y="344" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Roll Spoilers &amp; Brakes</text>
+                    <text x="58" y="358" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Lift Dumper &amp; Roll Assist</text>
                   </g>
 
                   <!-- RIGHT BADGES -->
-                  <!-- 09: Main & Nose Landing Gear -->
                   <g id="svg-callout-09" onclick="window.selectAirframePart('09', 'Main & Nose Landing Gear')" class="cursor-pointer transition-all">
-                    <rect x="705" y="205" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="711" y="212" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="724" y="230" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">09</text>
-                    <text id="svg-part-text-09" data-real-name="Main & Nose Landing Gear" x="743" y="224" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f8fafc">Landing Gear Assembly</text>
-                    <text x="743" y="238" font-family="sans-serif" font-size="9" fill="#94a3b8">Oleo Struts &amp; Wheels</text>
+                    <rect x="705" y="205" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="711" y="212" width="26" height="28" fill="#0f172a"/>
+                    <text x="724" y="230" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">09</text>
+                    <text id="svg-part-text-09" data-real-name="Main & Nose Landing Gear" x="743" y="224" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">Landing Gear Assembly</text>
+                    <text x="743" y="238" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Oleo Struts &amp; Wheels</text>
                   </g>
 
-                  <!-- 12: Winglets / Sharklets -->
                   <g id="svg-callout-12" onclick="window.selectAirframePart('12', 'Winglets / Sharklets')" class="cursor-pointer transition-all">
-                    <rect x="705" y="265" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="711" y="272" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="724" y="290" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">12</text>
-                    <text id="svg-part-text-12" data-real-name="Winglets / Sharklets" x="743" y="284" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Winglets / Sharklets</text>
-                    <text x="743" y="298" font-family="sans-serif" font-size="9" fill="#94a3b8">Vortex Drag Reduction</text>
+                    <rect x="705" y="265" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="711" y="272" width="26" height="28" fill="#0f172a"/>
+                    <text x="724" y="290" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">12</text>
+                    <text id="svg-part-text-12" data-real-name="Winglets / Sharklets" x="743" y="284" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Winglets / Sharklets</text>
+                    <text x="743" y="298" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Vortex Drag Reduction</text>
                   </g>
 
-                  <!-- 06: Ailerons -->
                   <g id="svg-callout-06" onclick="window.selectAirframePart('06', 'Ailerons')" class="cursor-pointer transition-all">
-                    <rect x="705" y="325" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="711" y="332" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="724" y="350" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">06</text>
-                    <text id="svg-part-text-06" data-real-name="Ailerons" x="743" y="344" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Ailerons</text>
-                    <text x="743" y="358" font-family="sans-serif" font-size="9" fill="#94a3b8">Differential Roll Control</text>
+                    <rect x="705" y="325" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="711" y="332" width="26" height="28" fill="#0f172a"/>
+                    <text x="724" y="350" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">06</text>
+                    <text id="svg-part-text-06" data-real-name="Ailerons" x="743" y="344" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Ailerons</text>
+                    <text x="743" y="358" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Differential Roll Control</text>
                   </g>
 
-                  <!-- 05: Trailing-Edge Flaps -->
                   <g id="svg-callout-05" onclick="window.selectAirframePart('05', 'Trailing-Edge Flaps')" class="cursor-pointer transition-all">
-                    <rect x="705" y="385" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="711" y="392" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="724" y="410" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">05</text>
-                    <text id="svg-part-text-05" data-real-name="Trailing-Edge Flaps" x="743" y="404" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Trailing-Edge Flaps</text>
-                    <text x="743" y="418" font-family="sans-serif" font-size="9" fill="#94a3b8">High Lift &amp; Drag Extenders</text>
+                    <rect x="705" y="385" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="711" y="392" width="26" height="28" fill="#0f172a"/>
+                    <text x="724" y="410" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">05</text>
+                    <text id="svg-part-text-05" data-real-name="Trailing-Edge Flaps" x="743" y="404" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Trailing-Edge Flaps</text>
+                    <text x="743" y="418" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">High Lift &amp; Drag Extenders</text>
                   </g>
 
-                  <!-- 11: Horizontal Stabilizer & Elevators -->
                   <g id="svg-callout-11" onclick="window.selectAirframePart('11', 'Horizontal Stabilizer & Elevators')" class="cursor-pointer transition-all">
-                    <rect x="705" y="445" width="195" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="711" y="452" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="724" y="470" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">11</text>
-                    <text id="svg-part-text-11" data-real-name="Horizontal Stabilizer & Elevators" x="743" y="464" font-family="sans-serif" font-size="10" font-weight="700" fill="#f8fafc">Stabilizer &amp; Elevators</text>
-                    <text x="743" y="478" font-family="sans-serif" font-size="9" fill="#94a3b8">Pitch Stability &amp; Control</text>
+                    <rect x="705" y="445" width="195" height="44" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="711" y="452" width="26" height="28" fill="#0f172a"/>
+                    <text x="724" y="470" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+                    <text id="svg-part-text-11" data-real-name="Horizontal Stabilizer & Elevators" x="743" y="464" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Stabilizer &amp; Elevators</text>
+                    <text x="743" y="478" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Pitch Stability &amp; Control</text>
                   </g>
 
-                  <!-- 10: Vertical Fin & Rudder -->
                   <g id="svg-callout-10" onclick="window.selectAirframePart('10', 'Vertical Fin & Rudder')" class="cursor-pointer transition-all">
-                    <rect x="705" y="500" width="195" height="40" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="711" y="506" width="26" height="28" rx="5" fill="#4f46e5"/>
-                    <text x="724" y="524" font-family="sans-serif" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">10</text>
-                    <text id="svg-part-text-10" data-real-name="Vertical Fin & Rudder" x="743" y="518" font-family="sans-serif" font-size="11" font-weight="700" fill="#f8fafc">Vertical Fin &amp; Rudder</text>
-                    <text x="743" y="531" font-family="sans-serif" font-size="9" fill="#94a3b8">Yaw Control &amp; Stability</text>
+                    <rect x="705" y="500" width="195" height="40" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                    <rect x="711" y="506" width="26" height="28" fill="#0f172a"/>
+                    <text x="724" y="524" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+                    <text id="svg-part-text-10" data-real-name="Vertical Fin & Rudder" x="743" y="518" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Vertical Fin &amp; Rudder</text>
+                    <text x="743" y="531" font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#64748b">Yaw Control &amp; Stability</text>
                   </g>
                 </svg>
               </div>
 
               <!-- Blueprint Instructions & Tip -->
-              <div class="p-3 bg-slate-800/90 rounded-none border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-2 text-slate-300">
-                  <span class="text-indigo-400 font-bold">&bull;</span>
+              <div class="p-3 bg-sky-50 rounded-none border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-slate-800">
+                  <span class="text-[#009FE3] font-bold">&bull;</span>
                   <span id="airframe-diagram-tip">Click any numbered pin or component badge on the blueprint to inspect its functional purpose and listen to native pronunciation.</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="window.revealAllAirframeParts()" class="no-print text-[11px] font-bold text-indigo-400 hover:text-indigo-300 underline cursor-pointer">
+                  <button type="button" onclick="window.revealAllAirframeParts()" class="no-print text-[11px] font-bold text-[#0284c7] hover:underline cursor-pointer">
                     Reveal All Labels
                   </button>
                 </div>
               </div>
 
               <!-- Component Grid List -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-800">
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-200">
                 ${externalParts.map(part => `
-                  <div id="airframe-card-${part.id}" onclick="window.selectAirframePart('${part.id}', '${part.name}')" class="airframe-component-card p-2.5 rounded-none bg-slate-800/70 border border-slate-700/80 hover:border-indigo-500/80 transition-all cursor-pointer space-y-1">
+                  <div id="airframe-card-${part.id}" onclick="window.selectAirframePart('${part.id}', '${part.name}')" class="airframe-component-card p-2.5 rounded-none bg-slate-50 border border-slate-200 hover:border-[#009FE3] transition-colors cursor-pointer space-y-1">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-none bg-slate-900 text-indigo-400 border border-slate-700">${part.id}</span>
-                      <button type="button" onclick="event.stopPropagation(); if (typeof speakWord === 'function') speakWord('${part.name}')" class="text-slate-400 hover:text-white" title="Listen to pronunciation">
+                      <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-none bg-white text-[#0284c7] border border-slate-200">${part.id}</span>
+                      <button type="button" onclick="event.stopPropagation(); if (typeof speakWord === 'function') speakWord('${part.name}')" class="text-slate-500 hover:text-[#0284c7] cursor-pointer" title="Listen to pronunciation">
                         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/></svg>
                       </button>
                     </div>
-                    <div id="card-part-name-${part.id}" data-real-name="${part.name}" class="font-bold text-xs text-slate-200">${part.name}</div>
-                    <div class="text-[10px] text-slate-400 line-clamp-1">${part.location}</div>
-                    <div class="text-[10.5px] text-slate-300 leading-tight">${part.purpose}</div>
+                    <div id="card-part-name-${part.id}" data-real-name="${part.name}" class="font-bold text-xs text-slate-900">${part.name}</div>
+                    <div class="text-[10px] text-slate-500 line-clamp-1">${part.location}</div>
+                    <div class="text-[10.5px] text-slate-700 leading-tight">${part.purpose}</div>
                   </div>
                 `).join('')}
               </div>
             </div>
 
+            <!-- Spatial Prepositions Reference Strip -->
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-none space-y-2">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                <span class="text-[11px] font-mono font-bold text-[#0284c7] uppercase tracking-wider">Spatial Prepositions (Use These When Describing Locations)</span>
+                <span class="text-[10px] font-mono text-slate-500 uppercase">Grammar in Context</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px] text-slate-700">
+                <div class="p-2 bg-white border border-slate-200"><strong class="text-slate-900 block font-mono text-[10px] uppercase mb-0.5">Longitudinal Axis</strong><em>forward of / ahead of &bull; aft of / behind &bull; mid-fuselage</em></div>
+                <div class="p-2 bg-white border border-slate-200"><strong class="text-slate-900 block font-mono text-[10px] uppercase mb-0.5">Lateral Wing Span</strong><em>inboard (towards body) &bull; outboard (towards tip) &bull; leading vs. trailing edge</em></div>
+                <div class="p-2 bg-white border border-slate-200"><strong class="text-slate-900 block font-mono text-[10px] uppercase mb-0.5">Mounting &amp; Fit</strong><em>mounted flush with skin &bull; hinged to rear spar &bull; hung on pylons</em></div>
+              </div>
+            </div>
+
             <!-- 3-Person Team Blackboard Drawing Challenge -->
-            <div class="p-5 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/80 border border-indigo-200 rounded-none space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-indigo-100 pb-2.5">
+            <div class="p-5 bg-white border border-sky-200 rounded-none space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-200 pb-2.5">
                 <div class="flex items-center gap-2">
                   
-                  <h5 class="text-xs sm:text-sm font-bold text-indigo-950 uppercase tracking-wide font-mono">${blackboardChallenge.title || '3-Person Team Blackboard Drawing Challenge'}</h5>
+                  <h5 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide font-mono">${blackboardChallenge.title || '3-Person Team Blackboard Drawing Challenge'}</h5>
                 </div>
-                <span class="text-[10px] font-mono font-bold bg-indigo-100 text-indigo-900 border border-indigo-300 px-2 py-0.5 rounded-none">Collaborative Board Lab</span>
+                <span class="text-[10px] font-mono font-bold bg-sky-50 text-slate-900 border border-sky-200 px-2 py-0.5 rounded-none">Collaborative Board Lab</span>
               </div>
               <p class="text-xs text-slate-700 leading-relaxed">
                 ${blackboardChallenge.instructions || 'In groups of 3, step up to the classroom board or a large flipchart. Divide responsibilities across the three specialized aviation roles:'}
               </p>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
                 ${(blackboardChallenge.roles || []).map(r => `
-                  <div class="p-3.5 bg-white border border-indigo-200/80 rounded-none space-y-1.5">
-                    <span class="text-xs font-bold text-indigo-900 block font-mono">${r.role}</span>
+                  <div class="p-3.5 bg-white border border-sky-200 rounded-none space-y-1.5">
+                    <span class="text-xs font-bold text-slate-900 block font-mono">${r.role}</span>
                     <p class="text-[11.5px] text-slate-600 leading-relaxed">${r.task}</p>
                   </div>
                 `).join('')}
@@ -1013,7 +975,7 @@
           </div>
 
           <!-- Part 4: Fully Interactive Technical Gap-Fill Clinic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 4</span>
@@ -1033,7 +995,7 @@
                 <div class="space-y-3">
                   <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                     <h5 class="text-xs sm:text-sm font-bold text-slate-900 font-mono">Text A: Primary vs. Secondary Flight Controls</h5>
-                    <span id="gap-a-score" class="text-[11px] font-mono font-bold text-indigo-600">Pending</span>
+                    <span id="gap-a-score" class="text-[11px] font-mono font-bold text-[#0284c7]">Pending</span>
                   </div>
                   <!-- Word Bank Pills -->
                   <div class="p-2.5 bg-white border border-slate-200 rounded-none space-y-1">
@@ -1128,7 +1090,7 @@
                 <!-- Controls Text A -->
                 <div class="space-y-2 pt-2 border-t border-slate-200">
                   <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="window.checkGapFillAas2TextA()" class="no-print px-3 py-1.5 rounded-none text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-all cursor-pointer">
+                    <button type="button" onclick="window.checkGapFillAas2TextA()" class="no-print px-3 py-1.5 rounded-none text-xs font-bold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-all cursor-pointer">
                       Check Answers (Text A)
                     </button>
                     <button type="button" onclick="window.resetGapFillAas2TextA()" class="no-print px-2.5 py-1.5 rounded-none text-xs font-bold text-slate-600 bg-white border border-slate-300 hover:bg-slate-100 cursor-pointer">
@@ -1149,7 +1111,7 @@
                 <div class="space-y-3">
                   <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                     <h5 class="text-xs sm:text-sm font-bold text-slate-900 font-mono">Text B: Pre-Flight Exterior Walkaround</h5>
-                    <span id="gap-b-score" class="text-[11px] font-mono font-bold text-indigo-600">Pending</span>
+                    <span id="gap-b-score" class="text-[11px] font-mono font-bold text-[#0284c7]">Pending</span>
                   </div>
                   <!-- Word Bank Pills -->
                   <div class="p-2.5 bg-white border border-slate-200 rounded-none space-y-1">
@@ -1160,7 +1122,7 @@
                   </div>
                   <div class="text-xs text-slate-800 leading-relaxed space-y-2">
                     <p>
-                      Before every departure, the flight crew or licensed maintenance engineer must perform a rigorous 360-degree exterior walkaround. The inspection commences at the nose, verifying that the composite 
+                      Before every departure, the flight crew or licensed maintenance specialist must perform a rigorous 360-degree exterior walkaround. The inspection commences at the nose, verifying that the composite 
                       <select id="gap-b-1" class="gap-select-b px-2 py-1 rounded-none text-xs font-mono font-bold bg-white border border-slate-300 text-slate-800 transition-all cursor-pointer">
                         <option value="">[ 1. Select term ]</option>
                         <option value="delamination">delamination</option>
@@ -1180,7 +1142,7 @@
                         <option value="radome">radome</option>
                         <option value="oleo-pneumatic">oleo-pneumatic</option>
                       </select>
-                      probes are clear of insect nests, ice, or protective covers. Moving aft along the fuselage, the engineer inspects the nose gear assembly, ensuring the 
+                      probes are clear of insect nests, ice, or protective covers. Moving aft along the fuselage, the technical officer inspects the nose gear assembly, ensuring the 
                       <select id="gap-b-3" class="gap-select-b px-2 py-1 rounded-none text-xs font-mono font-bold bg-white border border-slate-300 text-slate-800 transition-all cursor-pointer">
                         <option value="">[ 3. Select term ]</option>
                         <option value="delamination">delamination</option>
@@ -1226,7 +1188,7 @@
                 <!-- Controls Text B -->
                 <div class="space-y-2 pt-2 border-t border-slate-200">
                   <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="window.checkGapFillAas2TextB()" class="no-print px-3 py-1.5 rounded-none text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-all cursor-pointer">
+                    <button type="button" onclick="window.checkGapFillAas2TextB()" class="no-print px-3 py-1.5 rounded-none text-xs font-bold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-all cursor-pointer">
                       Check Answers (Text B)
                     </button>
                     <button type="button" onclick="window.resetGapFillAas2TextB()" class="no-print px-2.5 py-1.5 rounded-none text-xs font-bold text-slate-600 bg-white border border-slate-300 hover:bg-slate-100 cursor-pointer">
@@ -1245,7 +1207,7 @@
           </div>
 
           <!-- Part 5: Technical Error Hunter (Spotting Aircraft Anatomy Mistakes) -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 5</span>
@@ -1303,7 +1265,7 @@
           </div>
 
           <!-- Part 6: Aircraft Anatomy Taboo & 15-Question Technical Mastery Challenge -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-5">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none font-mono" style="background-color: ${theme.primary};">Part 6</span>
@@ -1352,18 +1314,18 @@
 
             <!-- 15-Question Interactive Technical Mastery Quiz -->
             <div class="space-y-4 pt-3 border-t border-slate-200">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-slate-900 text-white rounded-none">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-slate-50 border border-slate-200 border-t-2 border-t-[#009FE3] text-slate-900 rounded-none">
                 <div class="flex items-center gap-2">
                   
                   <div>
-                    <h5 class="text-xs sm:text-sm font-bold font-mono">15-Question Multi-Format Technical Mastery Challenge</h5>
-                    <p class="text-[10.5px] text-slate-300">Round 1: Error Buster &bull; Round 2: Motion Matcher &bull; Round 3: Pre-Flight Decisions</p>
+                    <h5 class="text-xs sm:text-sm font-bold font-mono text-slate-900">15-Question Multi-Format Technical Mastery Challenge</h5>
+                    <p class="text-[10.5px] text-slate-600">Round 1: Error Buster &bull; Round 2: Motion Matcher &bull; Round 3: Pre-Flight Decisions</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-3">
                   <div class="text-right">
-                    <span class="text-[10px] font-mono text-slate-400 block uppercase">Mastery Score</span>
-                    <span id="mastery-score-display" class="text-sm font-bold font-mono text-amber-300">0 / 15</span>
+                    <span class="text-[10px] font-mono text-slate-500 block uppercase">Mastery Score</span>
+                    <span id="mastery-score-display" class="text-sm font-bold font-mono text-[#0284c7]">0 / 15</span>
                   </div>
                   <button type="button" onclick="window.resetMasteryQuiz()" class="no-print px-2.5 py-1 rounded-none bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer">
                     Reset Quiz
@@ -1376,7 +1338,7 @@
                 ${masteryQuiz.map(mq => `
                   <div id="quiz-card-${mq.id}" class="p-4 bg-slate-50 border border-slate-200 rounded-none space-y-2.5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-slate-200 pb-2">
-                      <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-none">${mq.round} • Question ${mq.id}</span>
+                      <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284c7] bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-none">${mq.round} • Question ${mq.id}</span>
                       <span id="quiz-status-${mq.id}" class="text-[11px] font-bold text-slate-400 font-mono">Pending</span>
                     </div>
                     <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${mq.q}</p>
@@ -1458,7 +1420,7 @@
       const scoreEl = document.getElementById('gap-a-score');
       if (scoreEl) {
         scoreEl.textContent = 'Pending';
-        scoreEl.className = 'text-[11px] font-mono font-bold text-indigo-600';
+        scoreEl.className = 'text-[11px] font-mono font-bold text-[#0284c7]';
       }
       const ansBox = document.getElementById('gapfill-a-ans');
       if (ansBox) ansBox.classList.add('hidden');
@@ -1500,7 +1462,7 @@
       const scoreEl = document.getElementById('gap-b-score');
       if (scoreEl) {
         scoreEl.textContent = 'Pending';
-        scoreEl.className = 'text-[11px] font-mono font-bold text-indigo-600';
+        scoreEl.className = 'text-[11px] font-mono font-bold text-[#0284c7]';
       }
       const ansBox = document.getElementById('gapfill-b-ans');
       if (ansBox) ansBox.classList.add('hidden');
@@ -1618,27 +1580,21 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Commercial Aircraft Types &amp; Fleet Strategy</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Commercial Aircraft &amp; Airlines'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Commercial Aircraft Types, Aerospace Manufacturers &amp; Airline Business Models'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m2card3.jpg'}" alt="Commercial Aircraft & Airlines" onerror="this.onerror=null;this.src='images/aas_m2card3.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">Airline Fleet Planner / Network Strategy Director</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -1650,7 +1606,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: News & Session 2 Check -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -1692,7 +1648,7 @@
           </div>
 
           <!-- Activity 2: Commercial Aircraft Classification -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -1711,7 +1667,7 @@
                 <div class="p-4 bg-slate-50 border border-slate-200 rounded-none space-y-2 flex flex-col justify-between">
                   <div>
                     <h5 class="font-bold text-sm text-slate-900 pb-1 border-b border-slate-200">${c.category}</h5>
-                    <p class="text-xs text-indigo-900 font-bold mt-2">Examples: ${c.examples}</p>
+                    <p class="text-xs text-slate-900 font-bold mt-2">Examples: ${c.examples}</p>
                     <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 mt-2">
                       <p><strong>Capacity:</strong> ${c.capacity}</p>
                       <p><strong>Range:</strong> ${c.range}</p>
@@ -1724,7 +1680,7 @@
           </div>
 
           <!-- Activity 3: Comparative Language Clinic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -1750,7 +1706,7 @@
           </div>
 
           <!-- Activity 4: Fleet Selection Committee Simulation -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -1772,7 +1728,7 @@
                     <p class="text-xs text-slate-600 mt-2"><strong>Network:</strong> ${cs.network}</p>
                     <div class="space-y-2 text-xs mt-3">
                       <div class="p-2.5 bg-white border border-slate-200 rounded-none">
-                        <strong class="text-indigo-900 block mb-0.5">Option A:</strong>
+                        <strong class="text-slate-900 block mb-0.5">Option A:</strong>
                         <p class="text-slate-700">${cs.optionA}</p>
                       </div>
                       <div class="p-2.5 bg-white border border-slate-200 rounded-none">
@@ -1787,7 +1743,7 @@
           </div>
 
           <!-- Activity 5: Industry Debate -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -1812,7 +1768,7 @@
           </div>
 
           <!-- Activity 6: Wrap-up -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -1827,10 +1783,10 @@
             ${renderActivityInstructions(closing, theme)}
 
             ${(closing.pronunciationFocus && closing.pronunciationFocus.length) ? `
-              <div class="p-3.5 bg-indigo-50/60 border border-indigo-200 rounded-none space-y-2">
-                <span class="text-[11px] font-bold text-indigo-950 uppercase tracking-wide">Pronunciation &amp; Syllable Stress Focus:</span>
+              <div class="p-3.5 bg-sky-50 border border-sky-200 rounded-none space-y-2">
+                <span class="text-[11px] font-bold text-slate-900 uppercase tracking-wide">Pronunciation &amp; Syllable Stress Focus:</span>
                 <div class="flex flex-wrap gap-2 text-xs">
-                  ${closing.pronunciationFocus.map(w => `<span class="px-2.5 py-1 bg-white rounded-none border border-indigo-200 font-mono font-bold text-indigo-900">${w}</span>`).join('')}
+                  ${closing.pronunciationFocus.map(w => `<span class="px-2.5 py-1 bg-white rounded-none border border-sky-200 font-mono font-bold text-slate-900">${w}</span>`).join('')}
                 </div>
               </div>
             ` : ''}
@@ -1871,27 +1827,21 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Accident Investigation &amp; Safety Revolution</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Significant Aviation Accidents &amp; Aircraft Types'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Landmark Air Accidents, Technical Causal Analysis &amp; The Evolution of Flight Safety'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m2card4.jpg'}" alt="Aviation Accidents & Aircraft Types" onerror="this.onerror=null;this.src='images/aas_m2card4.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack()}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">Safety Investigator / Flight Safety Officer</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -1903,7 +1853,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: News & Session 3 Check -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -1945,7 +1895,7 @@
           </div>
 
           <!-- Activity 2: Investigation Vocabulary -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -1970,7 +1920,7 @@
           </div>
 
           <!-- Activity 3: Narrative Past Tenses -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -1996,7 +1946,7 @@
           </div>
 
           <!-- Activity 4: group research sprint -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -2018,7 +1968,7 @@
                       <span class="font-bold text-xs text-slate-900">${cs.title}</span>
                       <span class="text-[10px] font-mono font-bold text-white px-1.5 py-0.5 rounded-none" style="background-color: ${theme.accent};">0${cs.id}</span>
                     </div>
-                    <p class="text-[11px] text-indigo-900 font-bold mt-2">Aircraft: ${cs.aircraft}</p>
+                    <p class="text-[11px] text-slate-900 font-bold mt-2">Aircraft: ${cs.aircraft}</p>
                     <p class="text-[11px] text-slate-600 mt-1 leading-relaxed"><strong>Context:</strong> ${cs.context}</p>
                   </div>
                   <div class="p-2 bg-emerald-50/70 border border-emerald-200 rounded-none text-[10.5px] text-emerald-950 mt-2">
@@ -2030,7 +1980,7 @@
           </div>
 
           <!-- Activity 5: Spoken Group Presentations -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -2053,7 +2003,7 @@
           </div>
 
           <!-- Activity 6: FE2 Prep & Wrap-Up -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -2068,9 +2018,9 @@
             ${renderActivityInstructions(closing, theme)}
 
             ${closing.fe2Preview ? `
-              <div class="p-3.5 bg-indigo-50/60 border border-indigo-200 rounded-none space-y-1.5">
-                <span class="text-[11px] font-bold text-indigo-950 uppercase tracking-wide">Session 5 Formative Evaluation 2 Format:</span>
-                <p class="text-xs text-indigo-900 leading-relaxed">${closing.fe2Preview}</p>
+              <div class="p-3.5 bg-sky-50 border border-sky-200 rounded-none space-y-1.5">
+                <span class="text-[11px] font-bold text-slate-900 uppercase tracking-wide">Session 5 Formative Evaluation 2 Format:</span>
+                <p class="text-xs text-slate-900 leading-relaxed">${closing.fe2Preview}</p>
               </div>
             ` : ''}
 
@@ -2105,14 +2055,14 @@
       const tipEl = document.getElementById('airframe-diagram-tip');
 
       if (mode === 'study') {
-        if (studyBtn) { studyBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-all bg-indigo-600 text-white cursor-pointer'; }
-        if (quizBtn) { quizBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer'; }
+        if (studyBtn) { studyBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-colors bg-[#009FE3] text-white cursor-pointer'; }
+        if (quizBtn) { quizBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-colors bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 cursor-pointer'; }
         if (resetBtn) { resetBtn.classList.add('hidden'); }
         if (tipEl) { tipEl.textContent = 'Click any numbered pin or component badge on the blueprint to listen to pronunciation and inspect its functional purpose.'; }
         window.revealAllAirframeParts();
       } else {
-        if (studyBtn) { studyBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer'; }
-        if (quizBtn) { quizBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-all bg-indigo-600 text-white cursor-pointer'; }
+        if (studyBtn) { studyBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-colors bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 cursor-pointer'; }
+        if (quizBtn) { quizBtn.className = 'px-2.5 py-1 rounded-none text-xs font-bold transition-colors bg-[#009FE3] text-white cursor-pointer'; }
         if (resetBtn) { resetBtn.classList.remove('hidden'); }
         if (tipEl) { tipEl.textContent = 'Challenge Mode: Click any [ ? ] badge on the blueprint to test your memory and reveal the aeronautical term.'; }
         window.resetAirframeChallenge();
@@ -2127,11 +2077,11 @@
 
       // Highlight corresponding card in the lower grid
       document.querySelectorAll('.airframe-component-card').forEach(c => {
-        c.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50/60');
+        c.classList.remove('ring-2', 'ring-[#009FE3]', 'bg-sky-50');
       });
       const targetCard = document.getElementById('airframe-card-' + partId);
       if (targetCard) {
-        targetCard.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50/60');
+        targetCard.classList.add('ring-2', 'ring-[#009FE3]', 'bg-sky-50');
         targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     };
@@ -2140,7 +2090,7 @@
       const textEl = document.getElementById('svg-part-text-' + partId);
       if (textEl && textEl.dataset.realName) {
         textEl.textContent = textEl.dataset.realName;
-        textEl.setAttribute('fill', '#f8fafc');
+        textEl.setAttribute('fill', '#0f172a');
       }
       const cardName = document.getElementById('card-part-name-' + partId);
       if (cardName && cardName.dataset.realName) {
@@ -2152,7 +2102,7 @@
       document.querySelectorAll('[id^="svg-part-text-"]').forEach(el => {
         if (el.dataset.realName) {
           el.textContent = el.dataset.realName;
-          el.setAttribute('fill', '#f8fafc');
+          el.setAttribute('fill', '#0f172a');
         }
       });
       document.querySelectorAll('[id^="card-part-name-"]').forEach(el => {
@@ -2166,7 +2116,7 @@
       document.querySelectorAll('[id^="svg-part-text-"]').forEach(el => {
         if (el.dataset.realName) {
           el.textContent = '[ Click to Reveal ]';
-          el.setAttribute('fill', '#fbbf24');
+          el.setAttribute('fill', '#0284c7');
         }
       });
       document.querySelectorAll('[id^="card-part-name-"]').forEach(el => {

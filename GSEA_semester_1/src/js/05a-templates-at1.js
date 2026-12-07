@@ -14,27 +14,21 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Commercial Aviation Dynamics</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Introduction & Aviation Survey'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Commercial Aviation Dilemmas, Passenger Disruption & Regulatory Modals'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m1card1.jpg'}" alt="${hero.title || 'Introduction & Aviation Survey'}" onerror="this.onerror=null;this.src='images/aas_m1card1.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M1_AT_S1_Lesson_Worksheet.pdf')}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">AFISO / Aerodrome Ground Operations &amp; Passenger Service</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -46,7 +40,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Aviation News & Entry Diagnostic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -104,7 +98,7 @@
                 </div>
                 <div class="p-2.5 bg-white border border-slate-200 rounded-none space-y-0.5">
                   <div class="flex items-center gap-1.5 font-bold text-slate-900">
-                    <span class="px-1.5 py-0.5 bg-purple-100 text-purple-800 rounded-none text-[10px] font-bold">GSE</span>
+                    <span class="px-1.5 py-0.5 bg-sky-50 text-slate-900 rounded-none text-[10px] font-bold">GSE</span>
                     <span>Ground Support Equipment</span>
                   </div>
                   <p class="text-[11px] text-slate-600">Specialized apron vehicles and equipment (tugs, belt loaders, stairs, de-icers) servicing aircraft on the ramp.</p>
@@ -143,7 +137,7 @@
           </div>
 
           <!-- Activity 2: The Global Aviation Survey -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -215,7 +209,7 @@
           </div>
 
           <!-- Activity 3: Modals Clinic -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -288,7 +282,7 @@
           </div>
 
           <!-- Activity 4: Operational Case Study -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -306,14 +300,14 @@
               <!-- Operational Incident Briefing Card -->
               <div class="rounded-none border border-slate-300 bg-slate-50/70 overflow-hidden space-y-3">
                 <!-- Flight Dispatch Header Banner -->
-                <div class="px-4 py-3 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="px-4 py-3 bg-white border-b border-slate-200 border-t-2 border-t-rose-600 text-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-rose-600 text-white">Delayed +4h05</span>
-                    <span class="font-bold text-sm text-white">${caseStudy.incidentBriefing.flight} • ${caseStudy.incidentBriefing.route}</span>
+                    <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-200">Delayed +4h05</span>
+                    <span class="font-bold text-sm text-slate-900">${caseStudy.incidentBriefing.flight} • ${caseStudy.incidentBriefing.route}</span>
                   </div>
-                  <div class="text-[11px] text-slate-300 flex items-center gap-3">
+                  <div class="text-[11px] text-slate-600 flex items-center gap-3">
                     <span><strong>Sched:</strong> ${caseStudy.incidentBriefing.scheduled}</span>
-                    <span class="text-rose-400 font-bold"><strong>New Slot:</strong> ${caseStudy.incidentBriefing.revised}</span>
+                    <span class="text-rose-700 font-bold"><strong>New Slot:</strong> ${caseStudy.incidentBriefing.revised}</span>
                     <span class="hidden md:inline text-slate-400">| ${caseStudy.incidentBriefing.aircraft}</span>
                   </div>
                 </div>
@@ -402,7 +396,7 @@
           </div>
 
           <!-- Activity 5: Station Mini-Debate -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -417,9 +411,9 @@
             ${renderActivityInstructions(miniDebate, theme)}
 
             <!-- Debate Motion Banner -->
-            <div class="p-3.5 bg-slate-900 text-white rounded-none">
-              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Formal Policy Motion</span>
-              <p class="text-xs sm:text-sm font-bold text-white mt-0.5">${miniDebate.motion || ''}</p>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 border-l-2 border-l-[#009FE3] text-slate-900 rounded-none">
+              <span class="text-[10px] font-mono font-bold text-[#0284c7] uppercase tracking-wider">Formal Policy Motion</span>
+              <p class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">${miniDebate.motion || ''}</p>
             </div>
 
             <!-- 4-Step Argument Framework -->
@@ -456,7 +450,7 @@
           </div>
 
           <!-- Activity 6: Closing Review -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -480,7 +474,7 @@
                     <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${rp.desc}</p>
                   </div>
                   <div class="pt-2 border-t border-slate-200/80">
-                    <button type="button" onclick="switchModalTab('revision')" class="no-print text-[11px] font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                    <button type="button" onclick="switchModalTab('revision')" class="no-print text-[11px] font-bold text-[#0284c7] hover:text-[#0284c7] cursor-pointer">
                       <span>Open Flashcard Review</span> &rarr;
                     </button>
                   </div>
@@ -503,32 +497,27 @@
       const caseStudy = content.airsideCaseStudy || {};
       const guidance = content.guidanceWorkshop || {};
       const closing = content.closingReview || {};
+      const savedNote = (typeof window.getLessonNote === 'function') ? (window.getLessonNote('s1_m1_at_s2_notes') || '') : '';
 
       bodyEl.innerHTML = `
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Terminal Architecture &amp; Aerodrome Markings</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Passenger Journey & Airfield Movement'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Terminal Facilitation, Spatial Prepositions & Airside Guidance Systems'}</p>
-                <button type="button" onclick="window.printLessonContent()" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-              <span>Print / Save Lesson PDF</span>
-            </button>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m1card2.jpg'}" alt="${hero.title || 'Passenger Journey & Airfield Movement'}" onerror="this.onerror=null;this.src='images/aas_m1card2.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M1_AT_S2_Lesson_Worksheet.pdf')}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Role Context:</span>
-                <span class="text-slate-600">AFISO / Aerodrome Ground Operations &amp; Passenger Facilitation</span>
+                <span class="text-slate-600">GSEA / TSEEAC</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Total Duration:</span>
@@ -539,8 +528,17 @@
 
           ${renderSessionBriefingBanner(sessionData, theme)}
 
+          <!-- Personal Notes Auto-Save Card -->
+          <div class="p-4 bg-white border border-slate-200/90 rounded-none space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 uppercase tracking-wide font-mono">Personal Lesson Notes &amp; Spoken Reflections</span>
+              <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-200">Auto-Saved Locally</span>
+            </div>
+            <textarea id="lesson-note-s1-m1-at-s2" oninput="window.saveLessonNote && window.saveLessonNote('s1_m1_at_s2_notes', this.value)" placeholder="Type your personal observations, spatial prepositions, and speaking reflections here..." class="w-full h-20 p-2.5 text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-none focus:bg-white focus:border-[#009FE3] focus:outline-none transition-colors leading-relaxed">${savedNote}</textarea>
+          </div>
+
           <!-- Activity 1: Aviation News & Session 1 Catch-Up Spot-Check -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -555,12 +553,12 @@
             ${renderActivityInstructions(opening, theme)}
 
             <!-- News Prompts -->
-            <div class="p-4 bg-amber-50/70 border border-amber-200 rounded-none space-y-2">
+            <div class="p-4 bg-slate-50 border border-slate-200 border-l-2 border-l-[#009FE3] rounded-none space-y-2">
               <div class="flex items-center gap-2">
-                <svg width="16" height="16" class="text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-                <h5 class="text-xs sm:text-sm font-bold text-amber-900">Airport Technology &amp; Innovation Headlines</h5>
+                <svg width="16" height="16" class="text-[#0284c7] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                <h5 class="text-xs sm:text-sm font-bold text-slate-900">Airport Technology &amp; Innovation Headlines</h5>
               </div>
-              <ul class="space-y-1.5 pl-5 list-disc text-xs text-amber-900/90 leading-relaxed">
+              <ul class="space-y-1.5 pl-5 list-disc text-xs text-slate-700 leading-relaxed">
                 ${(opening.newsPrompts || []).map(p => `<li>${p}</li>`).join('')}
               </ul>
             </div>
@@ -596,7 +594,7 @@
           </div>
 
           <!-- Activity 2: Passenger Terminal Flow & Facilitation Dilemmas -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -618,7 +616,7 @@
                   <div class="p-3 bg-slate-50 border border-slate-200 rounded-none space-y-1.5 flex flex-col justify-between">
                     <div>
                       <div class="flex items-center justify-between gap-1 border-b border-slate-200/80 pb-1">
-                        <span class="text-[10px] font-bold uppercase text-indigo-700">Stage ${s.num}</span>
+                        <span class="text-[10px] font-bold uppercase text-[#0284c7]">Stage ${s.num}</span>
                         <span class="text-[9px] font-bold text-slate-400 truncate max-w-[85px]">${s.area}</span>
                       </div>
                       <h6 class="text-xs font-bold text-slate-900 mt-1">${s.title}</h6>
@@ -674,7 +672,7 @@
           </div>
 
           <!-- Activity 3: Language Clinic: Prepositions of Place, Direction & Movement -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -690,21 +688,17 @@
 
             <!-- 4 Rule Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              ${(preps.rules || []).map((r, i) => {
-                const borderCols = ['border-blue-300 bg-blue-50/60', 'border-indigo-300 bg-indigo-50/60', 'border-emerald-300 bg-emerald-50/60', 'border-amber-300 bg-amber-50/60'];
-                const textCols = ['text-blue-900', 'text-indigo-900', 'text-emerald-900', 'text-amber-900'];
-                return `
-                  <div class="p-3.5 border rounded-none space-y-2 flex flex-col justify-between ${borderCols[i % 4]}">
+              ${(preps.rules || []).map((r) => `
+                  <div class="p-3.5 bg-slate-50 border border-slate-200 border-t-2 border-t-[#009FE3] rounded-none space-y-2 flex flex-col justify-between">
                     <div>
-                      <h5 class="text-xs font-bold ${textCols[i % 4]}">${r.title}</h5>
+                      <h5 class="text-xs font-bold text-slate-900">${r.title}</h5>
                       <p class="text-[11px] text-slate-600 mt-1">${r.rule}</p>
                     </div>
-                    <div class="p-2 bg-white/90 border border-slate-200 rounded-none text-[11px] text-slate-800 leading-snug">
+                    <div class="p-2 bg-white border border-slate-200 rounded-none text-[11px] text-slate-800 leading-snug">
                       ${r.example}
                     </div>
                   </div>
-                `;
-              }).join('')}
+                `).join('')}
             </div>
 
             <!-- Interactive Spatial Challenge -->
@@ -747,7 +741,7 @@
           </div>
 
           <!-- Activity 4: Operational Case Study: Unauthorized Apron Access -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -765,14 +759,14 @@
               <!-- Operational Incident Briefing Card -->
               <div class="rounded-none border border-rose-300 bg-rose-50/40 overflow-hidden space-y-3">
                 <!-- Incident Dispatch Header Banner -->
-                <div class="px-4 py-3 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="px-4 py-3 bg-white border-b border-rose-200 border-t-2 border-t-rose-600 text-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div class="flex items-center gap-2.5">
-                    <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-rose-600 text-white">Security Alert</span>
-                    <span class="font-bold text-sm text-white">${caseStudy.incidentBriefing.classification || 'Apron Security Breach'}</span>
+                    <span class="px-2 py-0.5 rounded-none text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-200">Security Alert</span>
+                    <span class="font-bold text-sm text-slate-900">${caseStudy.incidentBriefing.classification || 'Apron Security Breach'}</span>
                   </div>
-                  <div class="text-[11px] text-slate-300 flex items-center gap-3">
+                  <div class="text-[11px] text-slate-600 flex items-center gap-3">
                     <span><strong>Time:</strong> ${caseStudy.incidentBriefing.time}</span>
-                    <span class="text-amber-400 font-bold"><strong>Location:</strong> ${caseStudy.incidentBriefing.location}</span>
+                    <span class="text-rose-700 font-bold"><strong>Location:</strong> ${caseStudy.incidentBriefing.location}</span>
                     <span class="hidden md:inline text-slate-400">| ${caseStudy.incidentBriefing.commChannel}</span>
                   </div>
                 </div>
@@ -813,19 +807,19 @@
               ${(caseStudy.roles || []).map((r, rIdx) => {
                 const isLiaison = rIdx === 0;
                 return `
-                  <div class="p-4 rounded-none border space-y-3 flex flex-col justify-between ${isLiaison ?'bg-blue-50/50 border-blue-200':'bg-emerald-50/50 border-emerald-200'}">
+                  <div class="p-4 rounded-none bg-slate-50 border border-slate-200 border-t-2 border-t-[#009FE3] space-y-3 flex flex-col justify-between">
                     <div>
-                      <div class="flex items-center justify-between gap-2 border-b pb-2 ${isLiaison ?'border-blue-200':'border-emerald-200'}">
-                        <span class="text-xs font-bold uppercase tracking-wider ${isLiaison ?'text-blue-900':'text-emerald-900'}">${r.role}</span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-none text-white ${isLiaison ?'bg-blue-600':'bg-emerald-600'}">${isLiaison ? 'Operations Trainee' : 'Ramp Lead'}</span>
+                      <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-900">${r.role}</span>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-none text-white ${isLiaison ?'bg-[#009FE3]':'bg-slate-800'}">${isLiaison ? 'Operations Trainee' : 'Ramp Lead'}</span>
                       </div>
                       <div class="mt-2.5 text-xs text-slate-700 leading-relaxed">
                         <strong class="font-bold text-slate-900">Your Objective:</strong> ${r.mission}
                       </div>
                     </div>
 
-                    <div class="space-y-1.5 pt-2 border-t ${isLiaison ?'border-blue-200':'border-emerald-200'}">
-                      <span class="text-[10px] font-bold uppercase tracking-wider ${isLiaison ?'text-blue-800':'text-emerald-800'}">Key VHF &amp; De-escalation Phrases:</span>
+                    <div class="space-y-1.5 pt-2 border-t border-slate-200">
+                      <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284c7]">Key VHF &amp; De-escalation Phrases:</span>
                       <ul class="space-y-1 text-[11px] text-slate-700 pl-4 list-disc">
                         ${(r.keyPhrases || []).map(p => `<li>${p}</li>`).join('')}
                       </ul>
@@ -836,12 +830,34 @@
             </div>
 
             <div class="p-3 bg-slate-100 rounded-none text-center text-xs font-semibold text-slate-700">
-              ${caseStudy.task || 'Conduct a 4-minute spoken VHF radio exchange and de-escalation role-play. Focus on spatial precision, professional composure, and clear prepositions. Then swap roles.'}
+              ${caseStudy.task || 'Conduct a spoken VHF radio exchange and de-escalation role-play. Focus on spatial precision, calm composure, and clear prepositions, then swap roles.'}
+            </div>
+
+            <!-- Student B / Peer Observer Active Listening Checklist -->
+            <div class="p-3.5 bg-white border border-slate-200 rounded-none space-y-2">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-1.5">
+                <span class="text-xs font-bold text-slate-900 font-mono uppercase tracking-wider">Student B / Peer Observer Active Listening Checklist</span>
+                <span class="text-[10px] font-mono text-slate-500 uppercase">Peer Check</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] text-slate-700">
+                <div class="p-2.5 bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block">1. Spatial Prepositions</strong>
+                  Used exact terms (<em>on the apron, along Service Road Bravo, towards Taxiway Alpha</em>).
+                </div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block">2. Calm De-escalation</strong>
+                  Explained engine/vehicle hazards clearly without causing panic.
+                </div>
+                <div class="p-2.5 bg-slate-50 border border-slate-200">
+                  <strong class="text-slate-900 block">3. VHF Readback Clarity</strong>
+                  Confirmed position, action, and stand-clear callout accurately.
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- Activity 5: Airfield Guidance Markings & Spoken Briefing -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -887,7 +903,7 @@
           </div>
 
           <!-- Activity 6: Closing Review -->
-          <div class="p-5 bg-white border border-slate-200 rounded-none space-y-4">
+          <div class="px-3 py-4 sm:p-5 bg-white border border-slate-200 rounded-none space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -911,7 +927,7 @@
                     <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${rp.desc}</p>
                   </div>
                   <div class="pt-2 border-t border-slate-200/80">
-                    <button type="button" onclick="switchModalTab('revision')" class="no-print text-[11px] font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                    <button type="button" onclick="switchModalTab('revision')" class="no-print text-[11px] font-bold text-[#0284c7] hover:text-[#0284c7] cursor-pointer">
                       <span>Open Flashcard Review</span> &rarr;
                     </button>
                   </div>
@@ -941,25 +957,18 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Apron Servicing Envelope • Critical Path</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Ground Operations &amp; Turnaround Management'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Coordinating critical ground handling operations in a 35 to 45-minute servicing window.'}</p>
-                <a href="docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Lesson Worksheet (PDF)</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/turnaround_apron.jpg'}" alt="${hero.title || 'Apron Turnaround'}" onerror="this.onerror=null;this.src='images/aas_m1card3.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M1_AT_S3_Lesson_Worksheet.pdf')}
             </div>
             <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
               <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800">Target Level:</span>
-                <span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-none">CEFR B1–B2</span>
+                <span class="bg-sky-50 text-slate-900 font-bold px-2 py-0.5 rounded-none">CEFR B1–B2</span>
                 <span class="text-slate-400">&bull;</span>
                 <span class="font-bold text-slate-800">Operational Focus:</span>
                 <span class="text-slate-600">Apron GSE, Critical Path Coordination &amp; TSEEAC Handover Briefings</span>
@@ -974,7 +983,7 @@
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Part 1: Aviation News & Previous Session Vocabulary Spot-Check -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 1</span>
@@ -990,7 +999,7 @@
 
             <!-- News Prompts -->
             <div class="p-3.5 rounded-none bg-sky-50/70 border border-sky-200">
-              <span class="text-[11px] font-bold text-sky-900 uppercase tracking-wider">📰 Aviation News &amp; Current Events Prompts</span>
+              <span class="text-[11px] font-bold text-sky-900 uppercase tracking-wider">Aviation News &amp; Current Events Prompts</span>
               <ul class="space-y-1.5 mt-2 text-xs text-sky-950">
                 ${(opening.newsPrompts || []).map(p => `
                   <li class="flex items-start gap-1.5">
@@ -1004,7 +1013,7 @@
             <!-- Session 2 Vocabulary Spot-Check -->
             <div class="space-y-2.5 pt-1">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">🎯 Session 2 Catch-Up: Airfield Vocabulary Spot-Check</span>
+                <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Session 2 Catch-Up: Airfield Vocabulary Spot-Check</span>
                 <span class="text-[11px] text-slate-500">Rapid-fire student recall</span>
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1014,7 +1023,7 @@
                       <span class="font-bold text-slate-800 block text-xs">${q.id}. ${q.q}</span>
                     </div>
                     <div>
-                      <button type="button" onclick="window.toggleSpotCheckAnswer(${q.id})" id="spotcheck-btn-${q.id}" class="no-print text-[11px] font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                      <button type="button" onclick="window.toggleSpotCheckAnswer(${q.id})" id="spotcheck-btn-${q.id}" class="no-print text-[11px] font-bold text-[#0284c7] hover:text-[#0284c7] cursor-pointer">
                         <span>Reveal Answer</span> &rarr;
                       </button>
                       <div id="spotcheck-ans-${q.id}" class="hidden p-2 mt-1.5 rounded-none bg-white border border-slate-200 text-[11px] text-slate-700 leading-relaxed italic">
@@ -1034,7 +1043,7 @@
           </div>
 
           <!-- Part 2: The Turnaround Clock & Apron Sequencing -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 2</span>
@@ -1063,24 +1072,24 @@
 
             <!-- Discussion & Grammar Box -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
-              <div class="p-3.5 rounded-none bg-amber-50/70 border border-amber-200">
-                <span class="text-[11px] font-bold text-amber-900 uppercase tracking-wider">Spoken Pair Discussion</span>
-                <ul class="space-y-2 mt-2 text-xs text-amber-950">
+              <div class="p-3.5 rounded-none bg-slate-50 border border-slate-200 border-l-2 border-l-[#009FE3]">
+                <span class="text-[11px] font-mono font-bold text-[#0284c7] uppercase tracking-wider">Spoken Pair Discussion</span>
+                <ul class="space-y-2 mt-2 text-xs text-slate-800">
                   ${(clock.discussionPrompts || []).map(q => `
                     <li class="flex items-start gap-1.5">
-                      <span class="font-bold text-amber-700">&rarr;</span>
+                      <span class="font-bold text-[#0284c7]">&rarr;</span>
                       <span>${q}</span>
                     </li>
                   `).join('')}
                 </ul>
               </div>
 
-              <div class="p-3.5 rounded-none bg-indigo-50/70 border border-indigo-200">
-                <span class="text-[11px] font-bold text-indigo-900 uppercase tracking-wider">${(clock.grammarBox && clock.grammarBox.title) || 'Grammar Focus'}</span>
-                <p class="text-[11px] text-indigo-950 mt-1 leading-relaxed">${(clock.grammarBox && clock.grammarBox.rule) || ''}</p>
-                <div class="space-y-1.5 mt-2 pt-2 border-t border-indigo-200/60 text-[11px] text-indigo-950">
+              <div class="p-3.5 rounded-none bg-sky-50 border border-sky-200">
+                <span class="text-[11px] font-bold text-slate-900 uppercase tracking-wider">${(clock.grammarBox && clock.grammarBox.title) || 'Grammar Focus'}</span>
+                <p class="text-[11px] text-slate-900 mt-1 leading-relaxed">${(clock.grammarBox && clock.grammarBox.rule) || ''}</p>
+                <div class="space-y-1.5 mt-2 pt-2 border-t border-sky-200 text-[11px] text-slate-900">
                   ${((clock.grammarBox && clock.grammarBox.examples) || []).map(ex => `
-                    <div><span class="font-bold text-indigo-800">${ex.type}:</span> ${ex.text}</div>
+                    <div><span class="font-bold text-slate-900">${ex.type}:</span> ${ex.text}</div>
                   `).join('')}
                 </div>
               </div>
@@ -1094,7 +1103,7 @@
           </div>
 
           <!-- Part 3: The 10 Airside Vehicles (GSE) Master Index & Defining Game -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-slate-100 gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 3</span>
@@ -1182,7 +1191,7 @@
           </div>
 
           <!-- Part 4: Apron Safety & Cause-Effect Linkers -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 4</span>
@@ -1214,7 +1223,7 @@
                 <div class="p-3.5 rounded-none border border-slate-200 bg-white space-y-2">
                   <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
                     <h5 class="text-xs sm:text-sm font-bold text-slate-800">${sc.title}</h5>
-                    <button type="button" onclick="window.toggleScenarioModel(${sc.id})" id="scenario-btn-${sc.id}" class="no-print text-[11px] font-bold text-indigo-600 hover:text-indigo-800 transition-all cursor-pointer">
+                    <button type="button" onclick="window.toggleScenarioModel(${sc.id})" id="scenario-btn-${sc.id}" class="no-print text-[11px] font-bold text-[#0284c7] hover:text-[#0284c7] transition-all cursor-pointer">
                       <span>Show Target Model</span> &rarr;
                     </button>
                   </div>
@@ -1246,7 +1255,7 @@
           </div>
 
           <!-- Part 5: Critical Path Turnaround Decision Matrix (Triage Table) -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 5</span>
@@ -1300,7 +1309,7 @@
           </div>
 
           <!-- Part 6: Operations Simulation & Shift Handover Briefing -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 6</span>
@@ -1339,49 +1348,49 @@
                   <div class="p-2.5 rounded-none bg-slate-50 border border-slate-200 text-xs">
                     <span class="font-bold text-slate-900 text-xs block mb-0.5">${st.step}</span>
                     <p class="text-[10px] text-slate-500 mb-1">${st.desc}</p>
-                    <p class="text-[11px] text-indigo-700 italic border-t border-slate-200/80 pt-1 leading-snug">${st.phrase}</p>
+                    <p class="text-[11px] text-[#0284c7] italic border-t border-slate-200/80 pt-1 leading-snug">${st.phrase}</p>
                   </div>
                 `).join('')}
               </div>
 
               <!-- Spoken Handover Model -->
-              <div class="p-4 rounded-none bg-slate-900 text-slate-100 space-y-2">
+              <div class="p-4 rounded-none bg-slate-50 border border-slate-200 text-slate-800 space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Authentic Spoken Model Briefing:</span>
-                  <button type="button" onclick="speakWord(document.getElementById('model-handover-text').innerText)" class="no-print inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-all cursor-pointer">
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7]">Authentic Spoken Model Briefing:</span>
+                  <button type="button" onclick="speakWord(document.getElementById('model-handover-text').innerText)" class="no-print inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#009FE3] hover:bg-[#0284c7] text-white text-xs font-bold transition-colors cursor-pointer">
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/></svg>
                     <span>Listen to Model</span>
                   </button>
                 </div>
-                <p id="model-handover-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed italic border-l-2 border-amber-400 pl-3">
+                <p id="model-handover-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed italic border-l-2 border-[#009FE3] pl-3">
                   ${briefing.spokenModel || 'Stand Charlie-4 is currently servicing Flight BA342 to London Heathrow. Passenger deboarding concluded on schedule at 14:25; however, cargo loading and refueling have been disrupted. Due to an electrical trip on the GPU and an overheated conveyor on the aft belt loader, handlers were forced to request replacement equipment. Consequently, the turnaround is running 15 minutes behind schedule. The replacement loader has just arrived on stand, and fueling is underway. We have coordinated with air traffic services for a revised departure slot at 15:15. Please monitor the final pushback clearance.'}
                 </p>
               </div>
 
               <!-- Student B / Peer Observer Active Listening Checklist -->
-              <div class="p-4 rounded-none bg-slate-50 border border-indigo-200 space-y-2.5">
-                <div class="flex items-center justify-between border-b border-indigo-100 pb-1.5">
+              <div class="p-4 rounded-none bg-slate-50 border border-sky-200 space-y-2.5">
+                <div class="flex items-center justify-between border-b border-sky-200 pb-1.5">
                   <div class="flex items-center gap-2">
-                    <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none bg-indigo-600">PEER CHECKLIST</span>
-                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-950">Student B / Peer Observer Evaluation:</span>
+                    <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none bg-[#009FE3]">PEER CHECKLIST</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-900">Student B / Peer Observer Evaluation:</span>
                   </div>
                   <span class="text-[11px] text-slate-500">Active Listening Focus</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
                   <label class="flex items-start gap-2 p-2 rounded-none bg-white border border-slate-200 cursor-pointer">
-                    <input type="checkbox" class="mt-0.5 rounded-none text-indigo-600 focus:ring-indigo-500">
+                    <input type="checkbox" class="mt-0.5 rounded-none text-[#0284c7] focus:ring-[#009FE3]">
                     <span><strong>1. Identification:</strong> Stand number, airline, flight number, and aircraft type stated immediately.</span>
                   </label>
                   <label class="flex items-start gap-2 p-2 rounded-none bg-white border border-slate-200 cursor-pointer">
-                    <input type="checkbox" class="mt-0.5 rounded-none text-indigo-600 focus:ring-indigo-500">
+                    <input type="checkbox" class="mt-0.5 rounded-none text-[#0284c7] focus:ring-[#009FE3]">
                     <span><strong>2. Status Report:</strong> Clear distinction between completed vs. pending tasks.</span>
                   </label>
                   <label class="flex items-start gap-2 p-2 rounded-none bg-white border border-slate-200 cursor-pointer">
-                    <input type="checkbox" class="mt-0.5 rounded-none text-indigo-600 focus:ring-indigo-500">
+                    <input type="checkbox" class="mt-0.5 rounded-none text-[#0284c7] focus:ring-[#009FE3]">
                     <span><strong>3. Root Cause Linkers:</strong> Accurate use of <em>due to</em>, <em>owing to</em>, or <em>consequently</em>.</span>
                   </label>
                   <label class="flex items-start gap-2 p-2 rounded-none bg-white border border-slate-200 cursor-pointer">
-                    <input type="checkbox" class="mt-0.5 rounded-none text-indigo-600 focus:ring-indigo-500">
+                    <input type="checkbox" class="mt-0.5 rounded-none text-[#0284c7] focus:ring-[#009FE3]">
                     <span><strong>4. Delivery &amp; ETD:</strong> Revised departure time agreed; calm, professional delivery without hesitations.</span>
                   </label>
                 </div>
@@ -1396,7 +1405,7 @@
           </div>
 
           <!-- Part 7: Vocabulary Review, Pronunciation & Class Wrap-Up -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-xs font-bold px-2.5 py-1 rounded-none" style="background-color: ${theme.primary};">Part 7</span>
@@ -1418,7 +1427,7 @@
                     <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${rp.desc}</p>
                   </div>
                   <div class="pt-2 border-t border-slate-200/80">
-                    <button type="button" onclick="switchModalTab('revision')" class="no-print text-[11px] font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                    <button type="button" onclick="switchModalTab('revision')" class="no-print text-[11px] font-bold text-[#0284c7] hover:text-[#0284c7] cursor-pointer">
                       <span>Open Flashcard Review</span> &rarr;
                     </button>
                   </div>
@@ -1470,27 +1479,20 @@
         <div class="space-y-6 printable-lesson-container">
           <!-- Hero Banner & Context -->
           <div class="bg-white border border-slate-200 rounded-none overflow-hidden">
-            <div class="flex flex-col sm:flex-row items-stretch justify-between bg-white">
-              <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-white">
+              <div class="min-w-0">
                 <span class="font-mono text-[11px] font-semibold text-[#009FE3] uppercase tracking-wider">Aviation Roles &amp; Operational Interfaces</span>
                 <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mt-1 leading-snug">${hero.title || 'Jobs in Aviation: Roles, Responsibilities &amp; Operational Interfaces'}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${hero.subtitle || 'Landside, Airside, Flight Crew, Air Traffic Services &amp; Civil Aviation Corps (TSEEAC).'}</p>
-                <a href="docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer w-fit mt-3">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Lesson Worksheet (PDF)</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
               </div>
-              <div class="w-full sm:w-48 md:w-52 aspect-[4/3] shrink-0 border-t sm:border-t-0 sm:border-l border-slate-200 bg-slate-100 overflow-hidden">
-                <img src="${hero.image || 'images/aas_m1card4.jpg'}" alt="${hero.title || 'Jobs in Aviation'}" onerror="this.onerror=null;this.src='images/ag_m1card4.jpg'" class="w-full h-full object-cover block">
-              </div>
+              ${renderLessonActionStack('docs/GSEA_S1_M1_AT_S4_Lesson_Worksheet.pdf')}
             </div>
           </div>
 
           ${renderSessionBriefingBanner(sessionData, theme)}
 
           <!-- Activity 1: Aviation News & Session 3 Spot-Check -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">01</span>
@@ -1504,7 +1506,7 @@
 
             <!-- News Prompts -->
             <div class="p-3.5 rounded-none bg-sky-50/70 border border-sky-200">
-              <span class="text-[11px] font-bold text-sky-900 uppercase tracking-wider">📰 Aviation News &amp; Current Events Prompts</span>
+              <span class="text-[11px] font-bold text-sky-900 uppercase tracking-wider">Aviation News &amp; Current Events Prompts</span>
               <ul class="space-y-1.5 mt-2 text-xs text-sky-950">
                 ${(opening.newsPrompts || []).map(p => `
                   <li class="flex items-start gap-1.5">
@@ -1551,7 +1553,7 @@
           </div>
 
           <!-- Activity 2: Aviation Operational Roles & Jurisdictions Reference Matrix -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">02</span>
@@ -1602,7 +1604,7 @@
           </div>
 
           <!-- Activity 3: "What Do These People Do?" Visual Profiling & "Who Am I?" Quiz Game -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-5">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-5">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">03</span>
@@ -1626,7 +1628,7 @@
                   const roleTitle = p.name || p.title || 'Aviation Professional';
                   const roleDomain = p.domain || '';
                   const roleBadge = p.badge || p.domain || 'Operational Role';
-                  const badgeColorClass = p.badgeColor === 'rose' ? 'bg-rose-700' : p.badgeColor === 'emerald' ? 'bg-emerald-700' : p.badgeColor === 'amber' ? 'bg-amber-600' : p.badgeColor === 'indigo' ? 'bg-indigo-700' : (roleDomain.includes('Corps') ? 'bg-emerald-700' : roleDomain.includes('Traffic') ? 'bg-rose-700' : roleDomain.includes('Crew') ? 'bg-indigo-700' : 'bg-sky-700');
+                  const badgeColorClass = p.badgeColor === 'rose' ? 'bg-rose-700' : p.badgeColor === 'emerald' ? 'bg-emerald-700' : p.badgeColor === 'amber' ? 'bg-amber-600' : p.badgeColor === 'indigo' ? 'bg-[#009FE3]' : (roleDomain.includes('Corps') ? 'bg-emerald-700' : roleDomain.includes('Traffic') ? 'bg-rose-700' : roleDomain.includes('Crew') ? 'bg-[#009FE3]' : 'bg-sky-700');
                   const workplace = p.workplace || '';
                   const tools = p.tools || '';
                   const responsibility = p.responsibility || p.authority || '';
@@ -1766,7 +1768,7 @@
           </div>
 
           <!-- Activity 4: Functional Language Clinic: Responsibilities, Duties & Authority -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">04</span>
@@ -1779,9 +1781,9 @@
             ${renderActivityInstructions(clinic, theme)}
 
             <!-- Formula Banner -->
-            <div class="p-3 rounded-none bg-slate-900 text-white space-y-1">
-              <span class="text-[10px] font-bold tracking-wider uppercase text-amber-400">Core Functional Formulas</span>
-              <p class="font-mono text-xs sm:text-[13px] font-bold text-slate-100">
+            <div class="p-3 rounded-none bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] text-slate-900 space-y-1">
+              <span class="text-[10px] font-mono font-bold tracking-wider uppercase text-[#0284c7]">Core Functional Formulas</span>
+              <p class="font-mono text-xs sm:text-[13px] font-bold text-slate-900">
                 BE RESPONSIBLE FOR + -ING &bull; BE TASKED WITH + -ING &bull; HAVE AUTHORITY OVER / TO &bull; ENSURE THAT + CLAUSE
               </p>
             </div>
@@ -1845,7 +1847,7 @@
           </div>
 
           <!-- Activity 5: Pairwork Simulation: 'A Day in the Life' Operational Handoffs -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">05</span>
@@ -1879,8 +1881,8 @@
                       <strong class="text-sky-900 block mb-1">Role A Task:</strong>
                       <p class="leading-relaxed">${roleA}</p>
                     </div>
-                    <div class="p-3 rounded-none bg-indigo-50/70 border border-indigo-200 text-indigo-950">
-                      <strong class="text-indigo-900 block mb-1">Role B Task:</strong>
+                    <div class="p-3 rounded-none bg-sky-50 border border-sky-200 text-slate-900">
+                      <strong class="text-slate-900 block mb-1">Role B Task:</strong>
                       <p class="leading-relaxed">${roleB}</p>
                     </div>
                   </div>
@@ -1944,7 +1946,7 @@
           </div>
 
           <!-- Activity 6: Winter Weather Diversion Crisis Decision Table & Action Protocol -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">06</span>
@@ -2020,7 +2022,7 @@
           </div>
 
           <!-- Activity 7: Vocabulary Review, Pronunciation & Wrap-Up -->
-          <div class="bg-white border border-slate-200 rounded-none p-4 sm:p-5 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-none px-3 py-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
                 <span class="text-white text-[10px] font-bold px-2 py-0.5 rounded-none" style="background-color: ${theme.primary};">07</span>
@@ -2193,10 +2195,10 @@
         const btn = document.getElementById(`survey-${topicId}-btn-${s}`);
         if (!btn) continue;
         if (s === score) {
-          btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+          btn.classList.add('bg-[#009FE3]', 'text-white', 'border-[#009FE3]');
           btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
         } else {
-          btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+          btn.classList.remove('bg-[#009FE3]', 'text-white', 'border-[#009FE3]');
           btn.classList.add('text-slate-600', 'hover:bg-slate-100');
         }
       }
@@ -2235,10 +2237,10 @@
         const btn = document.getElementById(`terminal-debate-${topicId}-btn-${s}`);
         if (!btn) continue;
         if (s === score) {
-          btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+          btn.classList.add('bg-[#009FE3]', 'text-white', 'border-[#009FE3]');
           btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
         } else {
-          btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+          btn.classList.remove('bg-[#009FE3]', 'text-white', 'border-[#009FE3]');
           btn.classList.add('text-slate-600', 'hover:bg-slate-100');
         }
       }

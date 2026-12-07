@@ -1,4 +1,23 @@
 
+    function renderLessonActionStack(pdfHref) {
+      const btnCls = "no-print w-full inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-none text-xs font-semibold text-white bg-[#009FE3] hover:bg-[#0284c7] transition-colors cursor-pointer";
+      const firstBtn = pdfHref
+        ? `<a href="${pdfHref}" target="_blank" rel="noopener noreferrer" class="${btnCls}"><span class="inline-flex items-center gap-1.5"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Lesson Worksheet (PDF)</span></span><span aria-hidden="true">&rarr;</span></a>`
+        : `<button type="button" onclick="window.printLessonContent()" class="${btnCls}"><span class="inline-flex items-center gap-1.5"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg><span>Print / Save Lesson PDF</span></span><span aria-hidden="true">&rarr;</span></button>`;
+      return `
+        <div class="no-print flex flex-col gap-1.5 w-full sm:w-56 shrink-0">
+          ${firstBtn}
+          <button type="button" onclick="openSessionOverviewModal(modalState.modNum, modalState.sessionNum)" class="${btnCls}">
+            <span class="inline-flex items-center gap-1.5"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Overview &amp; Speaking Task</span></span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" onclick="window.openVocabActivitiesModal()" class="${btnCls}">
+            <span class="inline-flex items-center gap-1.5"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg><span>Vocabulary Activities</span></span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>`;
+    }
+
     /**
      * Renders the unified Session Briefing, Platform Guide, and Pedagogical Roadmap
      * across all Semester 1 sessions (AT & AG Modules 1-3).
@@ -27,6 +46,9 @@
                   </div>
                   <h4 class="text-sm sm:text-base font-bold text-slate-900">${heroTitle}</h4>
                   ${intro ? `<p class="text-xs sm:text-[12.5px] text-slate-600 leading-relaxed">${intro}</p>` : ""}
+                  <div class="mt-2.5 p-2.5 bg-sky-50 border border-sky-200 border-l-2 border-l-[#009FE3] rounded-none text-xs text-slate-700 leading-relaxed">
+                    <strong class="text-slate-900">How we work each lesson:</strong> In each class, we will go through the <strong>Lesson Worksheet (PDF)</strong>, practise the recommended <strong>Vocabulary</strong>, and explore the <strong>Additional Materials</strong>.
+                  </div>
                 </div>
 
                 ${objs.length > 0 ? `
@@ -103,7 +125,7 @@
         return "";
       }
 
-      let html = '<div class="rounded-none border border-slate-200/90 bg-slate-50/70 p-3.5 space-y-3 mb-3 text-left">';
+      let html = '<div class="rounded-none border-0 sm:border sm:border-slate-200/90 bg-transparent sm:bg-slate-50/70 px-0 py-2 sm:p-3.5 space-y-2.5 sm:space-y-3 mb-3 text-left">';
 
       // 1. Activity Mode Pills Bar
       if (badges.length > 0) {
@@ -116,7 +138,7 @@
             text = String(b || "").replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, "").trim();
           }
           if (text && !text.toLowerCase().includes("timing")) {
-            badgePills += '<span class="inline-flex items-center px-2.5 py-0.5 rounded-none text-[11px] font-semibold bg-white text-slate-700 border border-slate-200/80">' + text + '</span>';
+            badgePills += '<span class="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-none text-[10.5px] sm:text-[11px] font-semibold bg-slate-100/80 sm:bg-white text-slate-700 border border-slate-200">' + text + '</span>';
           }
         });
         if (badgePills) {
@@ -129,7 +151,7 @@
 
       // 2. Student Action Steps & Deliverable
       if (steps.length > 0 || deliverable) {
-        html += '<div class="p-3 bg-white border border-blue-200/80 rounded-none space-y-2">';
+        html += '<div class="rounded-none border-t border-slate-200 sm:border sm:border-blue-200/80 bg-transparent sm:bg-white px-0 pt-2.5 pb-2 sm:p-3 space-y-2">';
         html += '<div class="flex items-center gap-2 text-blue-900 border-b border-blue-100 pb-1.5">';
         html += '<svg width="15" height="15" class="text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>';
         html += '<span class="text-xs font-bold uppercase tracking-wide text-blue-950">Student Instructions &amp; Action Steps</span>';
