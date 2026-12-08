@@ -202,3 +202,4 @@ Every project release must satisfy all of the following before committing or exp
   - **Contractions encouraged** (*it's, don't, you'll, won't, can't*).
   - **Everyday phrasal verbs encouraged** (*run through, set up, break down, figure out, cut down, back up, check out*).
   - Keep essential aviation terms where students need them, explained simply in context.
+  - **Prohibited Buzzword / Training Labels:** Never use `"Language Clinic"`, `"Speaking Clinic"`, `"Grammar Clinic"`, `"Pronunciation Clinic"`, `"Clinic"`, `"Drill(s)"`, `"Bootcamp"`, or `"Lab"` across any worksheets, lesson plans, or UI. Always use plain, natural terms instead (`"Language Practice"`, `"Speaking Practice"`, `"Practice"`, `"Useful Phrases"`).
